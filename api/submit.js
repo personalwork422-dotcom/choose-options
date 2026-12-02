@@ -1,4 +1,4 @@
-const required = ["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "RESEND_API_KEY", "RESEND_FROM_EMAIL", "TEACHER_NOTIFICATION_EMAIL"];
+const required = ["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"];
 
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
@@ -50,6 +50,8 @@ module.exports = async function handler(req, res) {
       return res.status(502).json({ error: "We couldn't save your brief. Please try again in a moment." });
     }
 
+    const emailConfigured = Boolean(process.env.RESEND_API_KEY && process.env.RESEND_FROM_EMAIL && process.env.TEACHER_NOTIFICATION_EMAIL);
+    if (emailConfigured) {
     const featureLines = selected.length
       ? selected.map((item) => "• " + item.category + ": " + item.name).join("\n")
       : "No specific features selected.";
@@ -103,9 +105,10 @@ module.exports = async function handler(req, res) {
     if (!mailResponse.ok) {
       const detail = await mailResponse.text();
       console.error("Resend send failed:", mailResponse.status, detail.slice(0, 500));
-      return res.status(502).json({ error: "Your brief was saved, but the notification email could not be sent. Please contact the site owner." });
+      console.error("The submission was saved, but its email notification failed.");
     }
-    return res.status(200).json({ ok: true });
+    }
+    return res.status(200).json({ ok: true, emailNotification: emailConfigured });
   } catch (error) {
     console.error("Submission handler failed:", error);
     return res.status(500).json({ error: "Something went wrong while processing your brief." });
