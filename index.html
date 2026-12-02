@@ -38,7 +38,7 @@
     <div class="workspace">
       <section class="content">
         <div id="featuresView">
-          <div class="section-top"><div><h2>What should it do?</h2><p>Choose as many as you like. You can leave anything you’re unsure about.</p></div><button class="quiet-btn" id="recommended" type="button">Choose essentials ↗</button></div>
+          <div class="section-top"><div><h2>What should it do?</h2><p>Choose as many as you like. You can leave anything you’re unsure about.</p></div><div style="display:flex;gap:13px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button class="quiet-btn" id="selectAllFeatures" type="button">Select all</button><button class="quiet-btn" id="clearAllFeatures" type="button">Clear all</button><button class="quiet-btn" id="recommended" type="button">Choose essentials ↗</button></div></div>
           <div class="callout"><span class="callout-mark">✳</span><span><strong style="color:var(--ink)">A note before you begin.</strong> “Essential” marks common starting points for an SAT academy, not requirements. Optional and advanced features can be added later.</span></div>
           <div class="feature-tools"><input class="feature-search" id="featureSearch" type="search" placeholder="Search features, e.g. mock exams or payments" aria-label="Search features"><span class="draft-status" id="draftStatus" role="status">Your progress saves automatically on this device.</span></div>
           <div id="categories"></div>
@@ -100,7 +100,9 @@ const groups=[
 ["Recorded video lessons","Students can watch lesson recordings whenever they need.","Essential"],
 ["PDFs, worksheets and study resources","Share notes, formula sheets, homework files and other materials.","Essential"],
 ["Student announcements","Post class updates, reminders and important news.","Useful"],
-["Parent progress access","Give parents a view of attendance, progress and key updates.","Advanced"]]},
+["Parent progress access","Give parents a view of attendance, progress and key updates.","Advanced"],
+["Student onboarding checklist","Guide new students through account setup, course access and their first diagnostic test.","Useful"],
+["Student goals and milestones","Let students set target scores and track progress toward milestones.","Useful"]]},
 {title:"SAT practice and mock exams",sub:"Help students prepare with purpose",items:[
 ["Interactive SAT question practice","Multiple-choice questions with instant feedback and explanations.","Essential"],
 ["Question bank by SAT topic","Organize original questions across Reading and Writing and all four Math domains.","Essential"],
@@ -109,13 +111,25 @@ const groups=[
 ["Score reports and answer review","Show performance, correct answers and topics to improve.","Essential"],
 ["Secure exam monitoring","Detect tab changes and loss of focus, and log incidents for review. A normal website cannot fully lock down a student's device.","Advanced"],
 ["Randomized questions and answer choices","Vary question and option order between attempts.","Useful"],
-["Student practice history","Let students revisit previous attempts and track improvement.","Useful"]]},
+["Student practice history","Let students revisit previous attempts and track improvement.","Useful"],
+["SAT diagnostic placement test","Assess a student’s starting level and recommend a study path.","Useful"],
+["Adaptive practice recommendations","Adjust practice recommendations using each student’s accuracy and progress.","Advanced"],
+["Question bookmarks and review","Allow students to save difficult questions and revisit them later.","Useful"],
+["Topic mastery tracking","Track mastery separately for Reading and Writing and each Math domain.","Essential"],
+["Exam accommodations and extra time","Support approved timing accommodations and accessible exam settings.","Advanced"],
+["Exam lockdown mode (managed kiosk)","Run exams in a managed kiosk or secure browser environment designed to restrict switching apps and tabs. A normal website alone cannot reliably block system-level shortcuts.","Advanced"],
+["Tab-switch and focus-loss detection","Record when an exam loses browser visibility or focus, with timestamps for teacher review.","Advanced"],
+["Fullscreen and exit warnings","Ask students to remain in fullscreen during an exam and warn when they exit it.","Advanced"],
+["Configurable exam violation rules","Let teachers choose warning limits and actions, such as flagging or ending an attempt after repeated incidents.","Advanced"]]},
 {title:"Teacher workspace",sub:"Tools to manage classes without extra admin",items:[
 ["Teacher dashboard","A clear overview of students, classes, assignments and recent activity.","Essential"],
 ["Build and edit courses","Create courses and organize lessons into units and topics.","Essential"],
 ["Upload and manage materials","Add videos, PDFs, images and class resources.","Essential"],
 ["Homework and assignments","Set tasks, due dates and instructions for students.","Essential"],
 ["Student performance tracking","See strengths, weak topics, scores and lesson completion.","Essential"],
+["Question and content management","Create, tag, review and organize original questions with difficulty and topic labels.","Essential"],
+["Question review and approval workflow","Require teacher review before new AI-generated or staff-created questions are published.","Useful"],
+["Bulk student import","Add student accounts from a spreadsheet instead of entering them one by one.","Useful"],
 ["Class groups and batches","Organize students into cohorts, classes or programs.","Useful"],
 ["Attendance tracking","Record attendance for live or in-person classes.","Useful"],
 ["Private teacher notes","Keep internal notes about individual student needs and progress.","Advanced"]]},
@@ -130,7 +144,12 @@ const groups=[
 ["Teacher approval for new students","Review applications before activating student accounts.","Useful"],
 ["Course enrollment management","Enroll, move or remove students from courses.","Essential"],
 ["Online course payments","Accept payments online through a suitable payment provider.","Advanced"],
+["InstaPay payment option","Show academy InstaPay details or QR code and let students submit a payment reference or receipt for review. Availability and setup depend on provider and business account.","Useful"],
+["Payment proof upload and verification","Let students upload transfer receipts and let admins approve or reject them.","Useful"],
+["Multiple payment methods","Offer configured options such as InstaPay, bank transfer, cards or cash, depending on provider support.","Advanced"],
 ["Packages and subscriptions","Offer course bundles, monthly plans or installments.","Advanced"],
+["Installment plans and due dates","Set payment schedules and track each installment separately.","Useful"],
+["Automatic payment reminders","Remind students or parents about upcoming or overdue payments.","Advanced"],
 ["Invoices and payment records","Track paid amounts and outstanding balances.","Useful"],
 ["Discount and referral codes","Offer promotions to new or returning students.","Advanced"]]},
 {title:"Public website and growth",sub:"The first impression for students and parents",items:[
@@ -140,13 +159,19 @@ const groups=[
 ["Contact and inquiry form","Let prospective students and parents get in touch.","Essential"],
 ["Student testimonials","Feature approved reviews and success stories.","Useful"],
 ["Frequently asked questions","Answer common questions about classes and the SAT.","Useful"],
-["Arabic and English support","Allow visitors to use the website in either language.","Useful"]]},
+["Arabic and English support","Allow visitors to use the website in either language.","Useful"],
+["SEO and search visibility","Manage page titles, descriptions, sitemap and search-engine indexing.","Useful"],
+["Lead capture and enrollment funnel","Track inquiries from the public website through registration and enrollment.","Advanced"]]},
 {title:"AI-powered tools",sub:"Use AI to support students and reduce teacher workload",items:[
 ["AI SAT study assistant","Answer student questions, explain concepts and guide learners through original SAT practice.","Advanced"],
 ["AI question explanations","Provide step-by-step explanations and identify why each answer choice is right or wrong.","Advanced"],
 ["Personalized AI study plans","Recommend what each student should study next based on practice results and weak topics.","Advanced"],
 ["AI practice question generator","Help teachers draft original SAT-style questions by section, topic and difficulty for teacher review.","Advanced"],
-["AI teacher assistant","Help teachers draft lesson plans, homework, summaries and class announcements.","Useful"]]},
+["AI teacher assistant","Help teachers draft lesson plans, homework, summaries and class announcements.","Useful"],
+["AI student performance insights","Summarize patterns in student results and suggest topics that need attention.","Advanced"],
+["AI-generated reading passages","Draft original SAT-style reading passages and questions for teacher review.","Advanced"],
+["AI tutor chat with teacher controls","Offer guided student help with configurable topics, usage limits and teacher oversight.","Advanced"],
+["AI content quality checker","Flag ambiguous questions, duplicate items and possible answer-key inconsistencies before publishing.","Useful"]]},
 {title:"Website care and ongoing services",sub:"Keep the website online, updated and protected after launch",items:[
 ["Domain registration and renewal","Register and renew the website domain name. Domain fees depend on the chosen extension and registrar.","Essential"],
 ["Website hosting and deployment","Keep the website hosted and deploy approved updates reliably. Hosting fees depend on usage and provider.","Essential"],
@@ -165,20 +190,23 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const categories=$("#categories"), selectedList=$("#selectedList"), toast=$("#toast");
 let current="features";
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function render(){categories.innerHTML=groups.map((g,i)=>'<section class="category"><div class="category-head"><div><h3>'+esc(g.title)+'</h3><p>'+esc(g.sub)+'</p></div><div class="category-actions"><span class="category-count">'+g.items.length+' options</span><button class="category-action" type="button" data-group-select="'+i+'">Select all</button></div></div><div class="options">'+g.items.map((it,j)=>{let id='f-'+i+'-'+j,kind=it[2]==='Essential'?'core':it[2]==='Advanced'?'extra':'';return '<label class="option" for="'+id+'"><input id="'+id+'" type="checkbox" data-name="'+esc(it[0])+'" data-group="'+esc(g.title)+'"><span><span class="option-name">'+esc(it[0])+'</span><span class="option-desc">'+esc(it[1])+'</span></span><span class="kind '+kind+'">'+esc(it[2])+'</span></label>';}).join("")+'</div></section>').join("");categories.addEventListener("change",updateSummary);}
+function render(){categories.innerHTML=groups.map((g,i)=>'<section class="category"><div class="category-head"><div><h3>'+esc(g.title)+'</h3><p>'+esc(g.sub)+'</p></div><div class="category-actions"><span class="category-count">'+g.items.length+' options</span><button class="category-action" type="button" data-group-select="'+i+'">Select all</button></div></div><div class="options">'+g.items.map((it,j)=>{let id='f-'+i+'-'+j,kind=it[2]==='Essential'?'core':it[2]==='Advanced'?'extra':'';return '<label class="option" for="'+id+'"><input id="'+id+'" type="checkbox" data-name="'+esc(it[0])+'" data-group="'+esc(g.title)+'"><span><span class="option-name">'+esc(it[0])+'</span><span class="option-desc">'+esc(it[1])+'</span></span><span class="kind '+kind+'">'+esc(it[2])+'</span></label>';}).join("")+'</div></section>').join("");}
 function selected(){return $$('input[type=checkbox][data-name]:checked').map(x=>({name:x.dataset.name,group:x.dataset.group}));}
-function updateSummary(){let s=selected();$("#selectedCount").textContent=s.length+' selected';$("#meterFill").style.width=Math.min(100,s.length/all.length*100)+'%';if(!s.length){selectedList.className='selection-empty';selectedList.textContent='Your selected features will appear here.';return;}selectedList.className='';selectedList.innerHTML='<ul class="selection-list">'+s.map(x=>'<li>'+esc(x.name)+'</li>').join("")+'</ul>';}
+function updateSummary(){let s=selected();syncGroupButtons();$("#selectedCount").textContent=s.length+' selected';$("#meterFill").style.width=Math.min(100,s.length/all.length*100)+'%';if(!s.length){selectedList.className='selection-empty';selectedList.textContent='Your selected features will appear here.';return;}selectedList.className='';selectedList.innerHTML='<ul class="selection-list">'+s.map(x=>'<li>'+esc(x.name)+'</li>').join("")+'</ul>';}
 
+function syncGroupButtons(){groups.forEach((g,i)=>{const button=categories.querySelector('[data-group-select="'+i+'"]');if(!button)return;const boxes=[...categories.querySelectorAll('input[type="checkbox"][data-name]')].filter(x=>x.dataset.group===g.title);button.textContent=boxes.length&&boxes.every(x=>x.checked)?"Clear all":"Select all";});}
 function filterFeatures(){const q=$("#featureSearch").value.trim().toLowerCase();$(".category").forEach(card=>{let visible=0;card.querySelectorAll(".option").forEach(row=>{const match=!q||row.innerText.toLowerCase().includes(q);row.classList.toggle("hidden",!match);if(match)visible++;});card.classList.toggle("hidden",visible===0);});}
 function saveDraft(){try{const values={};["teacher","email","academy","students","market","language","priority","notes"].forEach(id=>values[id]=$("#"+id).value);const checks=$('input[type=checkbox][data-name]').map(x=>x.checked);localStorage.setItem("sat-academy-feature-brief",JSON.stringify({values,checks,savedAt:Date.now()}));$("#draftStatus").textContent="Draft saved on this device."; }catch(e){$("#draftStatus").textContent="Draft autosave is unavailable in this browser.";}}
-function restoreDraft(){try{const raw=localStorage.getItem("sat-academy-feature-brief");if(!raw)return;const draft=JSON.parse(raw);if(draft.values)Object.entries(draft.values).forEach(([id,value])=>{const field=$("#"+id);if(field&&typeof value==="string")field.value=value;});if(Array.isArray(draft.checks))$('input[type=checkbox][data-name]').forEach((x,i)=>x.checked===!!draft.checks[i]||(x.checked=!!draft.checks[i]));$("#draftStatus").textContent="Your previous draft was restored."; }catch(e){$("#draftStatus").textContent="A saved draft could not be restored.";}}
+function restoreDraft(){try{const raw=localStorage.getItem("sat-academy-feature-brief");if(!raw)return;const draft=JSON.parse(raw);if(draft.values)Object.entries(draft.values).forEach(([id,value])=>{const field=$("#"+id);if(field&&typeof value==="string")field.value=value;});if(Array.isArray(draft.checks))$('input[type=checkbox][data-name]').forEach((x,i)=>{x.checked=!!draft.checks[i];});$("#draftStatus").textContent="Your previous draft was restored."; }catch(e){$("#draftStatus").textContent="A saved draft could not be restored.";}}
 
 function notify(t){toast.textContent=t;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2400);}
 function show(which){current=which;["features","details","review","success"].forEach(x=>$("#"+x+"View").classList.toggle("hidden",x!==which));$("#summarySide").classList.toggle("hidden",which==="success");["step1","step2","step3"].forEach((id,i)=>{$("#"+id).classList.toggle("active",i===["features","details","review"].indexOf(which));$("#"+id).classList.toggle("done",i<["features","details","review"].indexOf(which));});window.scrollTo({top:0,behavior:"smooth"});}
 function getDetails(){return {teacher:$("#teacher").value.trim(),email:$("#email").value.trim(),academy:$("#academy").value.trim(),students:$("#students").value,market:$("#market").value,language:$("#language").value,priority:$("#priority").value,notes:$("#notes").value.trim()};}
 function makePayload(){return {...getDetails(),selected_features:selected().map(x=>({name:x.name,category:x.group})),submitted_at:new Date().toISOString()};}
 function review(){let d=getDetails(),s=selected(),groupsText=groups.map(g=>{let names=s.filter(x=>x.group===g.title).map(x=>"• "+x.name);return names.length?'<div style="margin:12px 0"><strong>'+esc(g.title)+'</strong><div style="color:#697067;margin-top:5px;line-height:1.8">'+names.map(esc).join("<br>")+'</div></div>':''}).join("");$("#reviewContent").innerHTML='<div class="review-box"><h3>CONTACT</h3><p>'+esc(d.teacher)+' · '+esc(d.email)+(d.academy?'\n'+esc(d.academy):'')+'</p></div><div class="review-box"><h3>ACADEMY DETAILS</h3><p>'+esc(d.students||'Student count not specified')+' students · '+esc(d.market||'Market not specified')+'\nLanguage: '+esc(d.language)+'\nMain priority: '+esc(d.priority||'Not specified')+'</p></div><div class="review-box"><h3>FEATURES SELECTED · '+s.length+'</h3>'+ (groupsText||'<p>No features selected.</p>')+'</div>'+(d.notes?'<div class="review-box"><h3>ADDITIONAL NOTES</h3><p>'+esc(d.notes)+'</p></div>':'');}
-$("#recommended").addEventListener("click",()=>{$$('input[type=checkbox][data-name]').forEach((x,i)=>x.checked=all[i].type==="Essential");updateSummary();notify("Essential features selected. Change any choice you like.");});
+$("#recommended").addEventListener("click",()=>{$('input[type=checkbox][data-name]').forEach((x,i)=>x.checked=all[i].type==="Essential");updateSummary();saveDraft();notify("Essential features selected. Change any choice you like.");});
+$("#selectAllFeatures").addEventListener("click",()=>{$('input[type=checkbox][data-name]').forEach(x=>x.checked=true);updateSummary();saveDraft();notify("All features selected.");});
+$("#clearAllFeatures").addEventListener("click",()=>{$('input[type=checkbox][data-name]').forEach(x=>x.checked=false);updateSummary();saveDraft();notify("All feature selections cleared.");});
 $("#toDetails").addEventListener("click",()=>show("details"));
 $("#backFeatures").addEventListener("click",()=>show("features"));
 $("#toReview").addEventListener("click",()=>{let d=getDetails();if(!d.teacher||!d.email||!$("#email").checkValidity()){notify("Please enter your name and a valid email address.");return;}review();show("review");});
@@ -194,7 +222,7 @@ render();restoreDraft();updateSummary();
 $("#featureSearch").addEventListener("input",filterFeatures);
 categories.addEventListener("click",e=>{const btn=e.target.closest("[data-group-select]");if(!btn)return;const group=groups[Number(btn.dataset.groupSelect)];if(!group)return;const boxes=$('input[type=checkbox][data-name]').filter(x=>x.dataset.group===group.title);const select=boxes.some(x=>!x.checked);boxes.forEach(x=>{x.checked=select;});btn.textContent=select?"Clear all":"Select all";updateSummary();saveDraft();});
 document.addEventListener("input",e=>{if(e.target.matches(".form-panel input,.form-panel select,.form-panel textarea"))saveDraft();});
-categories.addEventListener("change",saveDraft);
+categories.addEventListener("change",()=>{updateSummary();saveDraft();});
 
 
 </script>
