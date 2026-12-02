@@ -9,7 +9,7 @@ module.exports = async function handler(req, res) {
     return res.status(503).json({ error: "Payment details are not configured." });
   }
   try {
-    const base = process.env.SUPABASE_URL.replace(/\\/$/, "");
+    const base = process.env.SUPABASE_URL.replace(/\/$/, "");
     const url = base + "/rest/v1/private_payment_settings?id=eq.true&select=card_number,cardholder_name";
     const response = await fetch(url, {
       headers: {
