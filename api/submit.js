@@ -11,7 +11,7 @@ module.exports = async function handler(req, res) {
   const teacher = typeof body.teacher === "string" ? body.teacher.trim().slice(0, 120) : "";
   const email = typeof body.email === "string" ? body.email.trim().slice(0, 254) : "";
   const selected = Array.isArray(body.selected_features) ? body.selected_features : [];
-  const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   if (!teacher || !emailPattern.test(email)) return res.status(400).json({ error: "Please provide your name and a valid email address." });
   if (selected.length > 100 || selected.some((item) => !item || typeof item.name !== "string" || typeof item.category !== "string")) {
@@ -32,7 +32,7 @@ module.exports = async function handler(req, res) {
   };
 
   try {
-    const base = process.env.SUPABASE_URL.replace(/\\/$/, "");
+    const base = process.env.SUPABASE_URL.replace(/\/$/, "");
     const dbResponse = await fetch(base + "/rest/v1/teacher_feature_submissions", {
       method: "POST",
       headers: {
@@ -51,7 +51,7 @@ module.exports = async function handler(req, res) {
     }
 
     const featureLines = selected.length
-      ? selected.map((item) => "• " + item.category + ": " + item.name).join("\\n")
+      ? selected.map((item) => "• " + item.category + ": " + item.name).join("\n")
       : "No specific features selected.";
     const text = [
       "A new SAT platform feature brief has been submitted.",
@@ -71,7 +71,7 @@ module.exports = async function handler(req, res) {
       submission.additional_notes || "None",
       "",
       "Submitted: " + submission.submitted_at
-    ].join("\\n");
+    ].join("\n");
 
     const safe = (value) => String(value || "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
     const emailHtml = `<div style="font-family:Arial,sans-serif;color:#20251f;line-height:1.6;max-width:680px;margin:auto">
