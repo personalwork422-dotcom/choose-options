@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="description" content="Help shape your SAT teaching platform. Choose the tools that matter to your teaching and your students.">
+  <title>Shape the Academy — SAT Platform Brief</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#f5f3ed;--white:#fffefa;--ink:#20251f;--muted:#697067;--line:#dfded5;--navy:#17394b;--navy2:#102c3b;--green:#557b6d;--green-pale:#eaf0eb;--sand:#eeeae0;--gold:#a47742;--radius:16px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;font-size:15px;line-height:1.55}button,input,textarea{font:inherit}button{cursor:pointer}
+    .wrap{width:min(1120px,calc(100% - 44px));margin:auto}.top{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center}.top-inner{display:flex;justify-content:space-between;align-items:center}.identity{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:.02em}.seal{width:31px;height:31px;border:1px solid #9ca99e;border-radius:50%;display:grid;place-items:center;color:var(--navy);font-family:Newsreader,serif;font-size:18px}.top-note{font-size:12px;color:var(--muted)}
+    .hero{padding:76px 0 40px;display:grid;grid-template-columns:1fr 260px;gap:42px;align-items:end}.kicker,.eyebrow{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:var(--green)}h1,h2,h3,p{margin-top:0}h1{font-family:Newsreader,Georgia,serif;font-size:clamp(43px,6.2vw,72px);line-height:.99;letter-spacing:-.045em;font-weight:400;max-width:720px;margin:16px 0 19px}h1 em{font-style:italic;color:var(--green)}.intro{font-size:16px;line-height:1.75;color:#60675f;max-width:630px;margin:0}.hero-aside{border-left:1px solid var(--line);padding:5px 0 5px 22px;color:var(--muted);font-size:12px}.hero-aside strong{display:block;color:var(--ink);font-size:13px;margin-bottom:6px}.hero-aside span{display:block;margin-top:12px;color:var(--green);font-weight:700}
+    .steps{display:flex;align-items:center;gap:9px;padding:0 0 20px;border-bottom:1px solid var(--line);margin-bottom:26px}.step{display:flex;align-items:center;gap:8px;color:#888d84;font-size:11px;font-weight:700}.step b{width:23px;height:23px;border:1px solid #d1d2c8;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:600}.step.active{color:var(--navy)}.step.active b{background:var(--navy);border-color:var(--navy);color:white}.step.done{color:var(--green)}.step.done b{background:var(--green-pale);border-color:#c5d4c8;color:var(--green)}.step-line{height:1px;background:var(--line);width:34px}
+    .workspace{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start;padding-bottom:90px}.content{min-width:0}.section-top{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:0 0 18px}.section-top h2{font-family:Newsreader,serif;font-size:31px;font-weight:400;letter-spacing:-.025em;margin:0}.section-top p{font-size:12px;color:var(--muted);margin:4px 0 0}.quiet-btn{border:0;background:none;color:var(--green);font-size:12px;font-weight:700;padding:8px 0}.callout{background:#eeeee6;border:1px solid #e2e1d8;border-radius:12px;padding:13px 15px;display:flex;gap:11px;align-items:flex-start;color:#60675f;font-size:12px;margin-bottom:18px}.callout-mark{font-family:Newsreader,serif;font-size:19px;color:var(--green);line-height:1}
+    .category{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px;overflow:hidden}.category-head{padding:16px 18px 13px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ecebe4}.category-head h3{font-size:13px;letter-spacing:.01em;margin:0}.category-head p{font-size:11px;color:var(--muted);margin:3px 0 0}.category-count{font-size:10px;color:#7a8177;white-space:nowrap}.options{padding:0 18px}.option{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid #efeee8;cursor:pointer}.option:last-child{border-bottom:0}.option input{appearance:none;width:18px;height:18px;border:1px solid #b8beb4;border-radius:5px;background:white;margin:2px 0 0;display:grid;place-items:center}.option input:checked{background:var(--navy);border-color:var(--navy)}.option input:checked:after{content:"";width:8px;height:4px;border:2px solid white;border-top:0;border-right:0;transform:rotate(-45deg);margin-top:-2px}.option input:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #8eb0a2;outline-offset:3px}.option-name{display:block;font-size:13px;font-weight:700;line-height:1.35}.option-desc{display:block;font-size:11px;color:var(--muted);line-height:1.5;margin-top:4px}.kind{font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 7px;border-radius:4px;background:#f0efe9;color:#777d73;white-space:nowrap}.kind.core{background:var(--green-pale);color:#4c7162}.kind.extra{background:#f5eee4;color:#967047}
+    .sidebar{position:sticky;top:18px}.side-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:19px}.side-title{display:flex;justify-content:space-between;align-items:center}.side-title h3{font-size:14px;margin:0}.number{font-size:11px;color:var(--green);font-weight:700}.meter{height:4px;background:#ecebe4;border-radius:9px;margin:13px 0 15px;overflow:hidden}.meter span{display:block;width:0;height:100%;background:var(--green);transition:width .2s}.selection-empty{font-size:12px;color:#81877e;padding:5px 0 8px}.selection-list{list-style:none;margin:0;padding:0;max-height:230px;overflow:auto}.selection-list li{font-size:11px;color:#515a51;padding:5px 0;display:flex;gap:7px}.selection-list li:before{content:"·";color:var(--green);font-size:20px;line-height:12px}.side-rule{height:1px;background:var(--line);margin:16px 0}.field-label{display:block;font-size:11px;font-weight:700;margin:0 0 6px}.field{display:block;width:100%;padding:10px 11px;border:1px solid #dcdcd3;border-radius:8px;background:#fffefa;color:var(--ink);font-size:12px}.field::placeholder{color:#a0a49b}.field:focus{border-color:var(--green);outline:none}.btn{border:1px solid transparent;border-radius:8px;padding:12px 14px;width:100%;font-size:12px;font-weight:700;display:flex;justify-content:center;align-items:center;gap:8px;transition:background .15s,transform .15s}.btn:hover{transform:translateY(-1px)}.primary{background:var(--navy);color:white}.primary:hover{background:var(--navy2)}.secondary{border-color:var(--line);background:transparent;color:var(--ink);margin-top:8px}.side-foot{font-size:10px;color:#858b82;line-height:1.5;text-align:center;margin:10px 0 0}
+    .form-panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:24px}.form-panel h2{font-family:Newsreader,serif;font-size:30px;font-weight:400;margin:0 0 5px}.form-panel>p{font-size:12px;color:var(--muted);margin-bottom:22px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.form-row.full{grid-column:1/-1}.form-panel textarea{min-height:100px;resize:vertical}.review-box{background:#f5f4ef;border:1px solid var(--line);border-radius:10px;padding:14px;margin:18px 0}.review-box h3{font-size:12px;margin:0 0 8px}.review-box p{font-size:11px;color:var(--muted);margin:0;white-space:pre-line}.actions{display:flex;justify-content:space-between;gap:12px;margin-top:18px}.actions .btn{width:auto;min-width:135px}.hidden{display:none!important}.privacy{font-size:10px;color:#858b82;margin:12px 0 0}.success{text-align:center;padding:42px 22px}.success-mark{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;margin:0 auto 17px;background:var(--green-pale);color:var(--green);font-size:22px}.success h2{font-family:Newsreader,serif;font-size:36px;font-weight:400;margin-bottom:9px}.success p{font-size:13px;color:var(--muted);max-width:420px;margin:0 auto 20px}.footer{border-top:1px solid var(--line);padding:20px 0 28px;display:flex;justify-content:space-between;gap:15px;color:#858b82;font-size:10px}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;transition:.2s;background:var(--ink);color:white;padding:10px 15px;border-radius:8px;font-size:12px;z-index:10;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:20px;padding-top:56px}.hero-aside{border-left:0;border-top:1px solid var(--line);padding:14px 0 0}.workspace{grid-template-columns:1fr}.sidebar{position:static;grid-row:1}.selection-list{max-height:120px}}
+    @media(max-width:560px){.wrap{width:calc(100% - 28px)}.top-note{display:none}.hero{padding:42px 0 30px}h1{font-size:48px}.steps{gap:5px}.step{font-size:9px;gap:5px}.step b{width:21px;height:21px}.step-line{width:14px}.section-top h2{font-size:27px}.option{grid-template-columns:20px 1fr}.kind{grid-column:2;justify-self:start;margin-top:-5px}.form-panel{padding:18px}.form-grid{grid-template-columns:1fr}.form-row.full{grid-column:auto}.actions{flex-direction:column-reverse}.actions .btn{width:100%}.footer{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap top-inner"><div class="identity"><span class="seal">N</span><span>SAT ACADEMY · PLATFORM BRIEF</span></div><div class="top-note">A short planning exercise · 3–5 minutes</div></div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div><div class="kicker">A better way to teach, learn and grow</div><h1>Let’s shape the platform around <em>your teaching.</em></h1><p class="intro">We’re planning a dedicated home for your SAT classes. This short brief lets you choose the tools you’d actually use — from student lessons and practice exams to class management and enrollment. Pick what feels useful; we’ll take care of the technical details.</p></div>
+      <aside class="hero-aside"><strong>Your expertise sets the direction.</strong>The aim is not to add every feature. It’s to build a platform that makes your day-to-day teaching simpler and gives students a clearer path to their target score.<span>01 — Choose what you need<br>02 — Review your brief<br>03 — Send it to the team</span></aside>
+    </section>
+    <div class="steps" aria-label="Form progress"><div class="step active" id="step1"><b>1</b> Features</div><div class="step-line"></div><div class="step" id="step2"><b>2</b> Your details</div><div class="step-line"></div><div class="step" id="step3"><b>3</b> Review</div></div>
+    <div class="workspace">
+      <section class="content">
+        <div id="featuresView">
+          <div class="section-top"><div><h2>What should it do?</h2><p>Choose as many as you like. You can leave anything you’re unsure about.</p></div><button class="quiet-btn" id="recommended" type="button">Choose essentials ↗</button></div>
+          <div class="callout"><span class="callout-mark">✳</span><span><strong style="color:var(--ink)">A note before you begin.</strong> “Essential” marks common starting points for an SAT academy, not requirements. Optional and advanced features can be added later.</span></div>
+          <div id="categories"></div>
+          <div class="actions"><span></span><button class="btn primary" id="toDetails" type="button">Continue to your details <span>→</span></button></div>
+        </div>
+        <div id="detailsView" class="hidden">
+          <div class="form-panel"><div class="eyebrow">A little about your academy</div><h2>Tell us who we’re building for.</h2><p>These details help us understand your setup and follow up if anything needs clarification.</p>
+            <div class="form-grid">
+              <div class="form-row"><label class="field-label" for="teacher">Your name *</label><input class="field" id="teacher" autocomplete="name" placeholder="e.g. Mr Ahmed" required></div>
+              <div class="form-row"><label class="field-label" for="email">Email address *</label><input class="field" id="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+              <div class="form-row"><label class="field-label" for="academy">Academy / teaching brand</label><input class="field" id="academy" placeholder="Optional"></div>
+              <div class="form-row"><label class="field-label" for="students">Approximate number of students</label><select class="field" id="students"><option value="">Choose one</option><option>1–25</option><option>26–75</option><option>76–150</option><option>151–300</option><option>300+</option><option>Not sure yet</option></select></div>
+              <div class="form-row"><label class="field-label" for="market">Where are your students?</label><select class="field" id="market"><option value="">Choose one</option><option>Mostly Egypt</option><option>Mostly international</option><option>Egypt and international</option><option>Other / not decided</option></select></div>
+              <div class="form-row"><label class="field-label" for="language">Preferred website language</label><select class="field" id="language"><option>English</option><option>Arabic</option><option>Arabic and English</option></select></div>
+              <div class="form-row full"><label class="field-label" for="priority">What is the most important outcome?</label><select class="field" id="priority"><option value="">Choose your main priority</option><option>Make teaching and lesson delivery easier</option><option>Give students better SAT practice and mock exams</option><option>Manage students, classes and payments</option><option>Grow the academy and attract new students</option><option>Build one complete system for everything</option></select></div>
+              <div class="form-row full"><label class="field-label" for="notes">Anything else we should know?</label><textarea class="field" id="notes" placeholder="Tell us about your current teaching process, any tools you already use, or an idea you’d love to have."></textarea></div>
+            </div>
+            <div class="actions"><button class="btn secondary" id="backFeatures" type="button">← Back to features</button><button class="btn primary" id="toReview" type="button">Review my choices →</button></div>
+            <p class="privacy">Your details will only be used to discuss and plan this SAT platform.</p>
+          </div>
+        </div>
+        <div id="reviewView" class="hidden">
+          <div class="form-panel"><div class="eyebrow">Your platform brief</div><h2>Does this look right?</h2><p>Take a moment to check your choices. You can go back and change anything before sending.</p><div id="reviewContent"></div><div class="actions"><button class="btn secondary" id="backDetails" type="button">← Edit details</button><button class="btn primary" id="submit" type="button">Send my choices ↗</button></div><p class="privacy">Submitting sends your brief to the platform team. It does not commit you to purchasing or building any feature.</p></div>
+        </div>
+        <div id="successView" class="form-panel success hidden"><div class="success-mark">✓</div><div class="eyebrow">Brief received</div><h2>Thank you. This is a great start.</h2><p>Your preferences have been submitted. We’ll use them to shape a first version around the way you teach.</p><button class="btn secondary" id="editAgain" style="max-width:210px;margin:auto" type="button">Review another brief</button></div>
+      </section>
+      <aside class="sidebar" id="summarySide"><div class="side-card"><div class="side-title"><h3>Your shortlist</h3><span class="number" id="selectedCount">0 selected</span></div><div class="meter"><span id="meterFill"></span></div><div id="selectedList" class="selection-empty">Your selected features will appear here.</div><div class="side-rule"></div><div class="eyebrow">Your progress</div><p style="font-size:11px;color:var(--muted);margin:5px 0 0">No need to decide everything today. We can phase the work after reviewing your choices.</p></div></aside>
+    </div>
+  </main>
+  <footer class="wrap footer"><span>SAT ACADEMY · PLATFORM BRIEF</span><span>Thoughtfully planned around the people who will use it.</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const groups=[
+{title:"Student learning",sub:"The day-to-day experience for your students",items:[
+["Student accounts and personal dashboard","Each student has a private login and a home page showing their courses and progress.","Essential"],
+["Course and lesson library","Organize lessons by SAT section, topic and level.","Essential"],
+["Recorded video lessons","Students can watch lesson recordings whenever they need.","Essential"],
+["PDFs, worksheets and study resources","Share notes, formula sheets, homework files and other materials.","Essential"],
+["Student announcements","Post class updates, reminders and important news.","Useful"],
+["Parent progress access","Give parents a view of attendance, progress and key updates.","Advanced"]]},
+{title:"SAT practice and mock exams",sub:"Help students prepare with purpose",items:[
+["Interactive SAT question practice","Multiple-choice questions with instant feedback and explanations.","Essential"],
+["Question bank by SAT topic","Organize original questions across Reading and Writing and all four Math domains.","Essential"],
+["Timed practice sessions","Let students practice with a countdown and section timing.","Essential"],
+["Full-length Digital SAT mock exams","Create complete practice tests with modules and timed sections.","Essential"],
+["Score reports and answer review","Show performance, correct answers and topics to improve.","Essential"],
+["Secure exam monitoring","Detect tab changes and loss of focus, and log incidents for review. A normal website cannot fully lock down a student's device.","Advanced"],
+["Randomized questions and answer choices","Vary question and option order between attempts.","Useful"],
+["Student practice history","Let students revisit previous attempts and track improvement.","Useful"]]},
+{title:"Teacher workspace",sub:"Tools to manage classes without extra admin",items:[
+["Teacher dashboard","A clear overview of students, classes, assignments and recent activity.","Essential"],
+["Build and edit courses","Create courses and organize lessons into units and topics.","Essential"],
+["Upload and manage materials","Add videos, PDFs, images and class resources.","Essential"],
+["Homework and assignments","Set tasks, due dates and instructions for students.","Essential"],
+["Student performance tracking","See strengths, weak topics, scores and lesson completion.","Essential"],
+["Class groups and batches","Organize students into cohorts, classes or programs.","Useful"],
+["Attendance tracking","Record attendance for live or in-person classes.","Useful"],
+["Private teacher notes","Keep internal notes about individual student needs and progress.","Advanced"]]},
+{title:"Communication and live classes",sub:"Keep everyone in sync",items:[
+["Class calendar and schedule","Show lesson dates, exam dates and deadlines.","Useful"],
+["Live lesson links","Share Zoom or Google Meet links with enrolled students.","Useful"],
+["Email notifications","Send reminders for lessons, homework, enrollment and results.","Useful"],
+["Student help / question inbox","Give students a place to ask questions and receive replies.","Useful"],
+["Private tutoring bookings","Let students request or book one-to-one sessions.","Advanced"]]},
+{title:"Enrollment and payments",sub:"The business side of your teaching",items:[
+["Online registration form","Collect student details and course preferences.","Essential"],
+["Teacher approval for new students","Review applications before activating student accounts.","Useful"],
+["Course enrollment management","Enroll, move or remove students from courses.","Essential"],
+["Online course payments","Accept payments online through a suitable payment provider.","Advanced"],
+["Packages and subscriptions","Offer course bundles, monthly plans or installments.","Advanced"],
+["Invoices and payment records","Track paid amounts and outstanding balances.","Useful"],
+["Discount and referral codes","Offer promotions to new or returning students.","Advanced"]]},
+{title:"Public website and growth",sub:"The first impression for students and parents",items:[
+["Professional academy website","A polished home page introducing your teaching and programs.","Essential"],
+["Teacher profile and credentials","Share your experience, teaching approach and qualifications.","Essential"],
+["Courses and pricing pages","Explain programs, schedules, formats and fees.","Essential"],
+["Contact and inquiry form","Let prospective students and parents get in touch.","Essential"],
+["Student testimonials","Feature approved reviews and success stories.","Useful"],
+["Frequently asked questions","Answer common questions about classes and the SAT.","Useful"],
+["Arabic and English support","Allow visitors to use the website in either language.","Useful"]]},
+{title:"Reports and platform administration",sub:"Keep the platform reliable as it grows",items:[
+["Performance analytics","Understand results across students, topics and exams.","Useful"],
+["Export student reports","Download student records and results as PDF or spreadsheet.","Useful"],
+["Staff roles and permissions","Give assistants access only to the areas they need.","Advanced"],
+["Admin activity history","Keep a record of important account, exam and admin actions.","Advanced"],
+["Secure data and backups","Protect student records, accounts and uploaded resources.","Essential"]]}
+];
+const all=groups.flatMap(g=>g.items.map(x=>({name:x[0],desc:x[1],type:x[2],group:g.title})));
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const categories=$("#categories"), selectedList=$("#selectedList"), toast=$("#toast");
+let current="features";
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function render(){categories.innerHTML=groups.map((g,i)=>'<section class="category"><div class="category-head"><div><h3>'+esc(g.title)+'</h3><p>'+esc(g.sub)+'</p></div><span class="category-count">'+g.items.length+' options</span></div><div class="options">'+g.items.map((it,j)=>{let id='f-'+i+'-'+j,kind=it[2]==='Essential'?'core':it[2]==='Advanced'?'extra':'';return '<label class="option" for="'+id+'"><input id="'+id+'" type="checkbox" data-name="'+esc(it[0])+'" data-group="'+esc(g.title)+'"><span><span class="option-name">'+esc(it[0])+'</span><span class="option-desc">'+esc(it[1])+'</span></span><span class="kind '+kind+'">'+esc(it[2])+'</span></label>';}).join("")+'</div></section>').join("");categories.addEventListener("change",updateSummary);}
+function selected(){return $$('input[type=checkbox][data-name]:checked').map(x=>({name:x.dataset.name,group:x.dataset.group}));}
+function updateSummary(){let s=selected();$("#selectedCount").textContent=s.length+' selected';$("#meterFill").style.width=Math.min(100,s.length/all.length*100)+'%';if(!s.length){selectedList.className='selection-empty';selectedList.textContent='Your selected features will appear here.';return;}selectedList.className='';selectedList.innerHTML='<ul class="selection-list">'+s.map(x=>'<li>'+esc(x.name)+'</li>').join("")+'</ul>';}
+function notify(t){toast.textContent=t;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2400);}
+function show(which){current=which;["features","details","review","success"].forEach(x=>$("#"+x+"View").classList.toggle("hidden",x!==which));$("#summarySide").classList.toggle("hidden",which==="success");["step1","step2","step3"].forEach((id,i)=>{$("#"+id).classList.toggle("active",i===["features","details","review"].indexOf(which));$("#"+id).classList.toggle("done",i<["features","details","review"].indexOf(which));});window.scrollTo({top:0,behavior:"smooth"});}
+function getDetails(){return {teacher:$("#teacher").value.trim(),email:$("#email").value.trim(),academy:$("#academy").value.trim(),students:$("#students").value,market:$("#market").value,language:$("#language").value,priority:$("#priority").value,notes:$("#notes").value.trim()};}
+function makePayload(){return {...getDetails(),selected_features:selected().map(x=>({name:x.name,category:x.group})),submitted_at:new Date().toISOString()};}
+function review(){let d=getDetails(),s=selected(),groupsText=groups.map(g=>{let names=s.filter(x=>x.group===g.title).map(x=>"• "+x.name);return names.length?'<div style="margin:12px 0"><strong>'+esc(g.title)+'</strong><div style="color:#697067;margin-top:5px;line-height:1.8">'+names.map(esc).join("<br>")+'</div></div>':''}).join("");$("#reviewContent").innerHTML='<div class="review-box"><h3>CONTACT</h3><p>'+esc(d.teacher)+' · '+esc(d.email)+(d.academy?'\n'+esc(d.academy):'')+'</p></div><div class="review-box"><h3>ACADEMY DETAILS</h3><p>'+esc(d.students||'Student count not specified')+' students · '+esc(d.market||'Market not specified')+'\nLanguage: '+esc(d.language)+'\nMain priority: '+esc(d.priority||'Not specified')+'</p></div><div class="review-box"><h3>FEATURES SELECTED · '+s.length+'</h3>'+ (groupsText||'<p>No features selected.</p>')+'</div>'+(d.notes?'<div class="review-box"><h3>ADDITIONAL NOTES</h3><p>'+esc(d.notes)+'</p></div>':'');}
+$("#recommended").addEventListener("click",()=>{$$('input[type=checkbox][data-name]').forEach((x,i)=>x.checked=all[i].type==="Essential");updateSummary();notify("Essential features selected. Change any choice you like.");});
+$("#toDetails").addEventListener("click",()=>show("details"));
+$("#backFeatures").addEventListener("click",()=>show("features"));
+$("#toReview").addEventListener("click",()=>{let d=getDetails();if(!d.teacher||!d.email||!$("#email").checkValidity()){notify("Please enter your name and a valid email address.");return;}review();show("review");});
+$("#backDetails").addEventListener("click",()=>show("details"));
+$("#submit").addEventListener("click",async()=>{let btn=$("#submit");btn.disabled=true;btn.textContent="Sending…";try{let res=await fetch("/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(makePayload())});let data=await res.json();if(!res.ok)throw new Error(data.error||"Could not submit your brief.");show("success");}catch(e){notify(e.message||"Something went wrong. Please try again.");btn.disabled=false;btn.textContent="Send my choices ↗";}});
+$("#editAgain").addEventListener("click",()=>{ $$('input[type=checkbox][data-name]').forEach(x=>x.checked=false);["teacher","email","academy","students","market","notes"].forEach(id=>$("#"+id).value="");$("#priority").value="";$("#language").value="English";updateSummary();show("features");});
+render();updateSummary();
+</script>
+</body>
+</html>
