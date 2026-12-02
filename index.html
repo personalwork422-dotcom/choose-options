@@ -151,7 +151,7 @@ $("#submit").addEventListener("click",async()=>{let btn=$("#submit");btn.disable
 $("#editAgain").addEventListener("click",()=>{ $$('input[type=checkbox][data-name]').forEach(x=>x.checked=false);["teacher","email","academy","students","market","notes"].forEach(id=>$("#"+id).value="");$("#priority").value="";$("#language").value="English";updateSummary();show("features");});
 render();restoreDraft();updateSummary();
 $("#featureSearch").addEventListener("input",filterFeatures);
-categories.addEventListener("click",e=>{const btn=e.target.closest("[data-group-select]");if(!btn)return;const group=groups[Number(btn.dataset.groupSelect)];const boxes=$('input[type=checkbox][data-name]').filter(x=>x.dataset.group===group.title);const select=boxes.some(x=>!x.checked);boxes.forEach(x=>x.checked=select);btn.textContent=select?"Clear all":"Select all";updateSummary();saveDraft();});
+categories.addEventListener("click",e=>{const btn=e.target.closest("[data-group-select]");if(!btn)return;const group=groups[Number(btn.dataset.groupSelect)];if(!group)return;const boxes=$('input[type=checkbox][data-name]').filter(x=>x.dataset.group===group.title);const select=boxes.some(x=>!x.checked);boxes.forEach(x=>{x.checked=select;});btn.textContent=select?"Clear all":"Select all";updateSummary();saveDraft();});
 document.addEventListener("input",e=>{if(e.target.matches(".form-panel input,.form-panel select,.form-panel textarea"))saveDraft();});
 categories.addEventListener("change",saveDraft);
 
