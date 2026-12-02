@@ -79,7 +79,8 @@
             </div>
             <h3>Pay by InstaPay · Fawry Yellow Card</h3>
             <div class="care-list">
-              <p><strong>1. Get the recipient card number</strong><span>Copy the academy’s Fawry Yellow Card number from the payment details shared directly with you. The full card number is not displayed on this public website.</span></p>
+              <p><strong>Academy cardholder: <span id="paymentCardholderDisplay">Loading payment details…</span></strong><span id="paymentCardEnding">The card number is retrieved securely when this popup opens.</span><button id="copyPaymentCard" class="btn secondary" style="max-width:230px;margin-top:10px" type="button" disabled>Loading card number…</button><span id="paymentCopyStatus" role="status">Please wait while payment details load.</span></p>
+              <p><strong>1. Copy the card number</strong><span>Use the button above to copy the academy’s Fawry Yellow Card number.</span></p>
               <p><strong>2. Open InstaPay</strong><span>Choose the card transfer option (card icon) in the app.</span></p>
               <p><strong>3. Paste the card number</strong><span>Paste the copied number into the card number field and continue.</span></p>
               <p><strong>4. Enter and verify the installment</strong><span>Enter the amount due, then carefully check the recipient name and amount shown in InstaPay before confirming the transfer.</span></p>
@@ -235,6 +236,37 @@ $("#backFeatures").addEventListener("click",()=>show("features"));
 $("#toReview").addEventListener("click",()=>{let d=getDetails();if(!d.teacher||!d.email||!$("#email").checkValidity()){notify("Please enter your name and a valid email address.");return;}review();show("review");});
 $("#backDetails").addEventListener("click",()=>show("details"));
 $("#submit").addEventListener("click",async()=>{let btn=$("#submit");btn.disabled=true;btn.textContent="Sending…";try{let res=await fetch("/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(makePayload())});let data=await res.json();if(!res.ok)throw new Error(data.error||"Could not submit your brief.");localStorage.removeItem("sat-academy-feature-brief");show("success");$("#investmentModal").classList.remove("hidden");$("#closeInvestment").focus();}catch(e){notify(e.message||"Something went wrong. Please try again.");btn.disabled=false;btn.textContent="Send my choices ↗";}});
+let publicPaymentCardNumber="";
+async function loadPublicPaymentDetails(){
+  const button=$("#copyPaymentCard"),status=$("#paymentCopyStatus");
+  try{
+    const response=await fetch("/api/payment-details",{cache:"no-store"});
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||"Payment details are unavailable.");
+    const number=String(data.card_number||"").replace(/\\s+/g,"");
+    if(!/^\\d{16}$/.test(number)||!data.cardholder_name)throw new Error("Payment details have not been configured.");
+    publicPaymentCardNumber=number;
+    $("#paymentCardholderDisplay").textContent=data.cardholder_name;
+    $("#paymentCardEnding").textContent="Fawry Yellow Card ending in "+number.slice(-4);
+    button.disabled=false;button.textContent="Copy card number";
+    status.textContent="Copy the number, then paste it into InstaPay’s card transfer option.";
+  }catch(error){
+    $("#paymentCardholderDisplay").textContent="Not available";
+    $("#paymentCardEnding").textContent="Please contact the academy for the current payment details.";
+    button.disabled=true;button.textContent="Card number unavailable";
+    status.textContent=error.message||"Payment details could not be loaded.";
+  }
+}
+$("#copyPaymentCard").addEventListener("click",async()=>{
+  if(!publicPaymentCardNumber)return;
+  try{
+    await navigator.clipboard.writeText(publicPaymentCardNumber);
+    $("#copyPaymentCard").textContent="Copied ✓";
+    $("#paymentCopyStatus").textContent="Card number copied. Open InstaPay and paste it into the card field.";
+  }catch{
+    $("#paymentCopyStatus").textContent="Clipboard access was blocked. Please contact the academy for the card number.";
+  }
+});
 function closeInvestment(){ $("#investmentModal").classList.add("hidden"); }
 $("#closeInvestment").addEventListener("click",closeInvestment);
 $("#confirmInvestment").addEventListener("click",closeInvestment);
