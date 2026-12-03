@@ -126,11 +126,11 @@
           <section class="package-section" aria-labelledby="packageHeading">
             <div class="package-heading"><div><div class="eyebrow">Choose your starting point</div><h3 id="packageHeading">Academy packages</h3><p>Select a package. You can still customize the features below.</p></div><span class="package-note">Indicative project estimates</span></div>
             <div class="package-grid" id="packageGrid">
-              <label class="package-card selected" data-package-card="starter"><input type="radio" name="academyPackage" value="starter" checked><span class="package-name">Starter</span><strong class="package-price">EGP 30,000</strong><span class="package-desc">A polished foundation for launching your SAT academy online.</span><span class="package-includes">Website · Student accounts · Courses · Practice · Admin basics</span><span class="package-select">Selected package</span></label>
-              <label class="package-card" data-package-card="growth"><input type="radio" name="academyPackage" value="growth"><span class="package-name">Growth</span><strong class="package-price">EGP 50,000</strong><span class="package-desc">For an active academy managing classes, exams and enrollment.</span><span class="package-includes">Everything in Starter · Teacher workspace · Mock exams · Payments · Reports</span><span class="package-select">Choose Growth</span></label>
+
+              <label class="package-card selected" data-package-card="growth"><input type="radio" name="academyPackage" value="growth" checked><span class="package-name">Growth</span><strong class="package-price">EGP 50,000</strong><span class="package-desc">For an active academy managing classes, exams and enrollment.</span><span class="package-includes">Core website · Teacher workspace · Mock exams · Payments · Reports</span><span class="package-select">Choose Growth</span></label>
               <label class="package-card" data-package-card="complete"><input type="radio" name="academyPackage" value="complete"><span class="package-name">Complete</span><strong class="package-price">EGP 75,000</strong><span class="package-desc">A more advanced platform with AI workflows and deeper management.</span><span class="package-includes">Everything in Growth · AI tools · Advanced analytics · Client portal · Integrations</span><span class="package-select">Choose Complete</span></label>
             </div>
-            <div class="package-estimate"><span>Current package estimate</span><strong id="packageEstimate">EGP 30,000</strong><span id="packageInstallment">50% · EGP 15,000 to start</span></div>
+            <div class="package-estimate"><span>Current package estimate</span><strong id="packageEstimate">EGP 50,000</strong><span id="packageInstallment">50% · EGP 25,000 to start</span></div>
             <p class="package-disclaimer">These are planning estimates, not a final quote. Final pricing depends on confirmed scope, integrations, content volume and third-party costs. Hosting, domain renewals and ongoing care are quoted separately.</p>
           </section>
           <div class="feature-tools"><input class="feature-search" id="featureSearch" type="search" placeholder="Search features, e.g. mock exams or payments" aria-label="Search features"><span class="draft-status" id="draftStatus" role="status">Your progress saves automatically on this device.</span></div>
@@ -163,12 +163,12 @@
             <div class="eyebrow">Project investment</div>
             <h2 id="investmentTitle">Your selected website options</h2>
             <p class="investment-intro">Based on the features and options you selected in this brief, your estimated website development price is <strong>EGP 30,000</strong>. This estimate reflects your selected scope; a different selection may have a different price.</p>
-            <div class="price-total"><span>Selected package estimate</span><strong id="modalPackagePrice">EGP 30,000</strong></div><div class="package-estimate-modal" id="modalPackageName">Starter package<strong>EGP 30,000</strong></div>
+            <div class="price-total"><span>Selected package estimate</span><strong id="modalPackagePrice">EGP 50,000</strong></div><div class="package-estimate-modal" id="modalPackageName">Growth package<strong>EGP 50,000</strong></div>
             <h3>Payment schedule</h3>
             <div class="installments">
-              <div><span>50% · Project start</span><strong id="installment50">EGP 15,000</strong></div>
-              <div><span>30% · Design and development milestone</span><strong id="installment30">EGP 9,000</strong></div>
-              <div><span>20% · Final approval before launch</span><strong id="installment20">EGP 6,000</strong></div>
+              <div><span>50% · Project start</span><strong id="installment50">EGP 25,000</strong></div>
+              <div><span>30% · Design and development milestone</span><strong id="installment30">EGP 15,000</strong></div>
+              <div><span>20% · Final approval before launch</span><strong id="installment20">EGP 10,000</strong></div>
             </div>
             <h3>Pay by InstaPay · Fawry Yellow Card</h3>
             <div class="care-list">
@@ -314,10 +314,10 @@ const groups=[
 ["Admin activity history","Keep a record of important account, exam and admin actions.","Advanced"],
 ["Secure data and backups","Protect student records, accounts and uploaded resources.","Essential"]]}
 ];
-const packages={starter:{name:"Starter",price:30000},growth:{name:"Growth",price:50000},complete:{name:"Complete",price:75000}};
-function selectedPackage(){const input=$('input[name="academyPackage"]:checked');return packages[input?.value]||packages.starter;}
+const packages={growth:{name:"Growth",price:50000},complete:{name:"Complete",price:75000}};
+function selectedPackage(){const input=$('input[name="academyPackage"]:checked');return packages[input?.value]||packages.growth;}
 function formatEGP(value){return "EGP "+Math.round(value).toLocaleString("en-US");}
-function updatePackageUI(){const input=$('input[name="academyPackage"]:checked');const key=input?.value||"starter";const pack=selectedPackage();$("[data-package-card]").forEach(card=>{const active=card.dataset.packageCard===key;card.classList.toggle("selected",active);card.querySelector(".package-select").textContent=active?"Selected package":"Choose "+packages[card.dataset.packageCard].name;});$("#packageEstimate").textContent=formatEGP(pack.price);$("#packageInstallment").textContent="50% · "+formatEGP(pack.price*.5)+" to start";}
+function updatePackageUI(){const input=$('input[name="academyPackage"]:checked');const key=packages[input?.value]?input.value:"growth";const pack=selectedPackage();$("[data-package-card]").forEach(card=>{const active=card.dataset.packageCard===key;card.classList.toggle("selected",active);card.querySelector(".package-select").textContent=active?"Selected package":"Choose "+packages[card.dataset.packageCard].name;});$("#packageEstimate").textContent=formatEGP(pack.price);$("#packageInstallment").textContent="50% · "+formatEGP(pack.price*.5)+" to start";}
 const all=groups.flatMap(g=>g.items.map(x=>({name:x[0],desc:x[1],type:x[2],group:g.title})));
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const categories=$("#categories"), selectedList=$("#selectedList"), toast=$("#toast");
@@ -329,7 +329,7 @@ function updateSummary(){let s=selected();syncGroupButtons();$("#selectedCount")
 
 function syncGroupButtons(){groups.forEach((g,i)=>{const button=categories.querySelector('[data-group-select="'+i+'"]');if(!button)return;const boxes=[...categories.querySelectorAll('input[type="checkbox"][data-name]')].filter(x=>x.dataset.group===g.title);button.textContent=boxes.length&&boxes.every(x=>x.checked)?"Clear all":"Select all";});}
 function filterFeatures(){const q=$("#featureSearch").value.trim().toLowerCase();$(".category").forEach(card=>{let visible=0;card.querySelectorAll(".option").forEach(row=>{const match=!q||row.innerText.toLowerCase().includes(q);row.classList.toggle("hidden",!match);if(match)visible++;});card.classList.toggle("hidden",visible===0);});}
-function saveDraft(){try{const values={};["teacher","email","academy","students","market","language","priority","notes"].forEach(id=>values[id]=$("#"+id).value);values.package=$('input[name="academyPackage"]:checked')?.value||"starter";const checks=$$('input[type=checkbox][data-name]').map(x=>x.checked);localStorage.setItem("sat-academy-feature-brief",JSON.stringify({values,checks,savedAt:Date.now()}));$("#draftStatus").textContent="Draft saved on this device."; }catch(e){$("#draftStatus").textContent="Draft autosave is unavailable in this browser.";}}
+function saveDraft(){try{const values={};["teacher","email","academy","students","market","language","priority","notes"].forEach(id=>values[id]=$("#"+id).value);values.package=$('input[name="academyPackage"]:checked')?.value||"growth";const checks=$$('input[type=checkbox][data-name]').map(x=>x.checked);localStorage.setItem("sat-academy-feature-brief",JSON.stringify({values,checks,savedAt:Date.now()}));$("#draftStatus").textContent="Draft saved on this device."; }catch(e){$("#draftStatus").textContent="Draft autosave is unavailable in this browser.";}}
 function restoreDraft(){try{const raw=localStorage.getItem("sat-academy-feature-brief");if(!raw)return;const draft=JSON.parse(raw);if(draft.values)Object.entries(draft.values).forEach(([id,value])=>{if(id==="package"){const choice=$('input[name="academyPackage"][value="'+value+'"]');if(choice)choice.checked=true;return;}const field=$("#"+id);if(field&&typeof value==="string")field.value=value;});if(Array.isArray(draft.checks))$$('input[type=checkbox][data-name]').forEach((x,i)=>{x.checked=!!draft.checks[i];});$("#draftStatus").textContent="Your previous draft was restored."; }catch(e){$("#draftStatus").textContent="A saved draft could not be restored.";}}
 
 function notify(t){toast.textContent=t;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2400);}
