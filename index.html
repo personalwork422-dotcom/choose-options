@@ -243,8 +243,8 @@ async function loadPublicPaymentDetails(){
     const response=await fetch("/api/payment-details",{cache:"no-store"});
     const data=await response.json();
     if(!response.ok)throw new Error(data.error||"Payment details are unavailable.");
-    const number=String(data.card_number||"").replace(/\\s+/g,"");
-    if(!/^\\d{16}$/.test(number)||!data.cardholder_name)throw new Error("Payment details have not been configured.");
+    const number=String(data.card_number||"").replace(/\s+/g,"");
+    if(!/^\d{16}$/.test(number)||!data.cardholder_name)throw new Error("Payment details have not been configured.");
     publicPaymentCardNumber=number;
     $("#paymentCardholderDisplay").textContent=data.cardholder_name;
     $("#paymentCardEnding").textContent="Fawry Yellow Card ending in "+number.slice(-4);
