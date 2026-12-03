@@ -3,5 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "description": "Teacher-facing SAT platform feature selection brief",
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "web-push": "3.6.7"
+  }
 }
