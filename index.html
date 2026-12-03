@@ -128,8 +128,10 @@
   @media(max-width:760px){.hero{grid-template-columns:1fr;gap:24px;padding-top:44px}.hero-aside{padding:20px}.proposal-strip{grid-template-columns:1fr 1fr;gap:15px}.proposal-strip>div:first-child{grid-column:1/-1}.comparison-heading{display:block}.comparison-note{display:block;margin-top:9px}.journey-panel{display:block}.journey-steps{justify-content:flex-start;margin-top:18px}}
   @media(max-width:420px){.hero h1{font-size:43px}.proposal-strip{gap:12px}.proposal-strip>div:not(:first-child){grid-template-columns:1fr;gap:1px}.comparison-panel{padding:15px}.journey-panel{padding:18px}}
 
-  .welcome-gateway{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:#f5f3ed;color:#20251f;font-family:"DM Sans",sans-serif}
-  .welcome-frame{width:min(680px,100%);padding:clamp(28px,6vw,64px);background:#fffefa;border:1px solid #dfded5;border-radius:20px}
+  .welcome-gateway{--spot-x:50%;--spot-y:50%;position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at var(--spot-x) var(--spot-y),rgba(85,123,109,.12),transparent 230px),#f5f3ed;color:#20251f;font-family:"DM Sans",sans-serif;opacity:1;transform:scale(1);transition:opacity .65s ease,transform .85s cubic-bezier(.2,.8,.2,1)}
+  .welcome-frame{width:min(680px,100%);padding:clamp(28px,6vw,64px);background:#fffefa;border:1px solid #dfded5;border-radius:20px;position:relative;overflow:hidden}
+  .welcome-frame:before{content:"";position:absolute;left:var(--spot-x);top:var(--spot-y);width:220px;height:220px;border:1px solid rgba(85,123,109,.2);border-radius:50%;transform:translate(-50%,-50%) scale(.25);opacity:0;pointer-events:none;transition:transform .8s ease,opacity .8s ease}
+  .welcome-brand,.welcome-content,.welcome-bottom{position:relative;z-index:1}
   .welcome-brand{display:flex;align-items:center;gap:10px;color:#17394b;font-size:11px;font-weight:700;letter-spacing:.12em}
   .welcome-seal{width:32px;height:32px;display:grid;place-items:center;border:1px solid #9ca99e;border-radius:50%;font:20px Newsreader,Georgia,serif}
   .welcome-private{margin-left:auto;color:#697067;font-size:9px;letter-spacing:.08em}
@@ -139,13 +141,23 @@
   .welcome-title span,.welcome-title em{color:#557b6d;font-style:italic}
   .welcome-copy{max-width:460px;margin:0 0 28px;color:#697067;font-size:15px;line-height:1.7}
   .welcome-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-  .welcome-button{min-height:50px;padding:0 20px;border:1px solid #17394b;border-radius:8px;background:#17394b;color:white;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:space-between;gap:26px}
-  .welcome-button:hover{background:#102c3b}
+  .welcome-button{position:relative;isolation:isolate;overflow:hidden;min-height:50px;padding:0 20px;border:1px solid #17394b;border-radius:8px;background:#17394b;color:white;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:space-between;gap:26px;transition:transform .2s ease,background .2s ease}
+  .welcome-button:hover{background:#102c3b;transform:translateY(-2px)}
+  .welcome-button .ripple{position:absolute;z-index:-1;border-radius:50%;background:rgba(255,255,255,.22);transform:scale(0);animation:welcomeRipple .65s ease-out forwards;pointer-events:none}
+  @keyframes welcomeRipple{to{transform:scale(1);opacity:0}}
   .welcome-text-button,.welcome-skip{min-height:44px;padding:0 10px;border:0;background:transparent;color:#557b6d;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
   .welcome-bottom{display:flex;justify-content:space-between;border-top:1px solid #dfded5;padding-top:15px;color:#697067;font-size:9px;letter-spacing:.1em}
   .welcome-bottom strong{color:#557b6d}
   .welcome-skip{position:absolute;right:24px;bottom:20px}
+  .welcome-word{display:inline-block;opacity:0;transform:translateY(.65em);filter:blur(7px);animation:welcomeWord .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--word-delay,0ms)}
+  @keyframes welcomeWord{to{opacity:1;transform:translateY(0);filter:blur(0)}}
+  .welcome-content.is-entering{animation:welcomeScreenIn .75s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes welcomeScreenIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .welcome-gateway.is-exiting{opacity:0;transform:scale(1.09);pointer-events:none}
+  .welcome-gateway.is-exiting .welcome-frame{transition:transform .85s cubic-bezier(.2,.8,.2,1);transform:scale(.96)}
+  .welcome-gateway.is-rippling .welcome-frame:before{opacity:1;transform:translate(-50%,-50%) scale(1)}
   @media(max-width:520px){.welcome-gateway{padding:16px}.welcome-frame{padding:26px 22px;border-radius:14px}.welcome-private{font-size:8px}.welcome-content{padding:64px 0 36px}.welcome-title{font-size:clamp(48px,13vw,64px)}.welcome-actions{align-items:stretch;flex-direction:column}.welcome-button,.welcome-text-button{width:100%;justify-content:center;min-height:52px}.welcome-skip{right:16px;bottom:8px}.welcome-bottom{font-size:8px}}
+  @media(prefers-reduced-motion:reduce){.welcome-gateway,.welcome-frame,.welcome-word,.welcome-content.is-entering,.welcome-gateway.is-exiting .welcome-frame{animation:none!important;transition:none!important;transform:none!important;filter:none!important}.welcome-word{opacity:1}}
 </style>
 </head>
 <body>\n  <section class="welcome-gateway" id="welcomeGateway" aria-label="Welcome">
@@ -170,27 +182,68 @@
   </div>
   <button class="welcome-skip" id="welcomeSkip" type="button">Skip to the brief</button>
 </section>
+
 <script>
 (function(){
   const gateway=document.getElementById("welcomeGateway");
+  const frame=gateway?.querySelector(".welcome-frame");
   const question=document.getElementById("welcomeQuestion");
   const greeting=document.getElementById("welcomeGreeting");
   const count=document.getElementById("welcomePageCount");
+  const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function animateWords(root){
+    if(!root||reduceMotion)return;
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    const nodes=[];while(walker.nextNode())if(walker.currentNode.textContent.trim())nodes.push(walker.currentNode);
+    let index=0;
+    nodes.forEach(node=>{
+      const parts=node.textContent.split(/(\s+)/);
+      const fragment=document.createDocumentFragment();
+      parts.forEach(part=>{
+        if(!part.trim()){fragment.appendChild(document.createTextNode(part));return;}
+        const word=document.createElement("span");word.className="welcome-word";word.style.setProperty("--word-delay",(index++*95)+"ms");word.textContent=part;fragment.appendChild(word);
+      });
+      node.replaceWith(fragment);
+    });
+  }
   function showGreeting(){
     if(!question||!greeting||!count)return;
     question.classList.add("hidden");
     greeting.classList.remove("hidden");
+    greeting.classList.add("is-entering");
     count.textContent="02 / 02";
+    animateWords(greeting);
   }
   function enterBrief(){
     if(!gateway)return;
-    gateway.classList.add("hidden");
-    document.body.style.overflow="";
+    gateway.classList.add("is-exiting");
+    window.setTimeout(()=>{
+      gateway.classList.add("hidden");
+      document.body.style.overflow="";
+    },reduceMotion?0:850);
   }
+  function ripple(event){
+    const button=event.currentTarget;
+    const rect=button.getBoundingClientRect();
+    const size=Math.max(rect.width,rect.height)*2;
+    const wave=document.createElement("span");
+    wave.className="ripple";wave.style.width=size+"px";wave.style.height=size+"px";
+    wave.style.left=(event.clientX-rect.left-size/2)+"px";wave.style.top=(event.clientY-rect.top-size/2)+"px";
+    button.appendChild(wave);wave.addEventListener("animationend",()=>wave.remove(),{once:true});
+  }
+  gateway?.querySelectorAll(".welcome-button").forEach(button=>button.addEventListener("click",ripple));
   document.getElementById("welcomeDoingWell")?.addEventListener("click",showGreeting);
   document.getElementById("welcomeContinue")?.addEventListener("click",showGreeting);
   document.getElementById("enterBrief")?.addEventListener("click",enterBrief);
   document.getElementById("welcomeSkip")?.addEventListener("click",enterBrief);
+  gateway?.addEventListener("pointermove",event=>{
+    if(event.pointerType!=="mouse"||reduceMotion)return;
+    const rect=gateway.getBoundingClientRect();
+    gateway.style.setProperty("--spot-x",(event.clientX-rect.left)+"px");
+    gateway.style.setProperty("--spot-y",(event.clientY-rect.top)+"px");
+    gateway.classList.add("is-rippling");
+  },{passive:true});
+  animateWords(question);
   document.body.style.overflow="hidden";
 })();
 </script>
