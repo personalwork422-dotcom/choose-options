@@ -103,7 +103,7 @@ const Student: React.FC = () => {
     <div style={{position: "absolute", right: 50, top: 142, transform: `translateX(${interpolate(f, [0, 35], [80, 0], {extrapolateRight: "clamp"})}px)`, opacity: interpolate(f, [0, 24], [0, 1], {extrapolateRight: "clamp"})}}>
       <Browser width={700} height={510}>
         <div style={{display: "grid", gridTemplateColumns: "150px 1fr", height: 468}}>
-          <div style={{background: "#F5F3EE", padding: 19, borderRight: `1px solid ${C.line}"}}>
+          <div style={{background: "#F5F3EE", padding: 19, borderRight: `1px solid ${C.line}`}}>
             <div style={{fontFamily: serif, fontSize: 20, marginBottom: 28}}>My learning</div>
             {["Overview", "Practice", "Mock exams", "My progress"].map((t, i) => <div key={t} style={{padding: "11px 9px", marginBottom: 5, borderRadius: 6, fontSize: 11, color: i === 1 ? C.navy : C.muted, background: i === 1 ? C.greenSoft : "transparent", fontWeight: i === 1 ? 700 : 400}}>{t}</div>)}
           </div>
