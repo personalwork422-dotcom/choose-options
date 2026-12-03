@@ -1,5 +1,5 @@
 const { hasAdminSession } = require("./_auth");
-const { db, notifyAdmin } = require("../_support");
+const { db, notifyAdmin } = require("../../lib/support");
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store, private");
