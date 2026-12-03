@@ -25,7 +25,7 @@
     @media(max-width:560px){.feature-tools{align-items:stretch;flex-direction:column}.draft-status{white-space:normal}.category-head{align-items:flex-start}.category-actions{flex-direction:column;gap:2px;align-items:flex-end}}
     @media(max-width:850px){.hero{grid-template-columns:1fr;gap:20px;padding-top:56px}.hero-aside{border-left:0;border-top:1px solid var(--line);padding:14px 0 0}.workspace{grid-template-columns:1fr}.sidebar{position:static;grid-row:1}.selection-list{max-height:120px}}
     @media(max-width:560px){.wrap{width:calc(100% - 28px)}.top-note{display:none}.hero{padding:42px 0 30px}h1{font-size:48px}.steps{gap:5px}.step{font-size:9px;gap:5px}.step b{width:21px;height:21px}.step-line{width:14px}.section-top h2{font-size:27px}.option{grid-template-columns:20px 1fr}.kind{grid-column:2;justify-self:start;margin-top:-5px}.form-panel{padding:18px}.form-grid{grid-template-columns:1fr}.form-row.full{grid-column:auto}.actions{flex-direction:column-reverse}.actions .btn{width:100%}.footer{flex-direction:column}}
-  </style>
+  .live-support-launch{position:fixed;right:22px;bottom:22px;z-index:90;border:0;border-radius:999px;background:#17394b;color:#fff;padding:14px 19px;font:700 12px "DM Sans",sans-serif;box-shadow:0 5px 22px #20251f24;cursor:pointer}.live-support-panel{position:fixed;right:22px;bottom:82px;z-index:91;width:min(365px,calc(100vw - 28px));height:min(520px,calc(100vh - 120px));background:#fffefa;border:1px solid #dfded5;border-radius:14px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 42px #20251f24}.live-support-panel[hidden]{display:none}.live-support-head{padding:16px 18px;background:#17394b;color:#fff;display:flex;justify-content:space-between;align-items:center}.live-support-head strong{font:400 20px Newsreader,serif}.live-support-head button{border:0;background:transparent;color:#fff;font-size:22px;cursor:pointer}.live-support-sub{font-size:10px;color:#dce7e0;margin-top:3px}.live-support-log{padding:14px;flex:1;overflow:auto;display:flex;flex-direction:column;gap:9px;background:#faf9f6}.live-support-message{max-width:88%;align-self:flex-start;background:#f0eee8;border-radius:10px;padding:9px 11px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.live-support-message.visitor{align-self:flex-end;background:#e6eeea}.live-support-message small{display:block;color:#697067;font-size:9px;margin-top:4px}.live-support-form{padding:12px;border-top:1px solid #dfded5;display:grid;gap:8px}.live-support-form input,.live-support-form textarea{width:100%;border:1px solid #dfded5;border-radius:7px;padding:9px 10px;background:#fffefa;color:#20251f;font:12px "DM Sans",sans-serif}.live-support-form textarea{min-height:62px;resize:vertical}.live-support-form button{border:0;border-radius:7px;background:#17394b;color:white;padding:10px;font:700 11px "DM Sans",sans-serif;cursor:pointer}.live-support-form button:disabled{opacity:.6;cursor:wait}.live-support-status{font-size:10px;color:#697067;min-height:14px}.live-support-trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}</style>
 </head>
 <body>
   <header class="top"><div class="wrap top-inner"><div class="identity"><span class="seal">N</span><span>SAT ACADEMY · PLATFORM BRIEF</span></div><div class="top-note">A short planning exercise · 3–5 minutes</div></div></header>
@@ -281,5 +281,41 @@ categories.addEventListener("change",()=>{updateSummary();saveDraft();});
 
 
 </script>
-</body>
+<button id="liveSupportLaunch" class="live-support-launch" type="button" aria-expanded="false" aria-controls="liveSupportPanel">Live support · Chat with us</button>
+<section id="liveSupportPanel" class="live-support-panel" role="dialog" aria-label="Live support chat" hidden>
+ <div class="live-support-head"><div><strong>How can we help?</strong><div class="live-support-sub">Send us a message. We'll reply as soon as possible.</div></div><button id="liveSupportClose" type="button" aria-label="Close chat">×</button></div>
+ <div id="liveSupportLog" class="live-support-log" aria-live="polite"><div class="live-support-message">Hello! Leave a message and our team will get back to you.</div></div>
+ <form id="liveSupportForm" class="live-support-form">
+  <div id="liveSupportIdentity"><input id="liveSupportName" maxlength="100" placeholder="Your name" autocomplete="name" required><input id="liveSupportEmail" maxlength="160" type="email" placeholder="Email (optional)" autocomplete="email"></div>
+  <textarea id="liveSupportMessage" maxlength="2000" placeholder="Type your message…" required></textarea>
+  <input class="live-support-trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button id="liveSupportSend" type="submit">Send message</button><div id="liveSupportStatus" class="live-support-status" role="status">Replies appear here while this chat is open.</div>
+ </form>
+</section>
+<script>
+(()=>{
+ const $=s=>document.querySelector(s);
+ const launch=$("#liveSupportLaunch"),panel=$("#liveSupportPanel"),form=$("#liveSupportForm"),log=$("#liveSupportLog"),status=$("#liveSupportStatus"),send=$("#liveSupportSend");
+ let conversationId="",poll=null;
+ try{conversationId=localStorage.getItem("sat-support-conversation")||"";const n=localStorage.getItem("sat-support-name")||"";const e=localStorage.getItem("sat-support-email")||"";if(n)$("#liveSupportName").value=n;if(e)$("#liveSupportEmail").value=e;if(conversationId)$("#liveSupportIdentity").hidden=true;}catch{}
+ function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+ function renderMessages(messages){log.innerHTML=messages.length?messages.map(m=>'<div class="live-support-message '+(m.sender==="visitor"?"visitor":"")+'">'+escapeHtml(m.message)+'<small>'+(m.sender==="visitor"?"You":"SAT Academy")+' · '+escapeHtml(new Date(m.created_at).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}))+'</small></div>').join(""):'<div class="live-support-message">Your chat is ready. Send us a message.</div>';log.scrollTop=log.scrollHeight;}
+ async function refreshMessages(){if(!conversationId)return;try{const r=await fetch("/api/support/messages?conversation_id="+encodeURIComponent(conversationId),{cache:"no-store"});const d=await r.json();if(!r.ok)throw new Error(d.error||"Chat unavailable.");renderMessages(d.messages||[]);}catch(e){status.textContent=e.message||"Connection issue. Please try again.";} }
+ function startPolling(){if(poll)clearInterval(poll);if(conversationId)poll=setInterval(refreshMessages,4000);}
+ launch.addEventListener("click",()=>{panel.hidden=false;launch.setAttribute("aria-expanded","true");if(conversationId){refreshMessages();startPolling();}$("#liveSupportMessage").focus();});
+ $("#liveSupportClose").addEventListener("click",()=>{panel.hidden=true;launch.setAttribute("aria-expanded","false");if(poll){clearInterval(poll);poll=null;}});
+ form.addEventListener("submit",async e=>{
+  e.preventDefault();const message=$("#liveSupportMessage").value.trim(),name=$("#liveSupportName").value.trim(),email=$("#liveSupportEmail").value.trim();if(!message)return;if(!conversationId&&!name){status.textContent="Please enter your name.";return;}
+  send.disabled=true;send.textContent="Sending…";status.textContent="";
+  try{
+   const r=await fetch("/api/support/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({conversation_id:conversationId,name,email,message,website:form.elements.website.value})});
+   const d=await r.json();if(!r.ok)throw new Error(d.error||"Message could not be sent.");
+   conversationId=d.conversation_id;try{localStorage.setItem("sat-support-conversation",conversationId);localStorage.setItem("sat-support-name",name);localStorage.setItem("sat-support-email",email);}catch{}
+   $("#liveSupportIdentity").hidden=true;$("#liveSupportMessage").value="";status.textContent="Message sent. We'll reply here shortly.";await refreshMessages();startPolling();
+  }catch(err){status.textContent=err.message||"Could not send your message.";}
+  finally{send.disabled=false;send.textContent="Send message";}
+ });
+ if(conversationId)refreshMessages();
+})();
+</script></body>
 </html>
