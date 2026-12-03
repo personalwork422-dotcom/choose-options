@@ -1,5 +1,5 @@
 const { hasAdminSession } = require("./_auth");
-const { db } = require("../_support");
+const { db } = require("../../lib/support");
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store, private");
   if (!hasAdminSession(req)) return res.status(401).json({ error: "Please sign in again." });
