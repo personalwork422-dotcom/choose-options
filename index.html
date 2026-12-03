@@ -149,7 +149,7 @@
   .welcome-bottom{display:flex;justify-content:space-between;border-top:1px solid #dfded5;padding-top:15px;color:#697067;font-size:9px;letter-spacing:.1em}
   .welcome-bottom strong{color:#557b6d}
   .welcome-skip{position:absolute;right:24px;bottom:20px}
-  .welcome-word{display:inline-block;opacity:0;transform:translateY(.65em);filter:blur(7px);animation:welcomeWord .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--word-delay,0ms)}
+  .welcome-word-run{display:inline}\n  .welcome-word{display:inline-block;opacity:0;transform:translateY(.65em);filter:blur(7px);animation:welcomeWord .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--word-delay,0ms)}
   @keyframes welcomeWord{to{opacity:1;transform:translateY(0);filter:blur(0)}}
   .welcome-content.is-entering{animation:welcomeScreenIn .75s cubic-bezier(.2,.8,.2,1) both}
   @keyframes welcomeScreenIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
@@ -186,7 +186,6 @@
 <script>
 (function(){
   const gateway=document.getElementById("welcomeGateway");
-  const frame=gateway?.querySelector(".welcome-frame");
   const question=document.getElementById("welcomeQuestion");
   const greeting=document.getElementById("welcomeGreeting");
   const count=document.getElementById("welcomePageCount");
@@ -197,13 +196,15 @@
     const nodes=[];while(walker.nextNode())if(walker.currentNode.textContent.trim())nodes.push(walker.currentNode);
     let index=0;
     nodes.forEach(node=>{
-      const parts=node.textContent.split(/(\s+)/);
+      const parts=node.textContent.split(/(\\s+)/);
+      const run=document.createElement("span");run.className="welcome-word-run";
       const fragment=document.createDocumentFragment();
       parts.forEach(part=>{
         if(!part.trim()){fragment.appendChild(document.createTextNode(part));return;}
         const word=document.createElement("span");word.className="welcome-word";word.style.setProperty("--word-delay",(index++*95)+"ms");word.textContent=part;fragment.appendChild(word);
       });
-      node.replaceWith(fragment);
+      run.appendChild(fragment);
+      node.replaceWith(run);
     });
   }
   function showGreeting(){
