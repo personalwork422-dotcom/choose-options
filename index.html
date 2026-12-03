@@ -189,6 +189,19 @@
   @media(max-width:520px){.welcome-gateway:before{width:115vw}.welcome-gateway:after{width:150vw}.welcome-frame{animation-duration:.85s}}
   @media(prefers-reduced-motion:reduce){.welcome-gateway:before,.welcome-gateway:after,.welcome-frame,.welcome-frame:after,.welcome-seal,.welcome-seal:after,.welcome-kicker,.welcome-copy,.welcome-actions,.welcome-bottom,.welcome-content.is-entering .welcome-title{animation:none!important}.welcome-frame{will-change:auto}}
 
+
+  .welcome-video{position:fixed;inset:0;z-index:120;background:#f5f3ed;color:#20251f;display:grid;place-items:center;padding:clamp(18px,4vw,52px);overflow-y:auto}
+  .welcome-video-inner{width:min(980px,100%);margin:auto}
+  .welcome-video-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px;font-size:10px;font-weight:700;letter-spacing:.14em;color:#557b6d;text-transform:uppercase}
+  .welcome-video-top span:last-child{color:#697067;font-weight:500;letter-spacing:.06em}
+  .welcome-video h2{font:400 clamp(34px,5vw,56px)/1.04 Newsreader,Georgia,serif;letter-spacing:-.035em;margin:0 0 10px}
+  .welcome-video-copy{color:#697067;font-size:14px;margin:0 0 24px}
+  .welcome-video-frame{position:relative;background:#111;border:1px solid #dfded5;border-radius:14px;overflow:hidden;box-shadow:0 18px 60px rgba(20,25,20,.12)}
+  .welcome-video-frame video{display:block;width:100%;max-height:min(62vh,620px);aspect-ratio:16/9;object-fit:contain;background:#111}
+  .welcome-video-actions{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:18px}
+  .welcome-video-actions .welcome-button{min-width:190px}
+  .welcome-video-skip{border:0;background:transparent;color:#557b6d;text-decoration:underline;text-underline-offset:4px;font-size:12px;font-weight:700;padding:12px}
+  @media(max-width:560px){.welcome-video{padding:18px 14px}.welcome-video-top{font-size:8px;margin-bottom:20px}.welcome-video-copy{font-size:12px;line-height:1.6}.welcome-video-frame{border-radius:10px}.welcome-video-frame video{max-height:48vh}.welcome-video-actions{align-items:stretch;flex-direction:column-reverse}.welcome-video-actions .welcome-button{width:100%}.welcome-video-skip{width:100%;min-height:44px}}
 </style>
 </head>
 <body>\n  <section class="welcome-gateway" id="welcomeGateway" aria-label="Welcome">
@@ -212,6 +225,23 @@
     <div class="welcome-bottom"><span>SAT ACADEMY · PLATFORM BRIEF</span><span id="welcomePageCount">01 / 02</span></div>
   </div>
   <button class="welcome-skip" id="welcomeSkip" type="button">Skip to the brief</button>
+</section>
+<section class="welcome-video hidden" id="welcomeVideo" aria-label="Northstar introduction video">
+  <div class="welcome-video-inner">
+    <div class="welcome-video-top"><span>Northstar / SAT Academy</span><span>01 — A quick introduction</span></div>
+    <h2>Here's what we're building.</h2>
+    <p class="welcome-video-copy">Take a moment to watch the walkthrough, then explore the platform brief.</p>
+    <div class="welcome-video-frame">
+      <video id="northstarWelcomeVideo" controls playsinline preload="metadata">
+        <source src="https://files2.heygen.ai/aws_pacific/avatar_tmp/54812c5a81b04a1ca7693c272d8fdb29/6ffceb638d59b213997155ad5f8aa034.mp4?Expires=1796929782&Signature=bDGz4km-j8KPd4-467K5gIO7~QOBI52h~im0bVF66zM5Ut0LfLpQmh0qrZzQjyDD~E5SR0GjgCWnXxd-4ptRABZSpSrHIFySyU-ETTmAS56ANs6ePgdkrz1HhgGXsWFB7XzdMQwPal6uOlcYPmqeZJeeqeXtbzrcqntyghY5eCwwpWQjlVb0oPTOSGuFlTx4JUA~3TCHwSzw0Rszbx9HzxIkD43htBpmWSKbK1wXdTpcg3lpcauJMwuTxh6ZLtakhVhL2Gex-EUSI~27F5cbIryEexoXKFZbqG~cL9YvEVS4q3pYfR3vxTEQ~dYjjHvCUD1OnBhbVvKfUMfTYpmb5A__&Key-Pair-Id=K3H8X2ML80PLF9" type="video/mp4">
+        Your browser does not support HTML video.
+      </video>
+    </div>
+    <div class="welcome-video-actions">
+      <button class="welcome-video-skip" id="skipWelcomeVideo" type="button">Skip video and view the brief</button>
+      <button class="welcome-button" id="continueAfterVideo" type="button">Continue to the brief <span>↗</span></button>
+    </div>
+  </div>
 </section>
 
 <script>
@@ -246,13 +276,26 @@
     count.textContent="02 / 02";
     animateWords(greeting);
   }
-  function enterBrief(){
+  function exitToBrief(){
+    const videoScreen=document.getElementById("welcomeVideo");
+    const video=document.getElementById("northstarWelcomeVideo");
+    video?.pause();
+    if(videoScreen)videoScreen.classList.add("hidden");
     if(!gateway)return;
     gateway.classList.add("is-exiting");
     window.setTimeout(()=>{
       gateway.classList.add("hidden");
       document.body.style.overflow="";
     },reduceMotion?0:850);
+  }
+  function showWelcomeVideo(){
+    if(!gateway)return;
+    const videoScreen=document.getElementById("welcomeVideo");
+    const video=document.getElementById("northstarWelcomeVideo");
+    gateway.classList.add("hidden");
+    if(videoScreen)videoScreen.classList.remove("hidden");
+    document.body.style.overflow="hidden";
+    if(video){video.currentTime=0;const playback=video.play();if(playback?.catch)playback.catch(()=>{});}
   }
   function ripple(event){
     const button=event.currentTarget;
@@ -266,8 +309,11 @@
   gateway?.querySelectorAll(".welcome-button").forEach(button=>button.addEventListener("click",ripple));
   document.getElementById("welcomeDoingWell")?.addEventListener("click",showGreeting);
   document.getElementById("welcomeContinue")?.addEventListener("click",showGreeting);
-  document.getElementById("enterBrief")?.addEventListener("click",enterBrief);
-  document.getElementById("welcomeSkip")?.addEventListener("click",enterBrief);
+  document.getElementById("enterBrief")?.addEventListener("click",showWelcomeVideo);
+  document.getElementById("welcomeSkip")?.addEventListener("click",exitToBrief);
+  document.getElementById("skipWelcomeVideo")?.addEventListener("click",exitToBrief);
+  document.getElementById("continueAfterVideo")?.addEventListener("click",exitToBrief);
+  document.getElementById("northstarWelcomeVideo")?.addEventListener("ended",exitToBrief);
   gateway?.addEventListener("pointermove",event=>{
     if(event.pointerType!=="mouse"||reduceMotion)return;
     const rect=gateway.getBoundingClientRect();
