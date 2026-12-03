@@ -2,6 +2,9 @@
   "functions": {
     "api/submit.js": {
       "maxDuration": 10
+    },
+    "api/admin/generate-sat-questions.js": {
+      "maxDuration": 60
     }
   }
 }
