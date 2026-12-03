@@ -128,46 +128,56 @@
   @media(max-width:760px){.hero{grid-template-columns:1fr;gap:24px;padding-top:44px}.hero-aside{padding:20px}.proposal-strip{grid-template-columns:1fr 1fr;gap:15px}.proposal-strip>div:first-child{grid-column:1/-1}.comparison-heading{display:block}.comparison-note{display:block;margin-top:9px}.journey-panel{display:block}.journey-steps{justify-content:flex-start;margin-top:18px}}
   @media(max-width:420px){.hero h1{font-size:43px}.proposal-strip{gap:12px}.proposal-strip>div:not(:first-child){grid-template-columns:1fr;gap:1px}.comparison-panel{padding:15px}.journey-panel{padding:18px}}
 
-  .welcome-gateway{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:#f5f3ed;color:#20251f}
-  .welcome-frame{width:min(900px,100%);min-height:min(620px,calc(100dvh - 48px));border:1px solid #d9d7cd;background:#fffefa;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,5vw,58px);position:relative;overflow:hidden}
-  .welcome-frame:after{content:"N";position:absolute;right:-24px;bottom:-145px;font-family:Newsreader,Georgia,serif;font-size:clamp(280px,45vw,520px);line-height:1;color:#f5f3ed;pointer-events:none;z-index:0}
+  .welcome-gateway{--night:#080d18;--panel:#101a2b;--lime:#d6ff43;--cyan:#72e5f4;position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:clamp(10px,2vw,24px);overflow:hidden;background:radial-gradient(ellipse at 82% 18%,rgba(35,91,132,.34),transparent 34%),radial-gradient(ellipse at 12% 88%,rgba(114,229,244,.12),transparent 32%),var(--night);color:#f7f8fc;font-family:"DM Sans",sans-serif}
+  .welcome-gateway:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 92%);pointer-events:none}
+  .welcome-frame{width:min(1120px,100%);min-height:min(720px,calc(100dvh - 32px));position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,5vw,64px);border:1px solid rgba(255,255,255,.13);border-radius:28px;background:linear-gradient(135deg,rgba(17,28,46,.97),rgba(8,14,25,.94));box-shadow:0 30px 100px rgba(0,0,0,.42)}
+  .welcome-frame:before{content:"";position:absolute;width:min(56vw,650px);aspect-ratio:1;right:-12%;top:10%;border-radius:50%;border:1px solid rgba(114,229,244,.23);box-shadow:0 0 0 42px rgba(114,229,244,.025),0 0 0 90px rgba(114,229,244,.02),inset 0 0 90px rgba(114,229,244,.06);z-index:-1;animation:welcomeOrbit 18s linear infinite}
+  .welcome-frame:after{content:"N";position:absolute;right:2%;bottom:-30%;font:italic clamp(300px,48vw,600px)/1 Newsreader,Georgia,serif;color:rgba(255,255,255,.025);pointer-events:none;z-index:-1}
   .welcome-brand,.welcome-content,.welcome-bottom{position:relative;z-index:1}
-  .welcome-brand{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:700;letter-spacing:.14em}
-  .welcome-seal{width:34px;height:34px;border:1px solid #9ca99e;border-radius:50%;display:grid;place-items:center;color:#17394b;font:20px Newsreader,Georgia,serif;letter-spacing:0}
-  .welcome-private{margin-left:auto;color:#697067;font-size:9px;letter-spacing:.12em}
-  .welcome-content{max-width:650px;padding:55px 0}
-  .welcome-kicker{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:#557b6d;margin-bottom:18px}
-  .welcome-title{font:400 clamp(54px,9vw,96px)/.98 Newsreader,Georgia,serif;letter-spacing:-.05em;margin:0 0 20px;max-width:700px}
-  .welcome-title span{color:#a47742}.welcome-title em{font-style:italic;color:#557b6d}
-  .welcome-copy{font-size:15px;line-height:1.8;color:#697067;max-width:470px;margin:0 0 30px}
-  .welcome-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-  .welcome-button{display:inline-flex;align-items:center;gap:35px;border:1px solid #17394b;background:#17394b;color:#fff;padding:15px 19px;font-size:12px;font-weight:700;min-height:50px;transition:background .2s ease}
-  .welcome-button:hover{background:#102c3b}.welcome-button span{font-size:17px}
-  .welcome-text-button{border:0;background:transparent;color:#57534e;text-decoration:underline;text-underline-offset:4px;font-size:12px;padding:12px 0}
-  .welcome-bottom{border-top:1px solid #dfded5;padding-top:16px;display:flex;justify-content:space-between;gap:12px;color:#697067;font-size:9px;font-weight:700;letter-spacing:.12em}
-  @media(max-width:520px){.welcome-gateway{padding:12px}.welcome-frame{min-height:calc(100dvh - 24px);padding:24px 20px}.welcome-content{padding:35px 0}.welcome-title{font-size:clamp(48px,13vw,70px)}.welcome-copy{font-size:14px}.welcome-brand{font-size:10px}.welcome-private{font-size:8px}.welcome-actions{align-items:flex-start;flex-direction:column;gap:8px}}
-  @media(prefers-reduced-motion:no-preference){.welcome-content:not(.hidden){animation:welcomeReveal .55s ease both}@keyframes welcomeReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}}
+  .welcome-brand{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.18em;color:#fff}
+  .welcome-seal{width:42px;height:42px;border:1px solid rgba(214,255,67,.65);border-radius:14px;display:grid;place-items:center;color:var(--lime);font:24px Newsreader,Georgia,serif;letter-spacing:0;transform:rotate(-7deg)}
+  .welcome-private{margin-left:auto;color:#aab5c7;font-size:10px;letter-spacing:.16em}
+  .welcome-content{max-width:820px;padding:clamp(35px,7vh,78px) 0}
+  .welcome-kicker{display:inline-flex;align-items:center;gap:10px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.2em;color:var(--cyan);margin-bottom:22px}
+  .welcome-kicker:before{content:"";width:24px;height:2px;background:var(--lime);box-shadow:0 0 14px rgba(214,255,67,.8)}
+  .welcome-title{font:500 clamp(64px,10vw,124px)/.88 Newsreader,Georgia,serif;letter-spacing:-.065em;margin:0 0 26px;max-width:900px;color:#f7f8fc}
+  .welcome-title span{color:var(--lime)}.welcome-title em{font-style:normal;color:var(--lime);text-shadow:0 0 34px rgba(214,255,67,.15)}
+  .welcome-copy{font-size:clamp(15px,1.7vw,19px);line-height:1.7;color:#aeb9ca;max-width:510px;margin:0 0 34px}
+  .welcome-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .welcome-button{display:inline-flex;align-items:center;justify-content:space-between;gap:42px;min-width:230px;min-height:62px;padding:0 20px;border:1px solid var(--lime);border-radius:12px;background:var(--lime);color:#101827;font-size:14px;font-weight:800;transition:transform .2s,box-shadow .2s,background .2s}
+  .welcome-button:hover{transform:translateY(-3px);box-shadow:0 12px 34px rgba(214,255,67,.2);background:#e4ff79}.welcome-button span{font-size:22px}
+  .welcome-text-button{border:1px solid rgba(255,255,255,.18);border-radius:12px;background:rgba(255,255,255,.04);color:#e2e8f0;font-size:13px;font-weight:600;padding:19px 22px;min-height:58px}
+  .welcome-text-button:hover{background:rgba(255,255,255,.1)}
+  .welcome-bottom{border-top:1px solid rgba(255,255,255,.14);padding-top:18px;display:flex;justify-content:space-between;gap:12px;color:#8492a8;font-size:10px;font-weight:700;letter-spacing:.16em}
+  .welcome-bottom strong{color:var(--lime);font-weight:800}
+  .welcome-skip{position:absolute;right:clamp(24px,5vw,64px);bottom:clamp(64px,10vh,100px);z-index:3;border:0;background:none;color:#8794a8;font-size:11px;text-decoration:underline;text-underline-offset:4px}
+  .welcome-skip:hover{color:white}
+  @keyframes welcomeOrbit{to{transform:rotate(360deg)}}
+  @media(max-width:520px){.welcome-gateway{padding:0}.welcome-frame{width:100%;min-height:100dvh;border:0;border-radius:0;padding:25px 23px calc(28px + env(safe-area-inset-bottom))}.welcome-frame:before{width:115vw;right:-55%;top:24%}.welcome-brand{font-size:10px}.welcome-seal{width:36px;height:36px}.welcome-private{font-size:8px}.welcome-content{padding:35px 0 95px}.welcome-title{font-size:clamp(62px,15vw,88px);line-height:.9}.welcome-copy{font-size:15px;max-width:330px}.welcome-actions{align-items:stretch;flex-direction:column;gap:12px}.welcome-button,.welcome-text-button{width:100%;min-height:58px}.welcome-bottom{font-size:8px;letter-spacing:.1em}.welcome-skip{right:23px;bottom:82px}}
+  @media(prefers-reduced-motion:reduce){.welcome-frame:before{animation:none}}
+  @media(prefers-reduced-motion:no-preference){.welcome-content:not(.hidden){animation:welcomeReveal .7s cubic-bezier(.2,.8,.2,1) both}@keyframes welcomeReveal{from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}}
 </style>
 </head>
-<body>\n  <section class="welcome-gateway" id="welcomeGateway" aria-label="Welcome">
+<body>\n  <section class="welcome-gateway" id="welcomeGateway" aria-label="Personal welcome">
     <div class="welcome-frame">
-      <div class="welcome-brand"><span class="welcome-seal">N</span><span>SAT ACADEMY</span><span class="welcome-private">PERSONAL WELCOME</span></div>
+      <div class="welcome-brand"><span class="welcome-seal">N</span><span>NORTHSTAR <span style="color:#d6ff43">/</span> SAT ACADEMY</span><span class="welcome-private">A PRIVATE EXPERIENCE · 2026</span></div>
       <div class="welcome-content" id="welcomeQuestion">
-        <div class="welcome-kicker">A moment before we begin</div>
-        <h1 class="welcome-title">How are you<span>?</span></h1>
-        <p class="welcome-copy">We hope your day is going well. It’s a pleasure to have you here.</p>
+        <div class="welcome-kicker">Before we build something great</div>
+        <h1 class="welcome-title">Yo, how's<br>your day<span>?</span></h1>
+        <p class="welcome-copy">Big ideas start with a good conversation. Ready to see what we can create for your academy?</p>
         <div class="welcome-actions">
-          <button class="welcome-button" id="welcomeDoingWell" type="button">I'm doing well <span>↗</span></button>
-          <button class="welcome-text-button" id="welcomeContinue" type="button">Let's get started</button>
+          <button class="welcome-button" id="welcomeDoingWell" type="button">Let's make it happen <span>↗</span></button>
+          <button class="welcome-text-button" id="welcomeContinue" type="button">Skip intro</button>
         </div>
       </div>
       <div class="welcome-content hidden" id="welcomeGreeting" aria-live="polite">
-        <div class="welcome-kicker">SAT Academy · Platform brief</div>
-        <h1 class="welcome-title">Welcome,<br><em>Mr. Abdulla Khaled.</em></h1>
-        <p class="welcome-copy">We’re glad you’re here. Your platform brief is ready — let’s shape something exceptional for your academy.</p>
-        <button class="welcome-button" id="enterBrief" type="button">Enter your brief <span>↗</span></button>
+        <div class="welcome-kicker">Your next chapter starts here</div>
+        <h1 class="welcome-title">Abdulla.<br><em>Let's build<br>something iconic.</em></h1>
+        <p class="welcome-copy">Welcome to your SAT Academy experience. Your vision, your platform, your rules. Let's turn the big idea into a real plan.</p>
+        <button class="welcome-button" id="enterBrief" type="button">Show me the vision <span>↗</span></button>
       </div>
-      <div class="welcome-bottom"><span>THOUGHTFULLY BUILT FOR YOUR ACADEMY</span><span>01 / 02</span></div>
+      <button class="welcome-skip" id="welcomeSkip" type="button">Skip to the brief</button>
+      <div class="welcome-bottom"><span>BUILT FOR BIG AMBITIONS <strong>✳</strong></span><span id="welcomePageCount">01 <strong>/ 02</strong></span></div>
     </div>
   </section>
 
@@ -469,10 +479,12 @@ $("#packageGrid").addEventListener("change",()=>{updatePackageUI();saveDraft();}
 const welcomeGateway=document.getElementById("welcomeGateway");
 const welcomeQuestion=document.getElementById("welcomeQuestion");
 const welcomeGreeting=document.getElementById("welcomeGreeting");
-function showPersonalWelcome(){welcomeQuestion.classList.add("hidden");welcomeGreeting.classList.remove("hidden");}
+function showPersonalWelcome(){welcomeQuestion.classList.add("hidden");welcomeGreeting.classList.remove("hidden");document.getElementById("welcomePageCount").innerHTML="02 <strong>/ 02</strong>";}
+function enterAcademyBrief(){welcomeGateway.classList.add("hidden");document.body.style.overflow="";window.scrollTo({top:0,behavior:"instant"});}
 document.getElementById("welcomeDoingWell").addEventListener("click",showPersonalWelcome);
 document.getElementById("welcomeContinue").addEventListener("click",showPersonalWelcome);
-document.getElementById("enterBrief").addEventListener("click",()=>{welcomeGateway.classList.add("hidden");document.body.style.overflow="";window.scrollTo({top:0,behavior:"instant"});});
+document.getElementById("enterBrief").addEventListener("click",enterAcademyBrief);
+document.getElementById("welcomeSkip").addEventListener("click",enterAcademyBrief);
 document.body.style.overflow="hidden";
 </script>
 <button id="liveSupportLaunch" class="live-support-launch" type="button" aria-expanded="false" aria-controls="liveSupportPanel">Live support · Chat with us</button>
