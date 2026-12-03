@@ -106,6 +106,8 @@
       .option:active{background:#f7f6f1}
     }
 
+    .package-section{margin:0 0 22px;padding:18px;background:#f0efe9;border:1px solid var(--line);border-radius:14px}.package-heading{display:flex;justify-content:space-between;gap:12px;align-items:end;margin-bottom:13px}.package-heading h3{font:400 25px Newsreader,Georgia,serif;margin:4px 0}.package-heading p{font-size:11px;color:var(--muted);margin:0}.package-note{font-size:9px;color:var(--muted);white-space:nowrap}.package-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.package-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:14px;background:var(--white);border:1px solid var(--line);border-radius:10px;cursor:pointer;min-width:0}.package-card.selected{border:2px solid var(--navy);padding:13px;background:#fbfcfa}.package-card input{position:absolute;opacity:0;pointer-events:none}.package-name{font-size:12px;font-weight:700}.package-price{font-size:18px;color:var(--navy);line-height:1.2}.package-desc,.package-includes{font-size:10px;line-height:1.5;color:var(--muted)}.package-includes{padding-top:7px;border-top:1px solid var(--line)}.package-select{font-size:10px;font-weight:700;color:var(--green);margin-top:auto}.package-card.selected .package-select{color:var(--navy)}.package-estimate{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 13px;margin-top:11px;background:#fffefa;border:1px solid var(--line);border-radius:9px}.package-estimate span:first-child{font-size:10px;color:var(--muted);margin-right:auto}.package-estimate strong{font-size:14px;color:var(--navy)}.package-estimate span:last-child{font-size:10px;color:var(--green);font-weight:700}.package-disclaimer{font-size:9px;line-height:1.55;color:var(--muted);margin:10px 0 0}.package-estimate-modal{margin:12px 0;padding:12px;background:#f7f6f1;border:1px solid var(--line);border-radius:9px;font-size:11px;color:var(--muted)}.package-estimate-modal strong{display:block;font-size:15px;color:var(--navy);margin-top:3px}
+    @media(max-width:760px){.package-grid{grid-template-columns:1fr}.package-card{display:grid;grid-template-columns:1fr auto;gap:6px 10px}.package-name,.package-desc,.package-includes,.package-select{grid-column:1}.package-price{grid-column:2;grid-row:1;align-self:center}.package-select{margin-top:2px}.package-heading{align-items:flex-start;flex-direction:column}.package-note{white-space:normal}}
 </style>
 </head>
 <body>
@@ -121,6 +123,16 @@
         <div id="featuresView">
           <div class="section-top"><div><h2>What should it do?</h2><p>Choose as many as you like. You can leave anything you’re unsure about.</p></div><div style="display:flex;gap:13px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button class="quiet-btn" id="selectAllFeatures" type="button">Select all</button><button class="quiet-btn" id="clearAllFeatures" type="button">Clear all</button><button class="quiet-btn" id="recommended" type="button">Choose essentials ↗</button></div></div>
           <div class="callout"><span class="callout-mark">✳</span><span><strong style="color:var(--ink)">A note before you begin.</strong> “Essential” marks common starting points for an SAT academy, not requirements. Optional and advanced features can be added later.</span></div>
+          <section class="package-section" aria-labelledby="packageHeading">
+            <div class="package-heading"><div><div class="eyebrow">Choose your starting point</div><h3 id="packageHeading">Academy packages</h3><p>Select a package. You can still customize the features below.</p></div><span class="package-note">Indicative project estimates</span></div>
+            <div class="package-grid" id="packageGrid">
+              <label class="package-card selected" data-package-card="starter"><input type="radio" name="academyPackage" value="starter" checked><span class="package-name">Starter</span><strong class="package-price">EGP 45,000</strong><span class="package-desc">A polished foundation for launching your SAT academy online.</span><span class="package-includes">Website · Student accounts · Courses · Practice · Admin basics</span><span class="package-select">Selected package</span></label>
+              <label class="package-card" data-package-card="growth"><input type="radio" name="academyPackage" value="growth"><span class="package-name">Growth</span><strong class="package-price">EGP 75,000</strong><span class="package-desc">For an active academy managing classes, exams and enrollment.</span><span class="package-includes">Everything in Starter · Teacher workspace · Mock exams · Payments · Reports</span><span class="package-select">Choose Growth</span></label>
+              <label class="package-card" data-package-card="complete"><input type="radio" name="academyPackage" value="complete"><span class="package-name">Complete</span><strong class="package-price">EGP 110,000</strong><span class="package-desc">A more advanced platform with AI workflows and deeper management.</span><span class="package-includes">Everything in Growth · AI tools · Advanced analytics · Client portal · Integrations</span><span class="package-select">Choose Complete</span></label>
+            </div>
+            <div class="package-estimate"><span>Current package estimate</span><strong id="packageEstimate">EGP 45,000</strong><span id="packageInstallment">50% · EGP 22,500 to start</span></div>
+            <p class="package-disclaimer">These are planning estimates, not a final quote. Final pricing depends on confirmed scope, integrations, content volume and third-party costs. Hosting, domain renewals and ongoing care are quoted separately.</p>
+          </section>
           <div class="feature-tools"><input class="feature-search" id="featureSearch" type="search" placeholder="Search features, e.g. mock exams or payments" aria-label="Search features"><span class="draft-status" id="draftStatus" role="status">Your progress saves automatically on this device.</span></div>
           <div id="categories"></div>
           <div class="actions"><span></span><button class="btn primary" id="toDetails" type="button">Continue to your details <span>→</span></button></div>
@@ -151,12 +163,12 @@
             <div class="eyebrow">Project investment</div>
             <h2 id="investmentTitle">Your selected website options</h2>
             <p class="investment-intro">Based on the features and options you selected in this brief, your estimated website development price is <strong>EGP 45,000</strong>. This estimate reflects your selected scope; a different selection may have a different price.</p>
-            <div class="price-total"><span>Price for your selected options</span><strong>EGP 45,000</strong></div>
+            <div class="price-total"><span>Selected package estimate</span><strong id="modalPackagePrice">EGP 45,000</strong></div><div class="package-estimate-modal" id="modalPackageName">Starter package<strong>EGP 45,000</strong></div>
             <h3>Payment schedule</h3>
             <div class="installments">
-              <div><span>50% · Project start</span><strong>EGP 22,500</strong></div>
-              <div><span>30% · Design and development milestone</span><strong>EGP 13,500</strong></div>
-              <div><span>20% · Final approval before launch</span><strong>EGP 9,000</strong></div>
+              <div><span>50% · Project start</span><strong id="installment50">EGP 22,500</strong></div>
+              <div><span>30% · Design and development milestone</span><strong id="installment30">EGP 13,500</strong></div>
+              <div><span>20% · Final approval before launch</span><strong id="installment20">EGP 9,000</strong></div>
             </div>
             <h3>Pay by InstaPay · Fawry Yellow Card</h3>
             <div class="care-list">
@@ -283,6 +295,18 @@ const groups=[
 ["Website maintenance and updates","Handle routine updates, bug fixes, dependency updates and small improvements.","Useful"],
 ["Security monitoring and backups","Monitor key security issues and maintain backups with a recovery process.","Useful"],
 ["Technical support","Provide help with website issues, access problems and operational questions.","Useful"]]},
+{title:"Project planning and client portal",sub:"Make the brief easier to complete and manage after submission",items:[
+["Save and resume a project brief","Save selections and contact details on this device and continue later.","Useful"],
+["AI project consultant","Recommend a suitable platform scope based on an academy’s goals, size and budget.","Advanced"],
+["Automatic project proposal","Generate a shareable proposal with selected features, package, milestones and estimated costs.","Useful"],
+["Interactive platform preview","Preview sample student, teacher and admin screens before approving the project scope.","Useful"],
+["Project timeline and milestones","Show design, development, testing, launch and handover stages.","Useful"],
+["Private client portal","Give each academy a private place to track progress, approvals, files and project updates.","Advanced"],
+["Project file attachments","Upload logos, brand guidelines, lesson samples and reference documents.","Useful"],
+["Package comparison","Compare package inclusions and upgrade options side by side.","Useful"],
+["Design and scope approvals","Approve designs and project milestones or request changes from the client portal.","Advanced"],
+["Project messages and notifications","Keep project conversations and important updates in one place.","Useful"]
+]},
 {title:"Reports and platform administration",sub:"Keep the platform reliable as it grows",items:[
 ["Performance analytics","Understand results across students, topics and exams.","Useful"],
 ["Export student reports","Download student records and results as PDF or spreadsheet.","Useful"],
@@ -290,6 +314,10 @@ const groups=[
 ["Admin activity history","Keep a record of important account, exam and admin actions.","Advanced"],
 ["Secure data and backups","Protect student records, accounts and uploaded resources.","Essential"]]}
 ];
+const packages={starter:{name:"Starter",price:45000},growth:{name:"Growth",price:75000},complete:{name:"Complete",price:110000}};
+function selectedPackage(){const input=$('input[name="academyPackage"]:checked');return packages[input?.value]||packages.starter;}
+function formatEGP(value){return "EGP "+Math.round(value).toLocaleString("en-US");}
+function updatePackageUI(){const input=$('input[name="academyPackage"]:checked');const key=input?.value||"starter";const pack=selectedPackage();$("[data-package-card]").forEach(card=>{const active=card.dataset.packageCard===key;card.classList.toggle("selected",active);card.querySelector(".package-select").textContent=active?"Selected package":"Choose "+packages[card.dataset.packageCard].name;});$("#packageEstimate").textContent=formatEGP(pack.price);$("#packageInstallment").textContent="50% · "+formatEGP(pack.price*.5)+" to start";}
 const all=groups.flatMap(g=>g.items.map(x=>({name:x[0],desc:x[1],type:x[2],group:g.title})));
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const categories=$("#categories"), selectedList=$("#selectedList"), toast=$("#toast");
@@ -307,8 +335,8 @@ function restoreDraft(){try{const raw=localStorage.getItem("sat-academy-feature-
 function notify(t){toast.textContent=t;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2400);}
 function show(which){current=which;["features","details","review","success"].forEach(x=>$("#"+x+"View").classList.toggle("hidden",x!==which));$("#summarySide").classList.toggle("hidden",which==="success");["step1","step2","step3"].forEach((id,i)=>{$("#"+id).classList.toggle("active",i===["features","details","review"].indexOf(which));$("#"+id).classList.toggle("done",i<["features","details","review"].indexOf(which));});window.scrollTo({top:0,behavior:"smooth"});}
 function getDetails(){return {teacher:$("#teacher").value.trim(),email:$("#email").value.trim(),academy:$("#academy").value.trim(),students:$("#students").value,market:$("#market").value,language:$("#language").value,priority:$("#priority").value,notes:$("#notes").value.trim()};}
-function makePayload(){return {...getDetails(),selected_features:selected().map(x=>({name:x.name,category:x.group})),submitted_at:new Date().toISOString()};}
-function review(){let d=getDetails(),s=selected(),groupsText=groups.map(g=>{let names=s.filter(x=>x.group===g.title).map(x=>"• "+x.name);return names.length?'<div style="margin:12px 0"><strong>'+esc(g.title)+'</strong><div style="color:#697067;margin-top:5px;line-height:1.8">'+names.map(esc).join("<br>")+'</div></div>':''}).join("");$("#reviewContent").innerHTML='<div class="review-box"><h3>CONTACT</h3><p>'+esc(d.teacher)+' · '+esc(d.email)+(d.academy?'\n'+esc(d.academy):'')+'</p></div><div class="review-box"><h3>ACADEMY DETAILS</h3><p>'+esc(d.students||'Student count not specified')+' students · '+esc(d.market||'Market not specified')+'\nLanguage: '+esc(d.language)+'\nMain priority: '+esc(d.priority||'Not specified')+'</p></div><div class="review-box"><h3>FEATURES SELECTED · '+s.length+'</h3>'+ (groupsText||'<p>No features selected.</p>')+'</div>'+(d.notes?'<div class="review-box"><h3>ADDITIONAL NOTES</h3><p>'+esc(d.notes)+'</p></div>':'');}
+function makePayload(){const pack=selectedPackage();return {...getDetails(),selected_features:[...selected().map(x=>({name:x.name,category:x.group})),{name:pack.name+" package · "+formatEGP(pack.price),category:"Package selection"}],submitted_at:new Date().toISOString()};}
+function review(){let d=getDetails(),s=selected(),pack=selectedPackage(),groupsText=groups.map(g=>{let names=s.filter(x=>x.group===g.title).map(x=>"• "+x.name);return names.length?'<div style="margin:12px 0"><strong>'+esc(g.title)+'</strong><div style="color:#697067;margin-top:5px;line-height:1.8">'+names.map(esc).join("<br>")+'</div></div>':''}).join("");$("#reviewContent").innerHTML='<div class="review-box"><h3>SELECTED PACKAGE</h3><p>'+esc(pack.name)+' · '+esc(formatEGP(pack.price))+' (planning estimate)</p></div><div class="review-box"><h3>CONTACT</h3><p>'+esc(d.teacher)+' · '+esc(d.email)+(d.academy?'\n'+esc(d.academy):'')+'</p></div><div class="review-box"><h3>ACADEMY DETAILS</h3><p>'+esc(d.students||'Student count not specified')+' students · '+esc(d.market||'Market not specified')+'\nLanguage: '+esc(d.language)+'\nMain priority: '+esc(d.priority||'Not specified')+'</p></div><div class="review-box"><h3>FEATURES SELECTED · '+s.length+'</h3>'+ (groupsText||'<p>No features selected.</p>')+'</div>'+(d.notes?'<div class="review-box"><h3>ADDITIONAL NOTES</h3><p>'+esc(d.notes)+'</p></div>':'');}
 $("#recommended").addEventListener("click",()=>{$$('input[type=checkbox][data-name]').forEach((x,i)=>x.checked=all[i].type==="Essential");updateSummary();saveDraft();notify("Essential features selected. Change any choice you like.");});
 $("#selectAllFeatures").addEventListener("click",()=>{$$('input[type=checkbox][data-name]').forEach(x=>x.checked=true);updateSummary();saveDraft();notify("All features selected.");});
 $("#clearAllFeatures").addEventListener("click",()=>{$$('input[type=checkbox][data-name]').forEach(x=>x.checked=false);updateSummary();saveDraft();notify("All feature selections cleared.");});
@@ -316,7 +344,7 @@ $("#toDetails").addEventListener("click",()=>show("details"));
 $("#backFeatures").addEventListener("click",()=>show("features"));
 $("#toReview").addEventListener("click",()=>{let d=getDetails();if(!d.teacher||!d.email||!$("#email").checkValidity()){notify("Please enter your name and a valid email address.");return;}review();show("review");});
 $("#backDetails").addEventListener("click",()=>show("details"));
-$("#submit").addEventListener("click",async()=>{let btn=$("#submit");btn.disabled=true;btn.textContent="Sending…";try{let res=await fetch("/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(makePayload())});let data=await res.json();if(!res.ok)throw new Error(data.error||"Could not submit your brief.");localStorage.removeItem("sat-academy-feature-brief");show("success");$("#investmentModal").classList.remove("hidden");loadPublicPaymentDetails();$("#closeInvestment").focus();}catch(e){notify(e.message||"Something went wrong. Please try again.");btn.disabled=false;btn.textContent="Send my choices ↗";}});
+$("#submit").addEventListener("click",async()=>{let btn=$("#submit");btn.disabled=true;btn.textContent="Sending…";try{let res=await fetch("/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(makePayload())});let data=await res.json();if(!res.ok)throw new Error(data.error||"Could not submit your brief.");localStorage.removeItem("sat-academy-feature-brief");show("success");updateInvestmentModal();$("#investmentModal").classList.remove("hidden");loadPublicPaymentDetails();$("#closeInvestment").focus();}catch(e){notify(e.message||"Something went wrong. Please try again.");btn.disabled=false;btn.textContent="Send my choices ↗";}});
 let publicPaymentCardNumber="";
 async function loadPublicPaymentDetails(){
   const button=$("#copyPaymentCard"),status=$("#paymentCopyStatus");
@@ -348,17 +376,20 @@ $("#copyPaymentCard").addEventListener("click",async()=>{
     $("#paymentCopyStatus").textContent="Clipboard access was blocked. Please contact the academy for the card number.";
   }
 });
+function updateInvestmentModal(){const pack=selectedPackage(),price=pack.price;$("#modalPackagePrice").textContent=formatEGP(price);$("#modalPackageName").innerHTML=esc(pack.name)+" package<strong>"+formatEGP(price)+"</strong>";$("#installment50").textContent=formatEGP(price*.5);$("#installment30").textContent=formatEGP(price*.3);$("#installment20").textContent=formatEGP(price*.2);$(".investment-intro").innerHTML="Your selected <strong>"+esc(pack.name)+"</strong> package is shown as a planning estimate. Final pricing depends on confirmed scope and integrations.";}
 function closeInvestment(){ $("#investmentModal").classList.add("hidden"); }
 $("#closeInvestment").addEventListener("click",closeInvestment);
 $("#confirmInvestment").addEventListener("click",closeInvestment);
 $("#investmentModal").addEventListener("click",e=>{if(e.target===$("#investmentModal"))closeInvestment();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeInvestment();});
 $("#editAgain").addEventListener("click",()=>{ $$('input[type=checkbox][data-name]').forEach(x=>x.checked=false);["teacher","email","academy","students","market","notes"].forEach(id=>$("#"+id).value="");$("#priority").value="";$("#language").value="English";updateSummary();show("features");});
-render();restoreDraft();updateSummary();
+render();restoreDraft();updatePackageUI();updateSummary();
 $("#featureSearch").addEventListener("input",filterFeatures);
 categories.addEventListener("click",e=>{const btn=e.target.closest("[data-group-select]");if(!btn)return;const group=groups[Number(btn.dataset.groupSelect)];if(!group)return;const boxes=$$('input[type=checkbox][data-name]').filter(x=>x.dataset.group===group.title);const select=boxes.some(x=>!x.checked);boxes.forEach(x=>{x.checked=select;});btn.textContent=select?"Clear all":"Select all";updateSummary();saveDraft();});
 document.addEventListener("input",e=>{if(e.target.matches(".form-panel input,.form-panel select,.form-panel textarea"))saveDraft();});
 categories.addEventListener("change",()=>{updateSummary();saveDraft();});
+$("#packageGrid").addEventListener("change",()=>{updatePackageUI();saveDraft();});
+$("#packageGrid").addEventListener("change",()=>{updatePackageUI();saveDraft();});
 
 
 </script>
