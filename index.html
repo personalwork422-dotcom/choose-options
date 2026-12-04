@@ -1010,6 +1010,54 @@ body{background:var(--paper);font-size:15px;letter-spacing:-.01em}
 @media(max-width:760px){.cinema-art{min-height:205px;border-radius:17px}.feature-photo{opacity:.2}.cinema-slide{transition:opacity .5s ease,transform .5s cubic-bezier(.16,1,.3,1)}}
 @media(prefers-reduced-motion:reduce){.cinema-slide,.feature-photo,.feature-visual{animation:none!important;transition:none!important}}
 </style>
+
+<style id="swipe-visual-redesign-v2">
+/* Definitive visual treatment: photographic feature cards and high-contrast swipe feedback */
+#featureCarousel{background:#e9eee8!important;border:1px solid #cbd5ca!important;border-radius:28px!important;padding:clamp(14px,2.4vw,30px)!important;overflow:hidden!important;box-shadow:0 18px 55px rgba(35,54,42,.09)!important}
+#featureCarousel .cinema-topline{padding:4px 3px 0}
+#featureCarousel .cinema-stage{min-height:470px!important;padding:12px 5px 22px!important;overflow:visible!important;perspective:1400px}
+#featureCarousel .cinema-slide{min-height:430px!important;grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr)!important;gap:0!important;overflow:hidden!important;border:1px solid rgba(38,57,44,.13)!important;border-radius:23px!important;background:#faf9f6!important;box-shadow:0 22px 60px rgba(29,43,33,.13)!important;transform-origin:50% 85%!important;clip-path:none!important}
+#featureCarousel .cinema-art{min-height:430px!important;height:100%!important;align-self:stretch!important;padding:0!important;overflow:hidden!important;border-radius:0!important;background:#d6ded4!important}
+#featureCarousel .feature-visual{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;display:block!important;perspective:none!important;overflow:hidden!important}
+#featureCarousel .feature-photo{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;opacity:.92!important;filter:saturate(.88) contrast(1.02)!important;transform:scale(1.02)!important;animation:swipePhotoDrift 13s ease-in-out infinite alternate!important}
+#featureCarousel .cinema-art:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(13,30,21,.04) 35%,rgba(13,30,21,.48) 100%),linear-gradient(90deg,rgba(13,30,21,.08),transparent 45%)}
+#featureCarousel .mock-window{position:absolute!important;z-index:2!important;right:clamp(12px,3vw,34px)!important;bottom:36px!important;width:min(76%,390px)!important;max-width:none!important;min-height:210px!important;transform:rotate(-3deg) translateY(8px)!important;box-shadow:0 26px 65px rgba(8,20,13,.32)!important;border:1px solid rgba(255,255,255,.72)!important;animation:swipeMockFloat 6s ease-in-out infinite!important}
+#featureCarousel .art-caption{z-index:3!important;left:22px!important;bottom:15px!important;transform:none!important;color:white!important;text-shadow:0 1px 8px rgba(0,0,0,.5)!important;font-size:9px!important}
+#featureCarousel .cinema-copy{padding:clamp(24px,4vw,54px)!important;max-width:none!important}
+#featureCarousel .cinema-copy h3{font-size:clamp(36px,4.2vw,62px)!important;line-height:.98!important}
+#featureCarousel .cinema-swipe-hint{display:flex!important;align-items:center;gap:6px!important;margin-top:24px!important;font-size:11px!important}
+#featureCarousel .cinema-stack-card{border-radius:20px!important;box-shadow:0 8px 22px rgba(25,42,30,.07)!important}
+#featureCarousel .cinema-slide::after{content:""!important;position:absolute!important;z-index:12!important;top:24px!important;right:24px!important;left:auto!important;display:grid!important;place-items:center!important;width:106px!important;height:48px!important;padding:0!important;border:3px solid currentColor!important;border-radius:9px!important;background:rgba(250,249,246,.9)!important;font-size:16px!important;font-weight:900!important;letter-spacing:.2em!important;opacity:0!important;pointer-events:none!important;transition:opacity .12s,transform .12s!important}
+#featureCarousel .cinema-slide[data-swipe-direction="right"]::after{content:"ADD"!important;color:#216344!important;opacity:1!important;transform:rotate(10deg) scale(1)!important}
+#featureCarousel .cinema-slide[data-swipe-direction="left"]::after{content:"PASS"!important;color:#a34e3e!important;opacity:1!important;transform:rotate(-10deg) scale(1)!important}
+#featureCarousel .cinema-slide.is-dragging{transition:none!important;box-shadow:0 34px 85px rgba(20,35,25,.24)!important}
+#featureCarousel .cinema-slide.is-swiping-right{animation:swipeFlyRight .48s cubic-bezier(.16,1,.3,1) forwards!important}
+#featureCarousel .cinema-slide.is-swiping-left{animation:swipeFlyLeft .48s cubic-bezier(.16,1,.3,1) forwards!important}
+#featureCarousel .cinema-slide.is-entering-next{animation:swipeEnterNext .62s cubic-bezier(.16,1,.3,1) both!important}
+#featureCarousel .cinema-slide.is-entering-prev{animation:swipeEnterPrev .62s cubic-bezier(.16,1,.3,1) both!important}
+#featureCarousel .cinema-progress{height:4px!important;border-radius:99px!important}
+#featureCarousel .cinema-progress span{border-radius:99px!important}
+#featureCarousel .cinema-confirm{border-radius:999px!important;padding-inline:24px!important;min-height:52px!important}
+@keyframes swipeFlyRight{to{opacity:0;transform:translate3d(135%,2%,0) rotate(18deg) scale(.9);filter:blur(5px)}}
+@keyframes swipeFlyLeft{to{opacity:0;transform:translate3d(-135%,2%,0) rotate(-18deg) scale(.9);filter:blur(5px)}}
+@keyframes swipeEnterNext{from{opacity:0;transform:translate3d(11%,0,-90px) rotateY(-8deg) scale(.96)}to{opacity:1;transform:translate3d(0,0,0) rotateY(0) scale(1)}}
+@keyframes swipeEnterPrev{from{opacity:0;transform:translate3d(-11%,0,-90px) rotateY(8deg) scale(.96)}to{opacity:1;transform:translate3d(0,0,0) rotateY(0) scale(1)}}
+@keyframes swipePhotoDrift{from{transform:scale(1.02) translate3d(-.5%,0,0)}to{transform:scale(1.11) translate3d(.5%,-.5%,0)}}
+@keyframes swipeMockFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@media(max-width:760px){
+ #featureCarousel{padding:12px!important;border-radius:22px!important}
+ #featureCarousel .cinema-stage{min-height:0!important;padding:12px 2px 18px!important}
+ #featureCarousel .cinema-slide{grid-template-columns:1fr!important;grid-template-rows:260px auto!important;min-height:0!important;border-radius:18px!important}
+ #featureCarousel .cinema-art{min-height:260px!important;height:260px!important}
+ #featureCarousel .mock-window{right:16px!important;bottom:24px!important;width:min(76%,330px)!important;min-height:160px!important}
+ #featureCarousel .cinema-copy{padding:25px 22px 28px!important}
+ #featureCarousel .cinema-copy h3{font-size:clamp(36px,10vw,50px)!important}
+ #featureCarousel .cinema-slide::after{top:14px!important;right:14px!important;width:82px!important;height:38px!important;font-size:12px!important}
+ #featureCarousel .cinema-bottom{flex-wrap:wrap!important;gap:12px!important}
+ #featureCarousel .cinema-category-nav{max-width:100%!important;order:3!important;width:100%!important;justify-content:flex-start!important}
+}
+@media(prefers-reduced-motion:reduce){#featureCarousel .feature-photo,#featureCarousel .mock-window{animation:none!important}#featureCarousel .cinema-slide.is-entering-next,#featureCarousel .cinema-slide.is-entering-prev{animation:none!important}}
+</style>
 </head>
 <body>
 
