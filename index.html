@@ -342,6 +342,83 @@ button:disabled{opacity:.6;cursor:wait}
   @media(prefers-reduced-motion:reduce){.hero-mascot-stage,.hero-mascot,.mascot-body,.mascot-wave,.wave-lines,.mascot-orbit,.mascot-caption,.hero-main-copy{animation:none!important;opacity:1;transform:none}}
 </style>
 
+
+<style id="mobile-layout-hardening">
+  html,body{width:100%;max-width:100%;overflow-x:hidden}
+  img,svg,video,canvas{max-width:100%}
+  .wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+  .hero.hero-with-mascot{width:100%;min-width:0}
+  .hero-main-copy,.hero-mascot-stage{min-width:0}
+  .hero-main-copy h1{overflow-wrap:break-word}
+  .hero-mascot-stage{max-width:100%}
+  .hero-mascot{max-width:100%;height:auto;max-height:500px;aspect-ratio:360/520}
+  .workspace,.content,.sidebar,.side-card,.form-panel,.feature-section{min-width:0;max-width:100%}
+  .option,.option-main,.option-copy,.category-head,.section-top{min-width:0}
+  .option-desc,.option-title,.intro,.hero-aside p{overflow-wrap:anywhere}
+  input,textarea,select{max-width:100%;min-width:0}
+  .live-support-panel{width:min(370px,calc(100vw - 28px));right:14px;bottom:76px;max-height:min(75dvh,620px);overflow:auto}
+  .live-support-launch{right:14px;bottom:14px}
+  .modal,.modal-card,.popup,.popup-card{max-width:calc(100vw - 24px)}
+  @media(max-width:850px){
+    .wrap{width:calc(100% - 36px)}
+    .hero.hero-with-mascot{grid-template-columns:minmax(0,1fr) minmax(190px,.72fr);gap:18px;padding-top:42px}
+    .hero-main-copy{grid-column:1;grid-row:1}
+    .hero-mascot-stage{grid-column:2;grid-row:1;min-height:clamp(270px,38vw,350px)}
+    .hero-mascot{width:100%;height:clamp(270px,38vw,350px)}
+    .hero-main-copy h1{font-size:clamp(38px,6vw,54px)}
+    .workspace{grid-template-columns:minmax(0,1fr)}
+    .sidebar{position:static;grid-row:1}
+  }
+  @media(max-width:640px){
+    .wrap{width:calc(100% - 32px)}
+    .top{gap:10px;flex-wrap:wrap}
+    .identity{min-width:0;max-width:100%;overflow-wrap:anywhere}
+    .hero.hero-with-mascot{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:30px 0 22px}
+    .hero-main-copy{grid-column:1;grid-row:1;width:100%;padding:0}
+    .hero-main-copy h1{font-size:clamp(38px,10.5vw,50px);line-height:1.02;letter-spacing:-.045em}
+    .hero-main-copy .intro{font-size:15px;line-height:1.65}
+    .hero-main-copy .hero-aside{margin-top:16px;padding:17px 0 0;border-left:0;border-top:1px solid var(--line)}
+    .hero-mascot-stage{grid-column:1;grid-row:2;width:min(72%,260px);min-height:clamp(210px,29vh,255px);height:auto;margin:6px 0 0 auto;justify-content:flex-end}
+    .hero-mascot{width:100%;height:clamp(210px,29vh,255px);max-height:255px}
+    .mascot-orbit{width:90%;right:0}
+    .mascot-orbit-two{width:100%}
+    .mascot-caption{right:0;bottom:0;font-size:7px;letter-spacing:.14em}
+    .hero-proof{gap:8px 12px;font-size:10px}
+    .steps{width:100%;gap:5px;overflow:hidden}
+    .step{font-size:9px;white-space:normal;min-width:0}
+    .step b{flex:0 0 22px;width:22px;height:22px}
+    .step-line{min-width:8px;max-width:22px}
+    .workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+    .content,.sidebar{width:100%;min-width:0}
+    .section-top{align-items:flex-start;gap:12px;flex-wrap:wrap}
+    .section-top>div:last-child{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .category-head{gap:10px;flex-wrap:wrap}
+    .category-actions{width:100%;justify-content:flex-start;flex-wrap:wrap}
+    .option{grid-template-columns:22px minmax(0,1fr);gap:10px;padding:15px 0}
+    .option .kind{grid-column:2;justify-self:start;margin-top:0}
+    .option-desc{font-size:13px;line-height:1.55}
+    .selection-list{max-height:150px;overflow:auto}
+    .form-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+    .form-row,.form-row.full{grid-column:1/-1;min-width:0}
+    .form-panel{padding:16px}
+    .actions{display:flex;flex-direction:column-reverse;gap:10px}
+    .actions .btn{width:100%;min-height:48px}
+    .package-grid{grid-template-columns:minmax(0,1fr)}
+    .package-card{min-width:0}
+    .footer{gap:12px;align-items:flex-start}
+    .live-support-panel{right:10px;bottom:70px;width:calc(100vw - 20px);max-height:70dvh}
+    .live-support-launch{right:12px;bottom:12px;padding:12px 15px}
+  }
+  @media(max-width:380px){
+    .wrap{width:calc(100% - 24px)}
+    .hero-main-copy h1{font-size:36px}
+    .step{font-size:8px;gap:4px}
+    .step b{width:20px;height:20px;flex-basis:20px}
+    .step-line{max-width:12px}
+    .section-top>div:last-child{grid-template-columns:1fr 1fr}
+    .hero-mascot-stage{width:min(78%,235px)}
+  }
+</style>
 </head>
 <body>
 
