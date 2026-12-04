@@ -1331,6 +1331,12 @@ body{background:var(--paper);color:var(--ink);font-size:15px;letter-spacing:-.00
  #reviewView .actions .btn.primary{order:1}
 }
 </style>
+<style id="northstar-contrast-and-cleanup">
+.hero-main-copy .intro{color:#e9eee8!important}
+.hero-proof span{color:rgba(248,247,239,.76)!important}
+.hero-main-copy .kicker{color:#d8b47a!important}
+@media(max-width:900px){.hero-main-copy .intro{color:#e9eee8!important}.hero-proof span{color:rgba(248,247,239,.76)!important}}
+</style>
 </head>
 <body>
 
@@ -1747,20 +1753,19 @@ const carousel=$("#featureCarousel"),slide=$("#carouselSlide");
 function featureCheckbox(index){const item=all[index];return item?$("#"+item.id):null;}
 function featurePhotoSource(item){
  const index=Math.max(0,all.findIndex(candidate=>candidate.id===item.id));
- const clean=value=>String(value||"").toLowerCase().replace(/[^a-z0-9 ]/g," ").trim().split(/\s+/).filter(Boolean).slice(0,4).join(",");
  const groupTags=[
-  "student,learning,education,classroom",
-  "sat,exam,study,books",
-  "teacher,teaching,education,workspace",
-  "online,class,communication,education",
-  "payment,finance,calculator,office",
-  "website,design,computer,creative",
-  "artificial,intelligence,technology,computer",
-  "office,workspace,maintenance,technology",
-  "planning,project,team,workspace",
-  "analytics,data,report,computer"
+  "students,study,library,laptop,education",
+  "exam,books,writing,calculator,study",
+  "teacher,teaching,classroom,whiteboard",
+  "online,video,conference,computer,students",
+  "payment,finance,calculator,business,office",
+  "webdesign,website,developer,computer,workspace",
+  "technology,artificial,intelligence,computer",
+  "workspace,office,computer,technician",
+  "team,planning,whiteboard,meeting,office",
+  "analytics,dashboard,charts,data,laptop"
  ];
- const tags=[clean(item.name),groupTags[item.groupIndex]||"education,technology"].filter(Boolean).join(",");
+ const tags=groupTags[item.groupIndex]||"education,technology,workspace";
  const seed=81001+index;
  return {
   primary:"https://loremflickr.com/1200/900/"+tags+"?lock="+seed,
@@ -2164,6 +2169,6 @@ const packageGrid=$("#packageGrid");if(packageGrid){packageGrid.addEventListener
     document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")sendPresence();});
   } catch {}
 })();
-</script><div style="position:fixed;left:12px;bottom:10px;z-index:5;max-width:300px;padding:7px 10px;background:#fffefa;border:1px solid #dfded5;border-radius:7px;color:#697067;font:10px/1.4 DM Sans,sans-serif">Name and email are required to enter. We do not store raw IP addresses. Newsletter emails are optional.</div>
+</script>
 </body>
 </html>
