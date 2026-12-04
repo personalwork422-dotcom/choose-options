@@ -26,6 +26,26 @@
 .live-visitor-bottom{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px;font-size:10px;color:var(--muted)}
 .live-visitor-age{font-size:10px;color:var(--green);font-weight:700;white-space:nowrap}
 .live-visitors-empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:9px;padding:24px;text-align:center;color:var(--muted);font-size:12px}
+.live-visitor-actions{margin-top:12px;display:flex;justify-content:flex-end}
+.live-visitor-timeline-btn{border:1px solid var(--line);background:#f5f3ed;border-radius:7px;padding:7px 10px;color:var(--navy);font:600 10px "DM Sans",sans-serif;cursor:pointer}
+.live-visitor-timeline-btn:hover{background:#eaf0eb}
+.visitor-timeline{margin-top:16px;border:1px solid var(--line);border-radius:10px;background:#fffefa;padding:18px}
+.visitor-timeline[hidden]{display:none}
+.visitor-timeline-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:15px}
+.visitor-timeline-head h3{font:400 22px Newsreader,serif;margin:3px 0}
+.visitor-timeline-close{border:1px solid var(--line);background:transparent;border-radius:7px;padding:6px 10px;cursor:pointer;color:var(--muted)}
+.timeline-list{position:relative;display:grid;gap:0;padding-left:23px}
+.timeline-list:before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.timeline-event{position:relative;padding:0 0 17px 8px;min-width:0}
+.timeline-event:last-child{padding-bottom:0}
+.timeline-event:before{content:"";position:absolute;left:-20px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--green);border:2px solid #fffefa;box-shadow:0 0 0 1px var(--green)}
+.timeline-event-main{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.timeline-event-label{font-size:12px;font-weight:600;overflow-wrap:anywhere}
+.timeline-event-time{font-size:10px;color:var(--muted);white-space:nowrap}
+.timeline-event-page{font-size:10px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+.timeline-empty{padding:18px;border:1px dashed var(--line);border-radius:8px;text-align:center;color:var(--muted);font-size:11px}
+@media(max-width:650px){.visitor-timeline{padding:13px}.timeline-event-main{display:block}.timeline-event-time{display:block;margin-top:3px}}
+
 @media(max-width:650px){.live-visitors-panel{padding:14px}.live-visitors-list{grid-template-columns:1fr}}
 
 .analytics-panel{margin:26px 0;background:var(--white);border:1px solid var(--line);border-radius:13px;padding:20px}
@@ -83,6 +103,10 @@
  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="live-visitors-count"><i class="live-dot"></i><strong id="liveVisitorsCount">0</strong> online</span><span id="liveVisitorsUpdated" class="muted" style="font-size:10px">Waiting for activity…</span></div>
 </div>
 <div id="liveVisitorsList" class="live-visitors-list"><div class="live-visitors-empty">Waiting for live visitor activity…</div></div>
+<div id="visitorTimeline" class="visitor-timeline" hidden>
+ <div class="visitor-timeline-head"><div><div class="eyebrow">Browsing history · this session</div><h3 id="visitorTimelineTitle">Visitor activity</h3><p id="visitorTimelineMeta" class="muted" style="font-size:10px;margin:0">Events appear as the visitor browses.</p></div><button id="visitorTimelineClose" class="visitor-timeline-close" type="button">Close ×</button></div>
+ <div id="visitorTimelineEvents" class="timeline-list"><div class="timeline-empty">Select a visitor to view their activity.</div></div>
+</div>
 <p id="liveVisitorsStatus" class="analytics-note" role="status">Visitors appear anonymously unless they have submitted the teacher brief. Updates every 8 seconds.</p>
 </section><section class="analytics-panel" id="websiteAnalytics">
 <div class="analytics-head"><div><div class="eyebrow">Audience insights · Last 30 days</div><h2>Website visitors</h2><p class="muted" style="font-size:11px;margin:0">See how many people visit, which pages they view, where traffic comes from and what devices they use.</p></div><button class="refresh" id="refreshAnalytics" type="button">Refresh analytics ↻</button></div>
@@ -222,9 +246,43 @@ function renderLiveVisitors(visitors){
   const email=known?'<div class="live-visitor-meta">'+esc(known.teacher_email||"Submitted teacher brief")+'</div>':'<div class="live-visitor-meta">Identity not provided</div>';
   const place=[v.city,v.country].filter(Boolean).join(", ")||"Location unavailable";
   const age=Math.max(0,Math.floor((Date.now()-new Date(v.last_seen_at).getTime())/1000));
-  return '<article class="live-visitor"><div class="live-visitor-top"><div><div class="live-visitor-name">'+name+'</div>'+email+'</div><span class="live-visitor-age">'+(age<5?"Just now":age+"s ago")+'</span></div><div class="live-visitor-page">Viewing '+esc(v.page_path||"Page unavailable")+'</div><div class="live-visitor-bottom"><span>'+esc(place)+'</span><span>· '+esc(v.device_type||"Unknown device")+'</span></div></article>';
+  return '<article class="live-visitor"><div class="live-visitor-top"><div><div class="live-visitor-name">'+name+'</div>'+email+'</div><span class="live-visitor-age">'+(age<5?"Just now":age+"s ago")+'</span></div><div class="live-visitor-page">Viewing '+esc(v.page_path||"Page unavailable")+'</div><div class="live-visitor-bottom"><span>'+esc(place)+'</span><span>· '+esc(v.device_type||"Unknown device")+'</span></div><div class="live-visitor-actions"><button class="live-visitor-timeline-btn" type="button" data-timeline-session="'+esc(v.session_id)+'" data-timeline-label="'+esc(known?(known.teacher_name||"Known visitor"):"Anonymous visitor · "+String(v.visitor_id||"").slice(-6).toUpperCase())+'">View timeline →</button></div></article>';
  }).join(""):'<div class="live-visitors-empty">No one is browsing right now. This panel updates as soon as a visitor arrives.</div>';
 }
+
+let selectedTimelineSession="";
+async function loadVisitorTimeline(sessionId,label){
+ selectedTimelineSession=sessionId;
+ $("#visitorTimeline").hidden=false;
+ $("#visitorTimelineTitle").textContent=label||"Visitor activity";
+ $("#visitorTimelineMeta").textContent="Loading this visitor’s recent activity…";
+ $("#visitorTimelineEvents").innerHTML='<div class="timeline-empty">Loading timeline…</div>';
+ try{
+  const r=await fetch("/api/admin/submissions?timeline_session="+encodeURIComponent(sessionId),{credentials:"same-origin",cache:"no-store"});
+  if(r.status===401){showLogin("Your session expired. Please sign in again.");return;}
+  const data=await r.json();if(!r.ok)throw new Error(data.error||"Could not load visitor timeline.");
+  if(selectedTimelineSession!==sessionId)return;
+  const events=Array.isArray(data.timeline)?data.timeline:[];
+  $("#visitorTimelineMeta").textContent=events.length+" recorded actions · newest activity at the bottom";
+  const labels={page_view:"Page view",click:"Interaction",form_start:"Form started",form_submit:"Form submitted",scroll:"Scroll milestone"};
+  $("#visitorTimelineEvents").innerHTML=events.length?events.map(item=>{
+   const time=new Date(item.created_at);
+   const stamp=time.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"});
+   const dateLabel=time.toLocaleDateString([], {month:"short",day:"numeric"});
+   return '<div class="timeline-event"><div class="timeline-event-main"><div class="timeline-event-label">'+esc(item.event_label||labels[item.event_type]||"Activity")+'</div><time class="timeline-event-time">'+esc(dateLabel+" · "+stamp)+'</time></div><div class="timeline-event-page">'+esc(item.page_path||"")+'</div></div>';
+  }).join(""):'<div class="timeline-empty">No activity has been recorded for this session yet. New actions will appear here as the visitor browses.</div>';
+ }catch(error){$("#visitorTimelineMeta").textContent=error.message||"Timeline unavailable.";}
+}
+$("#liveVisitorsList").addEventListener("click",event=>{
+ const button=event.target.closest("[data-timeline-session]");
+ if(!button)return;
+ loadVisitorTimeline(button.dataset.timelineSession,button.dataset.timelineLabel);
+});
+$("#visitorTimelineClose").addEventListener("click",()=>{
+ selectedTimelineSession="";
+ $("#visitorTimeline").hidden=true;
+});
+
 let liveVisitorsPoll=null;
 async function loadLiveVisitors(){
  try{
@@ -232,6 +290,7 @@ async function loadLiveVisitors(){
   if(r.status===401){showLogin("Your session expired. Please sign in again.");return;}
   const data=await r.json();if(!r.ok)throw new Error(data.error||"Could not load live visitors.");
   renderLiveVisitors(data.live_visitors||[]);
+  if(selectedTimelineSession)loadVisitorTimeline(selectedTimelineSession,$("#visitorTimelineTitle").textContent);
   $("#liveVisitorsStatus").textContent="Showing visitors active in the last 90 seconds. Names appear only when a visitor has voluntarily submitted their details.";
  }catch(error){$("#liveVisitorsStatus").textContent=error.message||"Live visitor data is temporarily unavailable.";}
 }
@@ -245,7 +304,7 @@ function briefText(x){const feats=Array.isArray(x.selected_features)?x.selected_
 function chatUrl(x){return "https://chatgpt.com/?q="+encodeURIComponent("Analyze this SAT Academy teacher feature brief. Summarize priorities, identify requirements and dependencies, and recommend a practical phased implementation plan.\n\n"+briefText(x));}
 function render(){const q=$("#search").value.trim().toLowerCase();const filtered=records.filter(x=>[x.teacher_name,x.teacher_email,x.academy_name,x.main_priority,...(x.selected_features||[]).flatMap(f=>[f.name,f.category])].join(" ").toLowerCase().includes(q));$("#list").innerHTML=filtered.map(x=>{const feats=Array.isArray(x.selected_features)?x.selected_features:[];const groups={};feats.forEach(f=>{const g=f.category||"Other";(groups[g]??=[]).push(f.name||"Unnamed feature");});const featureHtml=Object.entries(groups).map(([g,names])=>'<div class="feature-group"><h3>'+esc(g)+'</h3><ul>'+names.map(n=>'<li>'+esc(n)+'</li>').join("")+'</ul></div>').join("")||'<p class="muted">No features selected.</p>';return '<details class="submission"><summary><div><div class="person">'+esc(x.teacher_name||"Unnamed teacher")+'</div><div class="meta">'+esc(x.teacher_email||"No email")+(x.academy_name?" · "+esc(x.academy_name):"")+'</div></div><div class="summary-right"><span class="count">'+feats.length+' features</span><span class="date">'+esc(date(x.submitted_at))+'</span><span class="chevron">⌄</span></div></summary><div class="detail"><div><h3>Teacher details</h3><p><strong>Email:</strong> '+esc(x.teacher_email||"—")+'</p><p><strong>Academy:</strong> '+esc(x.academy_name||"Not provided")+'</p><p><strong>Students:</strong> '+esc(x.student_count||"Not provided")+'</p><p><strong>Market:</strong> '+esc(x.student_market||"Not provided")+'</p><p><strong>Language:</strong> '+esc(x.preferred_language||"Not provided")+'</p><p><strong>Main priority:</strong> '+esc(x.main_priority||"Not provided")+'</p><p><strong>Submitted:</strong> '+esc(date(x.submitted_at))+'</p><h3 style="margin-top:20px">Additional notes</h3><p>'+esc(x.additional_notes||"No additional notes.")+'</p></div><div><div class="detail-heading"><h3>Selected features · '+feats.length+'</h3><div class="report-actions"><button class="action-btn" type="button" data-action="copy" data-id="'+esc(x.id)+'">Copy text</button><button class="action-btn action-primary" type="button" data-action="chat" data-id="'+esc(x.id)+'">Send to ChatGPT ↗</button></div></div>'+featureHtml+'</div></div></details>';}).join("");if(!filtered.length){$("#list").innerHTML='<div class="empty">'+(records.length?"No submissions match your search.":"No teacher submissions have arrived yet.")+'</div>';}}
 $("#loginForm").addEventListener("submit",async e=>{e.preventDefault();const button=$("#loginButton");button.disabled=true;button.textContent="Signing in…";$("#loginError").textContent="";try{const r=await fetch("/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify({password:$("#password").value})});const data=await r.json();if(!r.ok)throw new Error(data.error||"Sign in failed.");$("#password").value="";$("#loginView").classList.add("hidden");$("#dashboard").classList.remove("hidden");$("#logout").classList.remove("hidden");await load();}catch(err){$("#loginError").textContent=err.message||"Sign in failed.";}finally{button.disabled=false;button.textContent="Sign in";}});
-$("#logout").addEventListener("click",async()=>{await fetch("/api/admin/logout",{method:"POST",credentials:"same-origin"});records=[];if(liveVisitorsPoll){clearInterval(liveVisitorsPoll);liveVisitorsPoll=null;}showLogin();});
+$("#logout").addEventListener("click",async()=>{await fetch("/api/admin/logout",{method:"POST",credentials:"same-origin"});records=[];selectedTimelineSession="";$("#visitorTimeline").hidden=true;if(liveVisitorsPoll){clearInterval(liveVisitorsPoll);liveVisitorsPoll=null;}showLogin();});
 $("#list").addEventListener("click",async e=>{const button=e.target.closest("button[data-action]");if(!button)return;const record=records.find(x=>String(x.id)===button.dataset.id);if(!record)return;if(button.dataset.action==="copy"){try{await navigator.clipboard.writeText(briefText(record));const prior=button.textContent;button.textContent="Copied ✓";setTimeout(()=>button.textContent=prior,1600);}catch{button.textContent="Copy unavailable";}}else if(button.dataset.action==="chat"){window.open(chatUrl(record),"_blank","noopener,noreferrer");}});$("#refresh").addEventListener("click",load);$("#refreshAnalytics").addEventListener("click",load);$("#search").addEventListener("input",render);
 (async()=>{try{const r=await fetch("/api/admin/submissions",{credentials:"same-origin",cache:"no-store"});if(r.ok){$("#loginView").classList.add("hidden");$("#dashboard").classList.remove("hidden");$("#logout").classList.remove("hidden");await load();}}catch{} })();
 </script></body></html>
