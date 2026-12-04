@@ -1020,15 +1020,15 @@ body{background:var(--paper);font-size:15px;letter-spacing:-.01em}
     <div class="workspace">
       <section class="content">
         <div id="featuresView">
-          <div class="section-top"><div><h2>What should it do?</h2><p>Tick the features you want. Start with essentials if you prefer — you can change your choices anytime.</p></div><div style="display:flex;gap:13px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button class="quiet-btn" id="selectAllFeatures" type="button">Select all</button><button class="quiet-btn" id="clearAllFeatures" type="button">Clear all</button><button class="quiet-btn" id="recommended" type="button">Choose essentials ↗</button></div></div>
-          <div class="callout"><span class="callout-mark">✨</span><span><strong style="color:var(--ink)">A note before you begin.</strong> “Essential” marks common starting points for an SAT academy, not requirements. Optional and advanced features can be added later.</span></div>
+          <div class="section-top"><div><h2>Build your academy platform.</h2><p>Explore the capabilities by category. Select a feature to add it to your brief — no technical knowledge needed.</p></div><div style="display:flex;gap:13px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button class="quiet-btn" id="selectAllFeatures" type="button">Select all</button><button class="quiet-btn" id="clearAllFeatures" type="button">Clear all</button><button class="quiet-btn" id="recommended" type="button">Choose essentials ↗</button></div></div>
+          <div class="callout"><span class="callout-mark">i</span><span><strong style="color:var(--ink)">Not sure what to choose?</strong> Start with <button class="inline-recommend" id="recommendedInline" type="button">recommended essentials</button>. You can add or remove anything before submitting.</span></div>
           <section class="package-section" aria-labelledby="packageHeading">
             <div class="package-heading"><div><div class="eyebrow">One complete solution</div><h3 id="packageHeading">SAT Academy Platform</h3><p><strong>One package with the full agreed feature scope.</strong> Choose the capabilities your academy needs below.</p></div><span class="package-note">One-time project estimate</span></div>
             <div class="package-estimate" style="margin-top:0"><span>Total platform investment</span><strong id="packageEstimate">EGP 65,000</strong><span id="packageInstallment">50% to start · EGP 32,500</span></div>
             <p class="package-disclaimer">The EGP 65,000 estimate covers the agreed platform scope. Final scope and third-party costs are confirmed together. Hosting, domain renewals and ongoing care are quoted separately.</p>
           </section>
 <section class="journey-panel"><div><div class="eyebrow">Make it yours</div><h3>Choose the capabilities your students and team will actually use.</h3><p>Start with the essentials, then add the workflows that make your academy distinctive. Your selections update automatically. Nothing is final until you submit.</p></div><div class="journey-steps"><span><b>01</b> Learn</span><span><b>02</b> Practice</span><span><b>03</b> Improve</span></div></section>
-          <div class="feature-tools"><input class="feature-search" id="featureSearch" type="search" placeholder="Search features, e.g. mock exams or payments" aria-label="Search features"><button class="search-clear" id="clearFeatureSearch" type="button" hidden>Clear search</button><span class="draft-status" id="featureSearchResults" role="status" aria-live="polite"></span><span class="draft-status" id="draftStatus" role="status">Your progress saves automatically on this device.</span></div>
+          <div class="feature-tools"><label class="feature-search-wrap"><span aria-hidden="true">⌕</span><input class="feature-search" id="featureSearch" type="search" placeholder="Search 107 features…" aria-label="Search features"></label><button class="search-clear" id="clearFeatureSearch" type="button" hidden>Clear search</button><span class="draft-status" id="featureSearchResults" role="status" aria-live="polite"></span><span class="draft-status" id="draftStatus" role="status">Draft saves automatically</span></div><nav class="category-quick-nav" id="categoryQuickNav" aria-label="Jump to a feature category"></nav><div class="library-meta"><span>THE FEATURE LIBRARY</span><span>Choose only what your academy needs · You can change this later</span></div>
           <section class="cinema-carousel" id="featureCarousel" aria-label="Explore SAT Academy features">
             <div class="cinema-topline"><span class="cinema-eyebrow">THE PLATFORM, YOUR WAY</span><span class="cinema-position" id="carouselPosition">01 / 01</span></div>
             <div class="cinema-progress" aria-hidden="true"><span id="carouselProgress"></span></div>
@@ -1046,7 +1046,7 @@ body{background:var(--paper);font-size:15px;letter-spacing:-.01em}
             </div>
             <div class="cinema-bottom"><div class="cinema-count" id="carouselSelectedCount">0 selected</div><div class="cinema-controls"><button class="cinema-arrow" id="carouselPrevious" type="button" aria-label="Previous feature">←</button><button class="cinema-arrow" id="carouselNext" type="button" aria-label="Next feature">→</button></div><div class="cinema-category-nav" id="carouselCategoryNav" aria-label="Jump to feature category"></div></div>
           </section>
-          <div id="categories" aria-hidden="true"></div>
+          <div id="categories"></div>
           <div class="actions"><span></span><button class="btn primary" id="toDetails" type="button">Continue to your details <span>→</span></button></div>
         </div>
         <div id="detailsView" class="hidden">
@@ -1238,7 +1238,16 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const categories=$("#categories"), selectedList=$("#selectedList"), toast=$("#toast");
 let current="features";
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function render(){categories.innerHTML=groups.map((g,i)=>'<section class="category"><div class="category-head"><button class="category-toggle" type="button" data-category-toggle="'+i+'" aria-expanded="true"><span class="category-chevron" aria-hidden="true">⌄</span><span class="category-heading-copy"><h3>'+esc(g.title)+'</h3><p>'+esc(g.sub)+'</p></span></button><div class="category-actions"><span class="category-count">'+g.items.length+' options</span><button class="category-action" type="button" data-group-select="'+i+'">Select all</button></div></div><div class="options">'+g.items.map((it,j)=>{let id='f-'+i+'-'+j,kind=it[2]==='Essential'?'core':it[2]==='Advanced'?'extra':'';return '<label class="option" for="'+id+'"><input id="'+id+'" type="checkbox" data-name="'+esc(it[0])+'" data-group="'+esc(g.title)+'"><span><span class="option-name">'+esc(it[0])+'</span><span class="option-desc">'+esc(it[1])+'</span></span><span class="kind '+kind+'">'+esc(it[2])+'</span></label>';}).join("")+'</div></section>').join("");}
+function render(){
+ categories.innerHTML=groups.map((g,i)=>{
+  const expanded=i===0;
+  return '<section class="category" id="feature-category-'+i+'" data-category-index="'+i+'" data-expanded="'+expanded+'">'+
+   '<div class="category-head"><button class="category-toggle" type="button" data-category-toggle="'+i+'" aria-expanded="'+expanded+'"><span class="category-index">'+String(i+1).padStart(2,"0")+'</span><span class="category-heading-copy"><h3>'+esc(g.title)+'</h3><p>'+esc(g.sub)+'</p></span><span class="category-chevron" aria-hidden="true">⌄</span></button>'+
+   '<div class="category-actions"><span class="category-count" data-category-count="'+i+'">0 / '+g.items.length+' selected</span><button class="category-action" type="button" data-group-select="'+i+'">Select all</button></div></div>'+
+   '<div class="options" '+(expanded?'':'hidden')+'>'+g.items.map((it,j)=>{const id='f-'+i+'-'+j,kind=it[2]==='Essential'?'core':it[2]==='Advanced'?'extra':'';return '<label class="option" for="'+id+'"><input id="'+id+'" type="checkbox" data-name="'+esc(it[0])+'" data-group="'+esc(g.title)+'"><span class="option-copy"><span class="option-name">'+esc(it[0])+'</span><span class="option-desc">'+esc(it[1])+'</span></span><span class="kind '+kind+'">'+esc(it[2])+'</span></label>';}).join('')+'</div></section>';
+ }).join('');
+ const nav=$("#categoryQuickNav");if(nav)nav.innerHTML=groups.map((g,i)=>'<button class="category-quick-link" type="button" data-jump-category="'+i+'"><span>'+String(i+1).padStart(2,"0")+'</span>'+esc(g.title)+'</button>').join('');
+}
 function selected(){return $$('input[type=checkbox][data-name]:checked').map(x=>({name:x.dataset.name,group:x.dataset.group}));}
 let carouselIndex=0,carouselBusy=false,carouselTimer=0,carouselVisible=all.map((_,i)=>i),carouselPointer=null,renderedVisualId=null;
 const carousel=$("#featureCarousel"),slide=$("#carouselSlide");
