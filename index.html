@@ -2017,7 +2017,7 @@ categories.addEventListener("click",e=>{
  const group=groups[Number(btn.dataset.groupSelect)];if(!group)return;
  const boxes=$$('input[type="checkbox"][data-name]').filter(x=>x.dataset.group===group.title);
  const select=boxes.some(x=>!x.checked);boxes.forEach(x=>{x.checked=select;});
- updateSummary();saveDraft();
+ updateSummary();saveDraft();updateCarouselState();
 });
 $("#categoryQuickNav").addEventListener("click",e=>{
  const btn=e.target.closest("[data-jump-category]");if(!btn)return;
@@ -2031,7 +2031,7 @@ selectedList.addEventListener("click",e=>{
  box.checked=false;box.dispatchEvent(new Event("change",{bubbles:true}));
 });
 document.addEventListener("input",e=>{if(e.target.matches(".form-panel input,.form-panel select,.form-panel textarea"))saveDraft();});
-categories.addEventListener("change",()=>{updateSummary();saveDraft();});
+categories.addEventListener("change",()=>{updateSummary();saveDraft();updateCarouselState();});
 $("#carouselUndo").addEventListener("click",undoCarouselSwipe);
 $("#carouselPrevious").addEventListener("click",()=>navigateCarousel(-1));
 $("#carouselNext").addEventListener("click",()=>navigateCarousel(1));
