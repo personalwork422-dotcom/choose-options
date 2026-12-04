@@ -107,7 +107,9 @@
  <div class="visitor-timeline-head"><div><div class="eyebrow">Browsing history · this session</div><h3 id="visitorTimelineTitle">Visitor activity</h3><p id="visitorTimelineMeta" class="muted" style="font-size:10px;margin:0">Events appear as the visitor browses.</p></div><button id="visitorTimelineClose" class="visitor-timeline-close" type="button">Close ×</button></div>
  <div id="visitorTimelineEvents" class="timeline-list"><div class="timeline-empty">Select a visitor to view their activity.</div></div>
 </div>
-<p id="liveVisitorsStatus" class="analytics-note" role="status">Visitors appear anonymously unless they have submitted the teacher brief. Updates every 8 seconds.</p>
+<p id="liveVisitorsStatus" class="analytics-note" role="status">Registered visitors are identified by the details they provided. Updates every 8 seconds.</p>
+<div class="detail-heading" style="margin:20px 0 9px"><h3 style="margin:0">Visitor contacts</h3><span class="muted" style="font-size:10px">Required website registrations</span></div>
+<div class="visits-table-wrap"><table class="visits-table"><thead><tr><th>Name</th><th>Email</th><th>Registered</th><th>Newsletter</th></tr></thead><tbody id="visitorContacts"><tr><td colspan="4">Loading contacts…</td></tr></tbody></table></div>
 </section><section class="analytics-panel" id="websiteAnalytics">
 <div class="analytics-head"><div><div class="eyebrow">Audience insights · Last 30 days</div><h2>Website visitors</h2><p class="muted" style="font-size:11px;margin:0">See how many people visit, which pages they view, where traffic comes from and what devices they use.</p></div><button class="refresh" id="refreshAnalytics" type="button">Refresh analytics ↻</button></div>
 <div class="analytics-metrics">
@@ -132,7 +134,7 @@
 <div id="status" class="loading" role="status">Loading submissions…</div><div id="list" class="list"></div></div></section>
 </main><footer class="wrap footer">SAT ACADEMY · PRIVATE ADMIN WORKSPACE</footer>
 <script>
-const $=s=>document.querySelector(s);let records=[];
+const $=s=>document.querySelector(s);let records=[];let subscribers=[];
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function date(v){if(!v)return "Date unavailable";const d=new Date(v);return Number.isNaN(d.getTime())?"Date unavailable":d.toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"});}
 function showLogin(message=""){ $("#loginView").classList.remove("hidden");$("#dashboard").classList.add("hidden");$("#logout").classList.add("hidden");$("#loginError").textContent=message;}
@@ -216,7 +218,7 @@ $("#satGeneratorForm").addEventListener("submit",generateSatQuestions);
 
 function renderAnalytics(visits){
  const rows=Array.isArray(visits)?visits:[];
- const knownVisitors=new Map();records.forEach(record=>{if(record.visitor_id&&!knownVisitors.has(record.visitor_id))knownVisitors.set(record.visitor_id,record);});
+ const knownVisitors=new Map();subscribers.forEach(person=>{if(person.visitor_id)knownVisitors.set(person.visitor_id,{teacher_name:person.full_name,teacher_email:person.email});});records.forEach(record=>{if(record.visitor_id&&!knownVisitors.has(record.visitor_id))knownVisitors.set(record.visitor_id,record);});
  const visitors=new Set(rows.map(v=>v.visitor_id)).size;
  const sessions=new Set(rows.map(v=>v.session_id)).size;
  $("#analyticsVisitors").textContent=visitors.toLocaleString();
@@ -237,13 +239,14 @@ function renderAnalytics(visits){
 function renderLiveVisitors(visitors){
  const rows=Array.isArray(visitors)?visitors:[];
  const knownVisitors=new Map();
+ subscribers.forEach(person=>{if(person.visitor_id)knownVisitors.set(person.visitor_id,{teacher_name:person.full_name,teacher_email:person.email});});
  records.forEach(record=>{if(record.visitor_id&&!knownVisitors.has(record.visitor_id))knownVisitors.set(record.visitor_id,record);});
  $("#liveVisitorsCount").textContent=rows.length.toLocaleString();
  $("#liveVisitorsUpdated").textContent="Updated "+new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"});
  $("#liveVisitorsList").innerHTML=rows.length?rows.map(v=>{
   const known=knownVisitors.get(v.visitor_id);
-  const name=known?esc(known.teacher_name||"Known visitor"):"Anonymous visitor · "+esc(String(v.visitor_id||"").slice(-6).toUpperCase());
-  const email=known?'<div class="live-visitor-meta">'+esc(known.teacher_email||"Submitted teacher brief")+'</div>':'<div class="live-visitor-meta">Identity not provided</div>';
+  const name=known?esc(known.teacher_name||"Registered visitor"):"Unregistered visitor";
+  const email=known?'<div class="live-visitor-meta">'+esc(known.teacher_email||"")+'</div>':'<div class="live-visitor-meta">Registration required before access</div>';
   const place=[v.city,v.country].filter(Boolean).join(", ")||"Location unavailable";
   const age=Math.max(0,Math.floor((Date.now()-new Date(v.last_seen_at).getTime())/1000));
   return '<article class="live-visitor"><div class="live-visitor-top"><div><div class="live-visitor-name">'+name+'</div>'+email+'</div><span class="live-visitor-age">'+(age<5?"Just now":age+"s ago")+'</span></div><div class="live-visitor-page">Viewing '+esc(v.page_path||"Page unavailable")+'</div><div class="live-visitor-bottom"><span>'+esc(place)+'</span><span>· '+esc(v.device_type||"Unknown device")+'</span></div><div class="live-visitor-actions"><button class="live-visitor-timeline-btn" type="button" data-timeline-session="'+esc(v.session_id)+'" data-timeline-label="'+esc(known?(known.teacher_name||"Known visitor"):"Anonymous visitor · "+String(v.visitor_id||"").slice(-6).toUpperCase())+'">View timeline →</button></div></article>';
@@ -284,12 +287,18 @@ $("#visitorTimelineClose").addEventListener("click",()=>{
 });
 
 let liveVisitorsPoll=null;
+function renderVisitorContacts(){
+ const rows=Array.isArray(subscribers)?subscribers:[];
+ $("#visitorContacts").innerHTML=rows.length?rows.map(person=>'<tr><td><strong>'+esc(person.full_name)+'</strong></td><td>'+esc(person.email)+'</td><td>'+esc(date(person.created_at))+'</td><td>'+(person.marketing_opt_in?"Subscribed":"Not subscribed")+'</td></tr>').join(""):'<tr><td colspan="4">No registered visitors yet.</td></tr>';
+}
 async function loadLiveVisitors(){
  try{
   const r=await fetch("/api/admin/submissions?live_only=1",{credentials:"same-origin",cache:"no-store"});
   if(r.status===401){showLogin("Your session expired. Please sign in again.");return;}
   const data=await r.json();if(!r.ok)throw new Error(data.error||"Could not load live visitors.");
+  subscribers=Array.isArray(data.subscribers)?data.subscribers:subscribers;
   renderLiveVisitors(data.live_visitors||[]);
+  renderVisitorContacts();
   if(selectedTimelineSession)loadVisitorTimeline(selectedTimelineSession,$("#visitorTimelineTitle").textContent);
   $("#liveVisitorsStatus").textContent="Showing visitors active in the last 90 seconds. Names appear only when a visitor has voluntarily submitted their details.";
  }catch(error){$("#liveVisitorsStatus").textContent=error.message||"Live visitor data is temporarily unavailable.";}
@@ -299,7 +308,7 @@ function startLiveVisitorsPolling(){
  liveVisitorsPoll=window.setInterval(()=>{if(!$("#dashboard").classList.contains("hidden"))loadLiveVisitors();},8000);
 }
 
-async function load(){ $("#status").textContent="Loading submissions…";$("#status").classList.remove("hidden");$("#list").innerHTML="";try{const r=await fetch("/api/admin/submissions",{credentials:"same-origin",cache:"no-store"});if(r.status===401){showLogin("Your session expired. Please sign in again.");return;}const data=await r.json();if(!r.ok)throw new Error(data.error||"Unable to load submissions.");records=Array.isArray(data.submissions)?data.submissions:[];await loadPaymentSettings();await loadSupport();renderAnalytics(data.website_visits||[]);renderLiveVisitors(data.live_visitors||[]);if(data.analytics_error)$("#analyticsStatus").textContent=data.analytics_error;if(data.live_visitors_error)$("#liveVisitorsStatus").textContent=data.live_visitors_error;startSupportPolling();startLiveVisitorsPolling();$("#total").textContent=records.length;$("#features").textContent=records.reduce((n,x)=>n+(Array.isArray(x.selected_features)?x.selected_features.length:0),0);$("#latest").textContent=records.length?date(records[0].submitted_at).split(",")[0]:"—";$("#status").classList.toggle("hidden",records.length>0);$("#status").textContent=records.length?"":"No submissions yet.";render();}catch(e){$("#status").textContent=e.message||"Unable to load submissions.";}}
+async function load(){ $("#status").textContent="Loading submissions…";$("#status").classList.remove("hidden");$("#list").innerHTML="";try{const r=await fetch("/api/admin/submissions",{credentials:"same-origin",cache:"no-store"});if(r.status===401){showLogin("Your session expired. Please sign in again.");return;}const data=await r.json();if(!r.ok)throw new Error(data.error||"Unable to load submissions.");records=Array.isArray(data.submissions)?data.submissions:[];subscribers=Array.isArray(data.subscribers)?data.subscribers:[];await loadPaymentSettings();await loadSupport();renderAnalytics(data.website_visits||[]);renderLiveVisitors(data.live_visitors||[]);renderVisitorContacts();if(data.analytics_error)$("#analyticsStatus").textContent=data.analytics_error;if(data.live_visitors_error)$("#liveVisitorsStatus").textContent=data.live_visitors_error;startSupportPolling();startLiveVisitorsPolling();$("#total").textContent=records.length;$("#features").textContent=records.reduce((n,x)=>n+(Array.isArray(x.selected_features)?x.selected_features.length:0),0);$("#latest").textContent=records.length?date(records[0].submitted_at).split(",")[0]:"—";$("#status").classList.toggle("hidden",records.length>0);$("#status").textContent=records.length?"":"No submissions yet.";render();}catch(e){$("#status").textContent=e.message||"Unable to load submissions.";}}
 function briefText(x){const feats=Array.isArray(x.selected_features)?x.selected_features:[];return ["SAT ACADEMY — TEACHER FEATURE BRIEF","","TEACHER DETAILS","Name: "+(x.teacher_name||"Not provided"),"Email: "+(x.teacher_email||"Not provided"),"Academy: "+(x.academy_name||"Not provided"),"Student count: "+(x.student_count||"Not provided"),"Market: "+(x.student_market||"Not provided"),"Preferred language: "+(x.preferred_language||"Not provided"),"Main priority: "+(x.main_priority||"Not provided"),"","SELECTED FEATURES ("+feats.length+")",...(feats.length?feats.map(f=>"• "+(f.category||"Other")+": "+(f.name||"Unnamed feature")):["None selected"]),"","ADDITIONAL NOTES",x.additional_notes||"None","","Submitted: "+date(x.submitted_at)].join("\n");}
 function chatUrl(x){return "https://chatgpt.com/?q="+encodeURIComponent("Analyze this SAT Academy teacher feature brief. Summarize priorities, identify requirements and dependencies, and recommend a practical phased implementation plan.\n\n"+briefText(x));}
 function render(){const q=$("#search").value.trim().toLowerCase();const filtered=records.filter(x=>[x.teacher_name,x.teacher_email,x.academy_name,x.main_priority,...(x.selected_features||[]).flatMap(f=>[f.name,f.category])].join(" ").toLowerCase().includes(q));$("#list").innerHTML=filtered.map(x=>{const feats=Array.isArray(x.selected_features)?x.selected_features:[];const groups={};feats.forEach(f=>{const g=f.category||"Other";(groups[g]??=[]).push(f.name||"Unnamed feature");});const featureHtml=Object.entries(groups).map(([g,names])=>'<div class="feature-group"><h3>'+esc(g)+'</h3><ul>'+names.map(n=>'<li>'+esc(n)+'</li>').join("")+'</ul></div>').join("")||'<p class="muted">No features selected.</p>';return '<details class="submission"><summary><div><div class="person">'+esc(x.teacher_name||"Unnamed teacher")+'</div><div class="meta">'+esc(x.teacher_email||"No email")+(x.academy_name?" · "+esc(x.academy_name):"")+'</div></div><div class="summary-right"><span class="count">'+feats.length+' features</span><span class="date">'+esc(date(x.submitted_at))+'</span><span class="chevron">⌄</span></div></summary><div class="detail"><div><h3>Teacher details</h3><p><strong>Email:</strong> '+esc(x.teacher_email||"—")+'</p><p><strong>Academy:</strong> '+esc(x.academy_name||"Not provided")+'</p><p><strong>Students:</strong> '+esc(x.student_count||"Not provided")+'</p><p><strong>Market:</strong> '+esc(x.student_market||"Not provided")+'</p><p><strong>Language:</strong> '+esc(x.preferred_language||"Not provided")+'</p><p><strong>Main priority:</strong> '+esc(x.main_priority||"Not provided")+'</p><p><strong>Submitted:</strong> '+esc(date(x.submitted_at))+'</p><h3 style="margin-top:20px">Additional notes</h3><p>'+esc(x.additional_notes||"No additional notes.")+'</p></div><div><div class="detail-heading"><h3>Selected features · '+feats.length+'</h3><div class="report-actions"><button class="action-btn" type="button" data-action="copy" data-id="'+esc(x.id)+'">Copy text</button><button class="action-btn action-primary" type="button" data-action="chat" data-id="'+esc(x.id)+'">Send to ChatGPT ↗</button></div></div>'+featureHtml+'</div></div></details>';}).join("");if(!filtered.length){$("#list").innerHTML='<div class="empty">'+(records.length?"No submissions match your search.":"No teacher submissions have arrived yet.")+'</div>';}}
