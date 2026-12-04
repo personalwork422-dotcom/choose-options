@@ -10,13 +10,26 @@ module.exports = async function handler(req, res) {
   const body = typeof req.body === "object" && req.body !== null ? req.body : {};
   const teacher = typeof body.teacher === "string" ? body.teacher.trim().slice(0, 120) : "";
   const email = typeof body.email === "string" ? body.email.trim().slice(0, 254) : "";
-  const selected = Array.isArray(body.selected_features) ? body.selected_features : [];
+  const rawSelected = Array.isArray(body.selected_features) ? body.selected_features : [];
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   if (!teacher || !emailPattern.test(email)) return res.status(400).json({ error: "Please provide your name and a valid email address." });
-  if (selected.length > 100 || selected.some((item) => !item || typeof item.name !== "string" || typeof item.category !== "string")) {
-    return res.status(400).json({ error: "The selected feature list is invalid." });
+  if (rawSelected.length > 150) {
+    return res.status(400).json({ error: "Too many selected features. Please reduce your selections and try again." });
   }
+
+  // Normalize feature records from current and older clients.
+  // Older drafts may store the category as group instead of category.
+  const selected = rawSelected
+    .filter((item) => item && typeof item.name === "string" && item.name.trim())
+    .map((item) => ({
+      name: item.name.trim().slice(0, 180),
+      category: (typeof item.category === "string" && item.category.trim()
+        ? item.category
+        : typeof item.group === "string" && item.group.trim()
+          ? item.group
+          : "General").trim().slice(0, 120)
+    }));
 
   const submission = {
     teacher_name: teacher,
