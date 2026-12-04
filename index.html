@@ -897,6 +897,19 @@ body{background:var(--paper);font-size:15px;letter-spacing:-.01em}
 @media(max-width:820px){.workspace{grid-template-columns:1fr!important}.sidebar{position:static!important;order:2}.options{grid-template-columns:1fr!important}.category-head{gap:8px!important}.category-actions{gap:8px!important}}
 @media(max-width:560px){.feature-tools{grid-template-columns:minmax(0,1fr) auto!important;gap:7px!important}.feature-search-wrap{min-height:49px!important;padding:0 11px!important}.feature-search{min-height:45px!important;font-size:12px!important}.library-meta{align-items:flex-start!important;flex-direction:column!important;gap:5px!important;font-size:8px!important}.library-meta span:last-child{text-align:left!important}.category-head{align-items:flex-start!important;padding:14px 12px!important;flex-wrap:wrap!important}.category-toggle{gap:9px!important}.category-index{width:29px!important;height:29px!important;flex-basis:29px!important}.category-heading-copy h3{font-size:18px!important}.category-heading-copy p{font-size:10px!important}.category-chevron{font-size:16px!important}.category-actions{width:100%!important;padding-left:38px!important;justify-content:space-between!important}.category-count{font-size:9px!important}.options{padding:0 12px 10px!important}.option{min-height:0!important;padding:13px 5px!important;margin:0 -5px!important;grid-template-columns:18px minmax(0,1fr) auto!important;gap:8px!important}.option-name{font-size:11px!important}.option-desc{font-size:9px!important}.kind{font-size:7px!important;padding:4px 5px!important}.category-quick-link{font-size:9px!important;min-height:33px!important;padding:0 9px!important}.selection-chips{max-height:220px!important}}
 @media(prefers-reduced-motion:reduce){.category,.category-quick-link,.category-action,.option,.category-chevron{transition:none!important}}
+/* Motion and feedback for the new selection journey */
+.category{animation:categoryArrive .42s cubic-bezier(.2,.75,.25,1) both!important}
+.category:nth-child(2){animation-delay:.035s!important}.category:nth-child(3){animation-delay:.07s!important}.category:nth-child(4){animation-delay:.105s!important}.category:nth-child(5){animation-delay:.14s!important}
+@keyframes categoryArrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.options:not([hidden]){animation:optionsOpen .24s cubic-bezier(.2,.75,.25,1) both}
+@keyframes optionsOpen{from{opacity:.5;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.option:has(input:checked) .option-name{color:#274c32!important}
+.option:has(input:checked) .kind{background:#dfeadd!important;color:#345d3d!important}
+.category:focus-within{border-color:#b8c8b7!important}
+.category-quick-link:focus-visible,.category-action:focus-visible,.selection-chip:focus-visible{outline:3px solid rgba(78,112,82,.22)!important;outline-offset:2px!important}
+.mobile-continue{border-top:1px solid #dcded4!important;background:rgba(250,249,246,.98)!important}
+.mobile-hint b{color:#365b3d!important;font-weight:700!important}
+@media(prefers-reduced-motion:reduce){.category{animation:none!important}.options:not([hidden]){animation:none!important}}
 </style>
 </head>
 <body>
@@ -1063,10 +1076,10 @@ body{background:var(--paper);font-size:15px;letter-spacing:-.01em}
     <section class="hero hero-with-mascot">
       <div class="hero-main-copy">
         <div class="kicker">A private planning experience · SAT Academy</div>
-        <h1>Your academy.<br><em>Your platform.</em><br>Built around both.</h1>
-        <p class="intro">A considered digital home for your SAT teaching — from the first student login to full-length mock exams, teacher workflows and meaningful progress reports. Shape the experience, choose the right setup and receive a clear project brief.</p>
-        <div class="hero-proof"><span>01 · Configure your platform</span><span>02 · Review your choices</span><span>03 · Receive your proposal</span></div>
-        <aside class="hero-aside"><div class="hero-aside-mark">N / SAT</div><strong>More than a website. A teaching system.</strong><p>Bring your classes, students, learning materials and exam experience into one coherent platform — designed around the way your academy works.</p><div class="hero-aside-foot"><span>PERSONALIZED SCOPE</span><span>TRANSPARENT ESTIMATE</span><span>NO COMMITMENT TO SUBMIT</span></div></aside>
+        <h1>Build the platform<br><em>your students need.</em></h1>
+        <p class="intro">Choose the tools for teaching, SAT practice, payments and student progress. We’ll turn your choices into a clear project brief — without technical jargon or a commitment to build.</p>
+        <div class="hero-proof"><span>01 · Choose what you need</span><span>02 · Review the scope</span><span>03 · Send your brief</span></div>
+        <aside class="hero-aside"><div class="hero-aside-mark">N / SAT</div><strong>One connected home for your academy.</strong><p>Bring lessons, practice, teachers and student progress together in a system that fits the way you teach.</p><div class="hero-aside-foot"><span>PERSONALIZED SCOPE</span><span>TRANSPARENT ESTIMATE</span><span>NO COMMITMENT TO SUBMIT</span></div></aside>
       </div>
       <div class="hero-mascot-stage" aria-label="Original SAT Academy mascot">
         <span class="mascot-orbit mascot-orbit-one" aria-hidden="true"></span>
@@ -1166,7 +1179,7 @@ body{background:var(--paper);font-size:15px;letter-spacing:-.01em}
     </div>
   </main>
   <footer class="wrap footer"><span>SAT ACADEMY · PLATFORM BRIEF</span><span>Thoughtfully planned around the people who will use it.</span></footer>
-  <div class="mobile-continue" id="mobileContinue"><span class="mobile-hint">Your choices save automatically.</span><button type="button" id="mobileContinueButton">Continue to details →</button></div>
+  <div class="mobile-continue" id="mobileContinue"><span class="mobile-hint">Your shortlist · <b id="mobileSelectedCount">0 selected</b></span><button type="button" id="mobileContinueButton">Continue to details →</button></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const groups=[
@@ -1396,6 +1409,7 @@ function handleCarouselPointerUp(e){
 function updateSummary(){
  const chosen=selected();syncGroupButtons();
  $("#selectedCount").textContent=chosen.length+" selected";
+ const mobileCount=$("#mobileSelectedCount");if(mobileCount)mobileCount.textContent=chosen.length+" selected";
  $("#meterFill").style.width=Math.min(100,chosen.length/all.length*100)+"%";
  groups.forEach((g,i)=>{const count=chosen.filter(x=>x.group===g.title).length;const el=categories.querySelector('[data-category-count="'+i+'"]');if(el)el.textContent=count+" / "+g.items.length+" selected";});
  if(!chosen.length){selectedList.className="selection-empty";selectedList.textContent="Your shortlist is empty. Select features to build your brief.";return;}
