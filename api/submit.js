@@ -211,11 +211,11 @@ module.exports = async function handler(req, res) {
       return res.status(502).json({ error: "We couldn't save your brief. Please try again in a moment." });
     }
 
+    const safe = (value) => String(value || "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
     const emailConfigured = Boolean(process.env.RESEND_API_KEY && process.env.RESEND_FROM_EMAIL && process.env.TEACHER_NOTIFICATION_EMAIL);
     let emailSent = false;
 
     if (emailConfigured) {
-      const safe = (value) => String(value || "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
       const featureLines = selected.length
         ? selected.map((item) => "• " + item.category + ": " + item.name).join("\n")
         : "No specific features selected.";
