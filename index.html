@@ -1337,6 +1337,21 @@ body{background:var(--paper);color:var(--ink);font-size:15px;letter-spacing:-.00
 .hero-main-copy .kicker{color:#d8b47a!important}
 @media(max-width:900px){.hero-main-copy .intro{color:#e9eee8!important}.hero-proof span{color:rgba(248,247,239,.76)!important}}
 </style>
+<style id="northstar-carousel-navigation-fix">
+#featureCarousel .cinema-bottom{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto!important;align-items:center!important;gap:13px 18px!important;padding-top:16px!important}
+#featureCarousel .cinema-count{grid-column:1!important;grid-row:1!important;justify-self:start!important}
+#featureCarousel .cinema-controls{grid-column:2!important;grid-row:1!important;justify-self:end!important;flex:0 0 auto!important}
+#featureCarousel .cinema-category-nav{grid-column:1/-1!important;grid-row:2!important;width:100%!important;max-width:100%!important;min-width:0!important;display:flex!important;justify-content:flex-start!important;gap:8px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:3px 0 5px!important}
+#featureCarousel .cinema-category-dot{flex:0 0 auto!important;max-width:none!important;min-height:34px!important;padding:8px 12px!important;border:1px solid #d6ddd4!important;border-radius:999px!important;background:#f8f8f3!important;color:#5c6a60!important;font-size:10px!important}
+#featureCarousel .cinema-category-dot[aria-current="true"]{background:#294b3d!important;border-color:#294b3d!important;color:#fff!important}
+#featureCarousel .cinema-category-dot span{margin-right:6px!important;opacity:.7!important;font-variant-numeric:tabular-nums!important}
+@media(max-width:680px){
+ #featureCarousel .cinema-bottom{grid-template-columns:minmax(0,1fr) auto!important;gap:12px 10px!important}
+ #featureCarousel .cinema-controls{gap:6px!important}
+ #featureCarousel .cinema-arrow{width:36px!important;height:36px!important}
+ #featureCarousel .cinema-category-nav{margin-top:2px!important}
+}
+</style>
 </head>
 <body>
 
