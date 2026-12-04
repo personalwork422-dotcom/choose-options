@@ -378,6 +378,10 @@ h1{font-size:clamp(46px,6.3vw,78px);line-height:.98}
  .cinema-bottom{gap:12px}
 }
 @media(prefers-reduced-motion:reduce){.art-symbol{animation:none!important}}
+/* Full-colour, native emoji artwork for every feature */
+.art-symbol{display:block!important;width:auto!important;aspect-ratio:auto!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:inherit!important;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif!important;font-size:clamp(112px,17vw,210px)!important;font-weight:400!important;letter-spacing:normal!important;line-height:1.15!important;filter:none!important;animation:emojiBob 4.8s ease-in-out infinite!important}
+@keyframes emojiBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media(max-width:760px){.cinema-art{min-height:190px!important;justify-content:center!important;padding:18px 0 0!important}.art-symbol{font-size:clamp(100px,30vw,160px)!important}.art-caption{left:50%!important;bottom:0!important;transform:translateX(-50%)!important}}
 </style>
 <style>
 /* Usability pass: clearer reading, touch controls and mobile-first navigation */
@@ -842,7 +846,7 @@ body{background:var(--paper);font-size:15px;letter-spacing:-.01em}
       <section class="content">
         <div id="featuresView">
           <div class="section-top"><div><h2>What should it do?</h2><p>Tick the features you want. Start with essentials if you prefer — you can change your choices anytime.</p></div><div style="display:flex;gap:13px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button class="quiet-btn" id="selectAllFeatures" type="button">Select all</button><button class="quiet-btn" id="clearAllFeatures" type="button">Clear all</button><button class="quiet-btn" id="recommended" type="button">Choose essentials ↗</button></div></div>
-          <div class="callout"><span class="callout-mark">✳</span><span><strong style="color:var(--ink)">A note before you begin.</strong> “Essential” marks common starting points for an SAT academy, not requirements. Optional and advanced features can be added later.</span></div>
+          <div class="callout"><span class="callout-mark">✨</span><span><strong style="color:var(--ink)">A note before you begin.</strong> “Essential” marks common starting points for an SAT academy, not requirements. Optional and advanced features can be added later.</span></div>
           <section class="package-section" aria-labelledby="packageHeading">
             <div class="package-heading"><div><div class="eyebrow">One complete solution</div><h3 id="packageHeading">SAT Academy Platform</h3><p><strong>One package with the full agreed feature scope.</strong> Choose the capabilities your academy needs below.</p></div><span class="package-note">One-time project estimate</span></div>
             <div class="package-estimate" style="margin-top:0"><span>Total platform investment</span><strong id="packageEstimate">EGP 65,000</strong><span id="packageInstallment">50% to start · EGP 32,500</span></div>
@@ -1063,13 +1067,29 @@ function selected(){return $$('input[type=checkbox][data-name]:checked').map(x=>
 let carouselIndex=0,carouselBusy=false,carouselTimer=0,carouselVisible=all.map((_,i)=>i),carouselPointer=null;
 const carousel=$("#featureCarousel"),slide=$("#carouselSlide");
 function featureCheckbox(index){const item=all[index];return item?$("#"+item.id):null;}
-function categorySymbol(index){return ["A","∑","T","↗","£","◎","✳","⌘","◈","↗"][index]||"N";}
+function featureEmoji(item){
+ const n=item.name.toLowerCase(),g=item.groupIndex;
+ const rules=[
+  [/student|parent|account|onboarding|goal|milestone/,"👩‍🎓"],
+  [/exam|test|question|practice|score|diagnostic|mastery|bookmark|timed|accommodation|lockdown|tab-switch|fullscreen|violation/,"📝"],
+  [/teacher|staff|class|attendance|homework|assignment|course|lesson|material|recording|permission|note|import|approval/,"👨‍🏫"],
+  [/live|calendar|schedule|email|inbox|tutoring|booking|announcement/,"💬"],
+  [/payment|instapay|invoice|installment|subscription|enrollment|discount|referral|registration|receipt/,"💳"],
+  [/website|profile|seo|search|testimonial|contact|pricing|faq|lead|arabic|english/,"🌐"],
+  [/ai|adaptive|generator|assistant|insight|analysis|checker|tutor|flashcard|vocabulary|hint|bilingual|spaced/,"🤖"],
+  [/domain|hosting|maintenance|security|backup|support|technical/,"🛠️"],
+  [/project|proposal|preview|timeline|portal|file|package|design|scope|message|milestone/,"📁"],
+  [/analytics|report|export|admin|data|activity|backup|role/,"📊"]
+ ];
+ for(const [pattern,emoji] of rules)if(pattern.test(n))return emoji;
+ return ["🎓","📚","👨‍🏫","💬","💳","🌐","🤖","🛠️","📁","📊"][g]||"✨";
+}
 function updateCarouselState(){
  const index=carouselVisible[carouselIndex],item=all[index],box=featureCheckbox(index);if(!item||!box)return;
  $("#carouselPosition").textContent=String(carouselIndex+1).padStart(2,"0")+" / "+String(carouselVisible.length).padStart(2,"0");
  $("#carouselProgress").style.width=((carouselIndex+1)/Math.max(1,carouselVisible.length)*100)+"%";
  $("#carouselCategory").textContent=item.group;$("#carouselType").textContent=item.type;$("#carouselTitle").textContent=item.name;$("#carouselDescription").textContent=item.desc;
- $("#carouselSymbol").textContent=String(carouselIndex+1).padStart(2,"0");carousel.dataset.group=String(item.groupIndex);
+ $("#carouselSymbol").textContent=featureEmoji(item);carousel.dataset.group=String(item.groupIndex);
  $("#carouselConfirm").disabled=box.checked;$("#carouselConfirm").innerHTML=box.checked?"Selected ✓":"Add this feature <span>↗</span>";
  $("#carouselRemove").hidden=!box.checked;$("#carouselSelectedCount").textContent=selected().length+" selected";
  $("#carouselCategoryNav").querySelectorAll("button").forEach(btn=>btn.setAttribute("aria-current",String(Number(btn.dataset.groupIndex)===item.groupIndex)));
