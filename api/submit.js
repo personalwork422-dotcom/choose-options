@@ -330,7 +330,88 @@ module.exports = async function handler(req, res) {
       }
     }
 
-    return res.status(200).json({ ok: true, emailNotification: emailSent });
+    let clientConfirmationSent = false;
+    if (emailConfigured) {
+      const clientName = safe(teacher);
+      const clientHtml = [
+        '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta http-equiv="X-UA-Compatible" content="IE=edge"><title>Your SAT Academy project is confirmed</title></head>',
+        '<body style="margin:0;padding:0;background-color:#f5f3ed;font-family:Arial,Helvetica,sans-serif;color:#20251f">',
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f5f3ed"><tr><td align="center" style="padding:30px 14px">',
+        '<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#fffefa;border:1px solid #dfded5">',
+        '<tr><td bgcolor="#17394b" style="padding:28px 30px 25px;background-color:#17394b">',
+        '<p style="margin:0 0 18px;font-size:10px;line-height:1.4;letter-spacing:2px;color:#d8e5dc;font-weight:bold">SAT ACADEMY&nbsp;&nbsp; / &nbsp;&nbsp;PROJECT CONFIRMATION</p>',
+        '<p style="margin:0 0 8px;font-family:Georgia,serif;font-size:34px;line-height:1.12;color:#fffefa;font-weight:normal">A great thing<br>is taking shape.</p>',
+        '<p style="margin:12px 0 0;font-size:13px;line-height:1.7;color:#e2e9e3">Your website brief has been received. Thank you for trusting us with your academy.</p>',
+        '</td></tr>',
+        '<tr><td style="padding:30px">',
+        '<p style="margin:0 0 8px;font-size:13px;line-height:1.6">Hello <strong>' + clientName + '</strong>,</p>',
+        '<p style="margin:0 0 22px;font-size:13px;line-height:1.75;color:#596158">This is a confirmation that we have successfully received your website requirements. Your project is now recorded with our team, and we will use the details you shared as the starting point for planning and development.</p>',
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f0efe9" style="background-color:#f0efe9;border:1px solid #dfded5"><tr><td style="padding:20px 20px 8px">',
+        '<p style="margin:0 0 7px;font-size:10px;line-height:1.4;letter-spacing:1.6px;color:#557b6d;font-weight:bold">YOUR TARGET DELIVERY DATE</p>',
+        '<p style="margin:0;font-family:Georgia,serif;font-size:30px;line-height:1.2;color:#17394b">1 February 2027</p>',
+        '<p style="margin:8px 0 12px;font-size:12px;line-height:1.6;color:#697067">Your website is scheduled to be fully ready by this date.</p>',
+        '</td></tr><tr><td style="padding:0 20px 18px">',
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="3" bgcolor="#557b6d" style="height:3px;background-color:#557b6d;font-size:0;line-height:0">&nbsp;</td></tr></table>',
+        '</td></tr></table>',
+        '<p style="margin:23px 0 8px;font-family:Georgia,serif;font-size:20px;line-height:1.3;color:#20251f">What happens next?</p>',
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">',
+        '<tr><td valign="top" width="30" style="padding:9px 0;color:#557b6d;font-size:12px;font-weight:bold">01</td><td style="padding:9px 0;border-bottom:1px solid #e8e6df;font-size:12px;line-height:1.65;color:#596158"><strong style="color:#20251f">Requirements review</strong><br>We review your selections and clarify any details needed.</td></tr>',
+        '<tr><td valign="top" width="30" style="padding:9px 0;color:#557b6d;font-size:12px;font-weight:bold">02</td><td style="padding:9px 0;border-bottom:1px solid #e8e6df;font-size:12px;line-height:1.65;color:#596158"><strong style="color:#20251f">Project planning</strong><br>We organize the scope, priorities, and implementation plan.</td></tr>',
+        '<tr><td valign="top" width="30" style="padding:9px 0;color:#557b6d;font-size:12px;font-weight:bold">03</td><td style="padding:9px 0;font-size:12px;line-height:1.65;color:#596158"><strong style="color:#20251f">Design and development</strong><br>We work toward your confirmed delivery date and keep you informed as the project progresses.</td></tr>',
+        '</table>',
+        '<p style="margin:22px 0 0;font-size:12px;line-height:1.75;color:#697067">You do not need to submit the form again. If we need anything else, our team will contact you using this email address.</p>',
+        '<p style="margin:24px 0 0;font-family:Georgia,serif;font-size:18px;line-height:1.4;color:#20251f">Here is to building something exceptional.</p>',
+        '<p style="margin:5px 0 0;font-size:11px;line-height:1.6;color:#697067">The SAT Academy team</p>',
+        '</td></tr>',
+        '<tr><td bgcolor="#f3f1ec" style="padding:17px 30px;background-color:#f3f1ec;border-top:1px solid #dfded5"><p style="margin:0;font-size:10px;line-height:1.6;color:#858b82">This is an automatic project confirmation sent because you submitted a website brief. Please reply to this email if you have any questions.</p></td></tr>',
+        '</table></td></tr></table></body></html>'
+      ].join("");
+      const clientText = [
+        "Hello " + teacher + ",",
+        "",
+        "Thank you for submitting your SAT Academy website brief. We have successfully received your requirements.",
+        "",
+        "TARGET DELIVERY DATE: 1 February 2027",
+        "Your website is scheduled to be fully ready by this date.",
+        "",
+        "What happens next:",
+        "1. Requirements review — we review your selections and clarify any details needed.",
+        "2. Project planning — we organize the scope, priorities, and implementation plan.",
+        "3. Design and development — we work toward your delivery date and keep you informed.",
+        "",
+        "You do not need to submit the form again. If we need anything else, our team will contact you.",
+        "",
+        "Here is to building something exceptional.",
+        "The SAT Academy team"
+      ].join("\n");
+      try {
+        const clientMailResponse = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            "Authorization": "Bearer " + process.env.RESEND_API_KEY,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            from: process.env.RESEND_FROM_EMAIL,
+            to: [email],
+            reply_to: process.env.TEACHER_NOTIFICATION_EMAIL,
+            subject: "Your SAT Academy website brief is confirmed",
+            text: clientText,
+            html: clientHtml
+          })
+        });
+        if (!clientMailResponse.ok) {
+          const detail = await clientMailResponse.text();
+          console.error("Client confirmation email failed:", clientMailResponse.status, detail.slice(0, 500));
+        } else {
+          clientConfirmationSent = true;
+        }
+      } catch (mailError) {
+        console.error("Client confirmation email request failed:", mailError);
+      }
+    }
+
+    return res.status(200).json({ ok: true, emailNotification: emailSent, clientConfirmationEmail: clientConfirmationSent });
   } catch (error) {
     console.error("Submission handler failed:", error);
     return res.status(500).json({ error: "Something went wrong while processing your brief." });
