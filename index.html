@@ -1211,9 +1211,12 @@ function updateCarouselState(){
  $("#carouselRemove").hidden=!box.checked;$("#carouselSelectedCount").textContent=selected().length+" selected";
  $("#carouselCategoryNav").querySelectorAll("button").forEach(btn=>btn.setAttribute("aria-current",String(Number(btn.dataset.groupIndex)===item.groupIndex)));
 }
-function renderCarouselNav(){const nav=$("#carouselCategoryNav");nav.innerHTML=groups.map((g,i)=>'<button class="cinema-category-dot" type="button" data-group-index="'+i+'" aria-label="Jump to '+esc(g.title)+'">'+esc(g.title)+'</button>').join("");}
+function renderCarouselNav(){
+ const nav=$("#carouselCategoryNav");
+ nav.innerHTML=groups.map((g,i)=>'<button class="cinema-category-dot" type="button" data-group-index="'+i+'" aria-label="Jump to '+esc(g.title)+'"><span>'+String(i+1).padStart(2,"0")+'</span>'+esc(g.title)+'</button>').join("");
+}
 function renderCarousel(animate=false,dir=1){
- if(!carouselVisible.length){carouselIndex=0;$("#carouselTitle").textContent="No matching features";$("#carouselDescription").textContent="Try another search term or clear your search.";$("#carouselCategory").textContent="SEARCH";$("#carouselType").textContent="";$("#carouselConfirm").disabled=true;$("#carouselRemove").hidden=true;$("#carouselPosition").textContent="00 / 00";$("#carouselProgress").style.width="0";return;}
+ if(!carouselVisible.length){carouselIndex=0;renderedVisualId=null;$("#featureVisual").innerHTML="";$("#stackMiddleTitle").textContent="";$("#stackBackTitle").textContent="";$("#carouselTitle").textContent="No matching features";$("#carouselDescription").textContent="Try another search term or clear your search.";$("#carouselCategory").textContent="SEARCH";$("#carouselType").textContent="";$("#carouselConfirm").disabled=true;$("#carouselRemove").hidden=true;$("#carouselPosition").textContent="00 / 00";$("#carouselProgress").style.width="0";return;}
  carouselIndex=Math.max(0,Math.min(carouselIndex,carouselVisible.length-1));
  if(animate&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){slide.classList.remove("is-entering-next","is-entering-prev");slide.classList.add(dir>0?"is-entering-next":"is-entering-prev");clearTimeout(carouselTimer);carouselTimer=setTimeout(()=>slide.classList.remove("is-entering-next","is-entering-prev"),220);}
  updateCarouselState();
