@@ -557,6 +557,38 @@ body{background:var(--paper)!important;color:var(--ink)!important}
 @media(max-width:980px){.wrap{width:min(100% - 40px,760px)!important}.workspace{grid-template-columns:1fr!important}.sidebar{position:static!important;order:2}.hero{padding-top:52px!important}.hero-mascot-stage{min-height:330px!important}.mascot-rig{height:340px!important}}
 @media(max-width:620px){.wrap{width:calc(100% - 32px)!important}.top{height:60px!important}.identity{font-size:9px!important;gap:8px!important}.seal{width:29px!important;height:29px!important}.top-note{font-size:9px!important}.hero{padding:38px 0 24px!important;gap:18px!important}.hero-main-copy h1{font-size:clamp(43px,12vw,58px)!important}.hero-main-copy .intro{font-size:14px!important;line-height:1.7!important}.hero-proof{gap:8px 12px!important}.hero-proof span{font-size:8px!important}.hero-mascot-stage{min-height:255px!important;justify-content:center!important}.mascot-rig{height:270px!important;width:min(100%,280px)!important}.proposal-strip{grid-template-columns:1fr 1fr!important;gap:14px!important;margin-bottom:30px!important}.proposal-strip>div:first-child{grid-column:1/-1}.proposal-strip>div:not(:first-child){padding-left:8px!important}.steps{gap:7px!important;margin-bottom:22px!important}.step{font-size:9px!important;gap:5px!important}.step b{width:23px!important;height:23px!important}.step-line{width:16px!important}.section-top{align-items:flex-start!important;flex-direction:column!important}.section-top h2{font-size:29px!important}.section-top>div:last-child{justify-content:flex-start!important;gap:12px!important}.package-section{padding:18px!important}.package-heading h3{font-size:23px!important}.journey-panel{padding:20px!important;flex-direction:column!important;align-items:flex-start!important}.journey-panel h3{font-size:23px!important}.form-grid{grid-template-columns:1fr!important}.form-row.full{grid-column:auto!important}.form-panel{padding:20px!important}.actions{flex-wrap:wrap!important}.actions .btn{width:100%!important}.footer{flex-direction:column!important;gap:7px!important}.mobile-continue{padding:10px 16px!important}}
 @media(prefers-reduced-motion:reduce){.proposal-strip,.steps,.workspace,.footer{animation:none!important}}
+
+/* Swipe experience polish: stronger photography, live intent labels, layered depth. */
+#featureCarousel{--swipe-progress:0;isolation:isolate}
+.cinema-stage{perspective:1200px}
+.cinema-slide{transform-style:preserve-3d;backface-visibility:hidden}
+.cinema-slide.is-dragging{filter:saturate(1.04);cursor:grabbing}
+.cinema-slide::after{content:"";position:absolute;z-index:8;top:26px;right:28px;left:auto;padding:10px 15px;border:2px solid currentColor;border-radius:8px;font-size:13px;font-weight:800;letter-spacing:.18em;opacity:0;pointer-events:none;transform:rotate(9deg) scale(.86);transition:opacity .12s,transform .16s}
+.cinema-slide[data-swipe-direction="right"]::after{content:"ADD";color:#315b48;opacity:calc(var(--swipe-progress,0) * 1);transform:rotate(9deg) scale(1)}
+.cinema-slide[data-swipe-direction="left"]::after{content:"SKIP";color:#9a624f;opacity:calc(var(--swipe-progress,0) * 1);transform:rotate(-9deg) scale(1)}
+.cinema-slide.is-swiping-right::after{opacity:1;transform:rotate(9deg) scale(1.05)}
+.cinema-slide.is-swiping-left::after{opacity:1;transform:rotate(-9deg) scale(1.05)}
+.cinema-slide.is-returning{transition:transform .54s cubic-bezier(.18,1,.28,1),filter .35s!important}
+.cinema-stack-card{transition:transform .48s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.cinema-art{position:relative;isolation:isolate;background:#dcded5}
+.cinema-art:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(115deg,rgba(18,37,30,.16),rgba(18,37,30,.02) 55%,rgba(18,37,30,.18))}
+.feature-photo{opacity:.38;filter:saturate(.82) contrast(.98);transform:scale(1.02);transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.cinema-slide:hover .feature-photo{transform:scale(1.08);opacity:.44}
+.feature-visual{z-index:2;animation:mockupReveal .8s cubic-bezier(.16,1,.3,1) both}
+.mock-window{box-shadow:0 20px 46px rgba(23,35,27,.17);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.cinema-slide:hover .mock-window{transform:translateY(-5px) rotate(0) scale(1.015);box-shadow:0 25px 52px rgba(23,35,27,.2)}
+.cinema-progress span{transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.cinema-confirm{transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s}
+.cinema-confirm:active{transform:scale(.97)}
+@media(max-width:760px){
+ .cinema-slide::after{top:13px;right:14px;padding:8px 11px;font-size:11px}
+ .feature-photo{opacity:.3}
+ .cinema-slide:hover .feature-photo{opacity:.3}
+ .mock-window{box-shadow:0 13px 30px rgba(23,35,27,.15)}
+}
+@media(prefers-reduced-motion:reduce){
+ .cinema-slide::after,.cinema-stack-card,.feature-photo,.mock-window,.cinema-progress span{transition:none!important}
+}
 </style>
 <style>
 /* Usability pass: clearer reading, touch controls and mobile-first navigation */
@@ -1465,7 +1497,7 @@ function confirmCarouselFeature(){
 function removeCarouselFeature(){const box=featureCheckbox(carouselVisible[carouselIndex]);if(!box||!box.checked)return;box.checked=false;box.dispatchEvent(new Event("change",{bubbles:true}));updateSummary();saveDraft();updateCarouselState();notify("Feature removed from your selection.");}
 function handleCarouselPointerDown(e){
  if(e.target.closest("button")||!e.target.closest("#carouselSlide")||carouselBusy)return;
- carouselPointer={x:e.clientX,y:e.clientY,moved:false};
+ carouselPointer={x:e.clientX,y:e.clientY,lastX:e.clientX,lastAt:performance.now(),velocity:0,moved:false};
 }
 let carouselFrame=0,carouselLatest=null;
 const carouselSwipeHistory=[];
@@ -1477,21 +1509,51 @@ function undoCarouselSwipe(){
 }
 
 function handleCarouselPointerMove(e){
- if(!carouselPointer)return;carouselLatest={x:e.clientX,y:e.clientY};if(carouselFrame)return;
- carouselFrame=requestAnimationFrame(()=>{carouselFrame=0;if(!carouselPointer||!carouselLatest)return;const dx=carouselLatest.x-carouselPointer.x,dy=carouselLatest.y-carouselPointer.y;if(Math.abs(dx)<5||Math.abs(dx)<Math.abs(dy)*1.1)return;carouselPointer.moved=true;slide.classList.add("is-dragging");slide.dataset.swipeDirection=dx>0?"right":"left";slide.dataset.swipeLabel=dx>0?"SELECT":"";slide.style.transform="translate3d("+dx+"px,"+Math.max(-12,Math.min(12,dy*.08))+"px,0) rotate("+Math.max(-8,Math.min(8,dx*.025))+"deg)";});
+ if(!carouselPointer)return;
+ carouselLatest={x:e.clientX,y:e.clientY,at:performance.now()};
+ if(carouselFrame)return;
+ carouselFrame=requestAnimationFrame(()=>{
+  carouselFrame=0;if(!carouselPointer||!carouselLatest)return;
+  const dx=carouselLatest.x-carouselPointer.x,dy=carouselLatest.y-carouselPointer.y;
+  const elapsed=Math.max(1,carouselLatest.at-carouselPointer.lastAt);
+  carouselPointer.velocity=(carouselLatest.x-carouselPointer.lastX)/elapsed;
+  carouselPointer.lastX=carouselLatest.x;carouselPointer.lastAt=carouselLatest.at;
+  if(Math.abs(dx)<5||Math.abs(dx)<Math.abs(dy)*1.05)return;
+  carouselPointer.moved=true;
+  const progress=Math.min(1,Math.abs(dx)/145),direction=dx>0?"right":"left";
+  slide.classList.add("is-dragging");slide.dataset.swipeDirection=direction;
+  slide.style.setProperty("--swipe-progress",String(progress));
+  slide.style.transform="translate3d("+dx+"px,"+Math.max(-18,Math.min(18,dy*.1))+"px,0) rotate("+Math.max(-13,Math.min(13,dx*.035))+"deg) scale("+(1-progress*.035)+")";
+  const middle=carousel.querySelector(".stack-card-middle"),back=carousel.querySelector(".stack-card-back");
+  if(middle)middle.style.transform="translate3d("+(-dx*.035)+"px,0,0) rotate("+(1.05-dx*.006)+"deg) scale("+(1+progress*.018)+")";
+  if(back)back.style.transform="translate3d("+(-dx*.018)+"px,0,0) rotate("+(-1.1-dx*.003)+"deg)";
+ });
 }
 function resetCarouselCard(){
- slide.classList.remove("is-dragging");slide.classList.add("is-returning");slide.style.transform="";delete slide.dataset.swipeDirection;delete slide.dataset.swipeLabel;
- requestAnimationFrame(()=>{setTimeout(()=>slide.classList.remove("is-returning"),500);});
+ slide.classList.remove("is-dragging");slide.classList.add("is-returning");slide.style.transform="";slide.style.removeProperty("--swipe-progress");
+ delete slide.dataset.swipeDirection;delete slide.dataset.swipeLabel;
+ const middle=carousel.querySelector(".stack-card-middle"),back=carousel.querySelector(".stack-card-back");
+ if(middle)middle.style.transform="";if(back)back.style.transform="";
+ requestAnimationFrame(()=>{setTimeout(()=>slide.classList.remove("is-returning"),520);});
 }
 function handleCarouselPointerUp(e){
  if(!carouselPointer)return;
- const dx=e.clientX-carouselPointer.x,dy=e.clientY-carouselPointer.y,moved=carouselPointer.moved;carouselPointer=null;
- if(Math.abs(dx)<75||Math.abs(dx)<Math.abs(dy)*1.25){resetCarouselCard();return;}
- const fromIndex=carouselIndex,featureIndex=carouselVisible[carouselIndex];
+ const dx=e.clientX-carouselPointer.x,dy=e.clientY-carouselPointer.y;
+ const velocity=carouselPointer.velocity||0;carouselPointer=null;
+ const passedDistance=Math.abs(dx)>105,passedFlick=Math.abs(dx)>55&&Math.abs(velocity)>.48;
+ if((!passedDistance&&!passedFlick)||Math.abs(dx)<Math.abs(dy)*1.2){resetCarouselCard();return;}
+ const fromIndex=carouselIndex,featureIndex=carouselVisible[carouselIndex],direction=dx>0?"right":"left";
  carouselSwipeHistory.push({fromIndex,featureIndex,addedBySwipe:dx>0&&!featureCheckbox(featureIndex)?.checked});
- carouselBusy=true;slide.classList.remove("is-dragging");slide.classList.add(dx>0?"is-swiping-right":"is-swiping-left");slide.style.transform="";
- setTimeout(()=>{if(dx>0)confirmCarouselFeature();slide.classList.remove("is-swiping-right","is-swiping-left");delete slide.dataset.swipeDirection;delete slide.dataset.swipeLabel;carouselBusy=false;navigateCarousel(1);},260);
+ carouselBusy=true;slide.classList.remove("is-dragging");slide.classList.add(direction==="right"?"is-swiping-right":"is-swiping-left");
+ slide.style.removeProperty("--swipe-progress");
+ const middle=carousel.querySelector(".stack-card-middle"),back=carousel.querySelector(".stack-card-back");
+ if(middle)middle.style.transform="";if(back)back.style.transform="";
+ setTimeout(()=>{
+  if(direction==="right")confirmCarouselFeature();
+  slide.classList.remove("is-swiping-right","is-swiping-left");slide.style.transform="";
+  delete slide.dataset.swipeDirection;delete slide.dataset.swipeLabel;
+  carouselBusy=false;navigateCarousel(1);
+ },440);
 }
 
 function updateSummary(){
