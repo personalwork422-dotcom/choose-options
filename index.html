@@ -202,6 +202,40 @@
   .welcome-video-actions .welcome-button{min-width:190px}
   .welcome-video-skip{border:0;background:transparent;color:#557b6d;text-decoration:underline;text-underline-offset:4px;font-size:12px;font-weight:700;padding:12px}
   @media(max-width:560px){.welcome-video{padding:18px 14px}.welcome-video-top{font-size:8px;margin-bottom:20px}.welcome-video-copy{font-size:12px;line-height:1.6}.welcome-video-frame{border-radius:10px}.welcome-video-frame video{max-height:48vh}.welcome-video-actions{align-items:stretch;flex-direction:column-reverse}.welcome-video-actions .welcome-button{width:100%}.welcome-video-skip{width:100%;min-height:44px}}
+
+    /* iPhone-first usability refinements */
+    .mobile-continue{display:none}
+    @media(max-width:760px){
+      .wrap{width:min(100% - 32px,640px)}
+      .top{height:58px}.identity{font-size:11px;gap:8px}.seal{width:28px;height:28px}
+      .hero{padding:32px 0 24px;gap:16px}.hero h1{font-size:clamp(42px,11vw,56px);line-height:1.02}.intro{font-size:15px;line-height:1.65}
+      .hero-aside{padding-top:13px}.hero-aside-foot{display:flex;flex-wrap:wrap;gap:8px 14px}.hero-aside-foot span{margin-top:4px}
+      .steps{position:sticky;top:0;z-index:12;background:var(--paper);padding:10px 0;margin:0 0 18px}
+      .workspace{display:flex;flex-direction:column;gap:16px;padding-bottom:110px}
+      .content{width:100%;order:1}.sidebar{width:100%;order:2;position:static;grid-row:auto}
+      .side-card{padding:13px 15px}.selection-list{max-height:110px}.selection-empty{padding-bottom:2px}
+      .section-top{align-items:flex-start;flex-direction:column;gap:8px}.section-top>div:last-child{width:100%;justify-content:flex-start!important;gap:16px!important}
+      .quiet-btn{min-height:40px;padding:8px 4px}
+      .package-section{padding:14px;margin-bottom:18px}.package-heading{display:block}.package-note{display:block;margin-top:6px}.package-grid{grid-template-columns:1fr;gap:10px}
+      .package-card{padding:16px;gap:7px;min-height:0}.package-card.selected{padding:15px}.package-name{font-size:13px}.package-price{font-size:22px}.package-desc,.package-includes{font-size:12px}.package-select{font-size:12px;padding-top:3px}
+      .package-estimate{align-items:flex-start;flex-direction:column;gap:5px}.package-estimate span:first-child{margin:0}.package-disclaimer{font-size:10px}
+      .comparison-panel{margin-top:18px;padding:13px}.comparison-table{font-size:11px;min-width:420px}.comparison-table th,.comparison-table td{padding:10px 8px}
+      .journey-panel{padding:17px;margin:22px 0 16px}.journey-panel h3{font-size:22px}.journey-steps{gap:13px}
+      .feature-tools{gap:7px}.feature-search{font-size:16px;min-height:48px;padding:12px}.draft-status{font-size:11px}
+      .category{border-radius:12px}.category-head{padding:14px 13px;gap:8px}.category-head h3{font-size:14px}.category-head p{font-size:11px}.category-actions{flex-direction:row;align-items:center;gap:8px}.category-action{font-size:11px;min-height:40px;padding:8px 2px}
+      .options{padding:0 13px}.option{grid-template-columns:24px minmax(0,1fr);gap:10px;padding:15px 0;min-height:70px}.option input{width:22px;height:22px;margin-top:1px}.option-name{font-size:14px;line-height:1.4}.option-desc{font-size:12px;line-height:1.55}.kind{grid-column:2;font-size:9px;margin:0;justify-self:start}
+      .form-panel{padding:19px 15px}.form-panel h2{font-size:28px}.form-panel>p{font-size:13px;line-height:1.55}.form-grid{grid-template-columns:1fr;gap:13px}.form-row.full{grid-column:auto}.field{font-size:16px;min-height:48px;padding:12px}.form-panel textarea{min-height:120px}.field-label{font-size:12px}.actions{gap:9px}.actions .btn,.btn{min-height:48px;font-size:13px}
+      .review-box{padding:13px}.review-box p{font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+      .footer{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+      .mobile-continue{position:fixed;display:flex;align-items:center;gap:12px;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,254,250,.97);border-top:1px solid var(--line)}
+      .mobile-continue button{flex:1;min-height:50px;border:0;border-radius:9px;background:var(--navy);color:#fff;font:700 13px "DM Sans",sans-serif}
+      .mobile-continue button:active{background:var(--navy2)}
+      .mobile-continue .mobile-hint{font-size:10px;line-height:1.35;color:var(--muted);max-width:112px}
+      .modal-backdrop{padding:0;align-items:end}.investment-card{width:100%;max-height:92dvh;border-radius:18px 18px 0 0;padding:25px 18px calc(20px + env(safe-area-inset-bottom));}
+      .live-support-launch{right:14px;bottom:calc(78px + env(safe-area-inset-bottom));padding:12px 15px}.live-support-panel{right:10px;bottom:calc(136px + env(safe-area-inset-bottom));height:min(68dvh,520px)}
+    }
+    @media(max-width:380px){.wrap{width:calc(100% - 24px)}.hero h1{font-size:40px}.step{font-size:8px}.step-line{width:8px}.mobile-continue{padding-left:12px;padding-right:12px}.mobile-continue .mobile-hint{max-width:94px}}
+    @media(prefers-reduced-motion:reduce){.steps{scroll-behavior:auto}}
 </style>
 </head>
 <body>\n  <section class="welcome-gateway" id="welcomeGateway" aria-label="Welcome">
@@ -441,6 +475,7 @@
     </div>
   </main>
   <footer class="wrap footer"><span>SAT ACADEMY · PLATFORM BRIEF</span><span>Thoughtfully planned around the people who will use it.</span></footer>
+  <div class="mobile-continue" id="mobileContinue"><span class="mobile-hint">Your choices save automatically.</span><button type="button" id="mobileContinueButton">Continue to details →</button></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const groups=[
@@ -590,6 +625,7 @@ $("#recommended").addEventListener("click",()=>{$$('input[type=checkbox][data-na
 $("#selectAllFeatures").addEventListener("click",()=>{$$('input[type=checkbox][data-name]').forEach(x=>x.checked=true);updateSummary();saveDraft();notify("All features selected.");});
 $("#clearAllFeatures").addEventListener("click",()=>{$$('input[type=checkbox][data-name]').forEach(x=>x.checked=false);updateSummary();saveDraft();notify("All feature selections cleared.");});
 $("#toDetails").addEventListener("click",()=>{if(!selectedPackage()){notify("Please choose Growth or Complete before continuing.");$("#packageGrid").scrollIntoView({behavior:"smooth",block:"center"});return;}show("details");});
+$("#mobileContinueButton").addEventListener("click",()=>$("#toDetails").click());
 $("#backFeatures").addEventListener("click",()=>show("features"));
 $("#toReview").addEventListener("click",()=>{let d=getDetails();if(!d.teacher||!d.email||!$("#email").checkValidity()){notify("Please enter your name and a valid email address.");return;}review();show("review");});
 $("#backDetails").addEventListener("click",()=>show("details"));
