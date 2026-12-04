@@ -382,6 +382,20 @@ h1{font-size:clamp(46px,6.3vw,78px);line-height:.98}
 .art-symbol{display:block!important;width:auto!important;aspect-ratio:auto!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:inherit!important;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif!important;font-size:clamp(112px,17vw,210px)!important;font-weight:400!important;letter-spacing:normal!important;line-height:1.15!important;filter:none!important;animation:emojiBob 4.8s ease-in-out infinite!important}
 @keyframes emojiBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media(max-width:760px){.cinema-art{min-height:190px!important;justify-content:center!important;padding:18px 0 0!important}.art-symbol{font-size:clamp(100px,30vw,160px)!important}.art-caption{left:50%!important;bottom:0!important;transform:translateX(-50%)!important}}
+/* Tinder-inspired physical card stack */
+.cinema-stage{overflow:visible!important;isolation:isolate;perspective:1200px}
+.cinema-stack-card{position:absolute;z-index:0;inset:13px 18px 5px;border:1px solid #d5d0c4;background:#eeebe2;pointer-events:none;transform-origin:50% 100%;border-radius:3px;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.stack-card-middle{z-index:1;inset:7px 9px 3px;background:#f1eee6;transform:rotate(1.05deg)}
+.stack-card-back{z-index:0;inset:0 0 0;background:#e9e6dc;transform:rotate(-1.1deg)}
+.cinema-slide{z-index:2;position:relative;transform-origin:50% 90%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;will-change:transform}
+.cinema-slide.is-dragging{transition:none!important;cursor:grabbing}
+.cinema-slide.is-returning{transition:transform .48s cubic-bezier(.2,.9,.25,1)!important}
+.cinema-slide.is-swiping-right{transition:transform .28s cubic-bezier(.2,.7,.2,1),opacity .28s!important;transform:translate(125%,-4%) rotate(16deg)!important;opacity:0}
+.cinema-slide::after{content:attr(data-swipe-label);position:absolute;z-index:5;top:28px;right:30px;padding:8px 13px;border:3px solid #315743;color:#315743;font-size:15px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;transform:rotate(10deg);opacity:0;pointer-events:none}
+.cinema-slide[data-swipe-direction="right"]::after{opacity:1}
+.cinema-slide[data-swipe-direction="right"]::after{content:"SELECT"}
+@media(max-width:760px){.cinema-stage{min-height:0;padding:0 0 12px}.cinema-stack-card{inset:8px 12px 0}.stack-card-middle{inset:4px 6px 0}.cinema-slide{min-height:0}.cinema-slide::after{top:12px;right:14px}}
+@media(prefers-reduced-motion:reduce){.cinema-stack-card,.cinema-slide{transition:none!important;animation:none!important}}
 </style>
 <style>
 /* Usability pass: clearer reading, touch controls and mobile-first navigation */
@@ -858,6 +872,7 @@ body{background:var(--paper);font-size:15px;letter-spacing:-.01em}
             <div class="cinema-topline"><span class="cinema-eyebrow">THE PLATFORM, YOUR WAY</span><span class="cinema-position" id="carouselPosition">01 / 01</span></div>
             <div class="cinema-progress" aria-hidden="true"><span id="carouselProgress"></span></div>
             <div class="cinema-stage" id="carouselStage" aria-live="polite">
+              <div class="cinema-stack-card stack-card-back" aria-hidden="true"></div><div class="cinema-stack-card stack-card-middle" aria-hidden="true"></div>
               <div class="cinema-slide" id="carouselSlide">
                 <div class="cinema-art" aria-hidden="true"><span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span><span class="art-symbol" id="carouselSymbol">A</span><span class="art-caption">BUILT FOR BETTER LEARNING</span></div>
                 <div class="cinema-copy">
@@ -1118,8 +1133,30 @@ function confirmCarouselFeature(){
  updateSummary();saveDraft();updateCarouselState();notify("Feature added to your selection.");
 }
 function removeCarouselFeature(){const box=featureCheckbox(carouselVisible[carouselIndex]);if(!box||!box.checked)return;box.checked=false;box.dispatchEvent(new Event("change",{bubbles:true}));updateSummary();saveDraft();updateCarouselState();notify("Feature removed from your selection.");}
-function handleCarouselPointerDown(e){if(e.target.closest("button"))return;carouselPointer={x:e.clientX,y:e.clientY};}
-function handleCarouselPointerUp(e){if(!carouselPointer)return;const dx=e.clientX-carouselPointer.x,dy=e.clientY-carouselPointer.y;carouselPointer=null;if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.25)return;if(dx>0)confirmCarouselFeature();/* Left swipe intentionally does nothing. */}
+function handleCarouselPointerDown(e){
+ if(e.target.closest("button")||!e.target.closest("#carouselSlide")||carouselBusy)return;
+ carouselPointer={x:e.clientX,y:e.clientY,moved:false};
+}
+function handleCarouselPointerMove(e){
+ if(!carouselPointer)return;
+ const dx=e.clientX-carouselPointer.x,dy=e.clientY-carouselPointer.y;
+ if(Math.abs(dx)<5||Math.abs(dx)<Math.abs(dy)*1.1)return;
+ carouselPointer.moved=true;slide.classList.add("is-dragging");slide.dataset.swipeDirection=dx>0?"right":"left";slide.dataset.swipeLabel=dx>0?"SELECT":"";
+ slide.style.transform="translate("+dx+"px,"+(Math.max(-18,Math.min(18,dy*.12)))+"px) rotate("+Math.max(-13,Math.min(13,dx*.045))+"deg)";
+}
+function resetCarouselCard(){
+ slide.classList.remove("is-dragging");slide.classList.add("is-returning");slide.style.transform="";delete slide.dataset.swipeDirection;delete slide.dataset.swipeLabel;
+ requestAnimationFrame(()=>{setTimeout(()=>slide.classList.remove("is-returning"),500);});
+}
+function handleCarouselPointerUp(e){
+ if(!carouselPointer)return;
+ const dx=e.clientX-carouselPointer.x,dy=e.clientY-carouselPointer.y,moved=carouselPointer.moved;carouselPointer=null;
+ if(Math.abs(dx)<75||Math.abs(dx)<Math.abs(dy)*1.25){resetCarouselCard();return;}
+ if(dx<0){resetCarouselCard();return;} // Left swipe is deliberately a no-op.
+ carouselBusy=true;slide.classList.remove("is-dragging");slide.classList.add("is-swiping-right");slide.style.transform="";
+ setTimeout(()=>{confirmCarouselFeature();slide.classList.remove("is-swiping-right");delete slide.dataset.swipeDirection;delete slide.dataset.swipeLabel;carouselBusy=false;navigateCarousel(1);},280);
+}
+
 function updateSummary(){let s=selected();syncGroupButtons();$("#selectedCount").textContent=s.length+' selected';$("#meterFill").style.width=Math.min(100,s.length/all.length*100)+'%';if(!s.length){selectedList.className='selection-empty';selectedList.textContent='Your selected features will appear here.';return;}selectedList.className='';selectedList.innerHTML='<ul class="selection-list">'+s.map(x=>'<li>'+esc(x.name)+'</li>').join("")+'</ul>';}
 
 function syncGroupButtons(){groups.forEach((g,i)=>{const button=categories.querySelector('[data-group-select="'+i+'"]');if(!button)return;const boxes=[...categories.querySelectorAll('input[type="checkbox"][data-name]')].filter(x=>x.dataset.group===g.title);button.textContent=boxes.length&&boxes.every(x=>x.checked)?"Clear all":"Select all";});}
@@ -1190,7 +1227,9 @@ $("#carouselConfirm").addEventListener("click",confirmCarouselFeature);
 $("#carouselRemove").addEventListener("click",removeCarouselFeature);
 $("#carouselCategoryNav").addEventListener("click",e=>{const btn=e.target.closest("[data-group-index]");if(!btn)return;const target=carouselVisible.findIndex(i=>all[i].groupIndex===Number(btn.dataset.groupIndex));if(target<0)return;const dir=target>=carouselIndex?1:-1;carouselIndex=target;renderCarousel(true,dir);});
 carousel.addEventListener("pointerdown",handleCarouselPointerDown);
+document.addEventListener("pointermove",handleCarouselPointerMove,{passive:true});
 document.addEventListener("pointerup",handleCarouselPointerUp);
+document.addEventListener("pointercancel",()=>{carouselPointer=null;resetCarouselCard();});
 carousel.addEventListener("pointercancel",()=>{carouselPointer=null;});
 document.addEventListener("keydown",e=>{if(current!=="features"||e.altKey||e.ctrlKey||e.metaKey||e.target.matches("input,textarea,select,button"))return;if(e.key==="ArrowRight"){e.preventDefault();navigateCarousel(1);}else if(e.key==="ArrowLeft"){e.preventDefault();navigateCarousel(-1);}});
 
