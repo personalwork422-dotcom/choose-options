@@ -396,6 +396,38 @@ h1{font-size:clamp(46px,6.3vw,78px);line-height:.98}
 .cinema-slide[data-swipe-direction="right"]::after{content:"SELECT"}
 @media(max-width:760px){.cinema-stage{min-height:0;padding:0 0 12px}.cinema-stack-card{inset:8px 12px 0}.stack-card-middle{inset:4px 6px 0}.cinema-slide{min-height:0}.cinema-slide::after{top:12px;right:14px}}
 @media(prefers-reduced-motion:reduce){.cinema-stack-card,.cinema-slide{transition:none!important;animation:none!important}}
+/* Replace decorative emoji/orbits with crisp, lightweight product previews */
+.cinema-art{min-height:330px!important;padding:26px 22px 42px!important;overflow:visible!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.art-orbit{display:none!important}
+.art-symbol{display:none!important}
+.feature-visual{width:min(100%,430px);height:260px;display:flex;align-items:center;justify-content:center;perspective:900px}
+.mock-window{position:relative;width:100%;max-width:420px;min-height:225px;padding:0;overflow:hidden;border:1px solid #d9d7cf;border-radius:7px;background:#fffefa;box-shadow:0 12px 32px rgba(33,37,32,.07);color:#272d28;font-family:Arial,sans-serif;transform:rotate(-1.1deg);transition:transform .3s ease}
+.cinema-slide:hover .mock-window{transform:rotate(0) translateY(-3px)}
+.mock-top,.browser-bar{height:27px;display:flex;align-items:center;gap:5px;padding:0 11px;border-bottom:1px solid #e8e6df;background:#f7f6f1}
+.mock-top i,.browser-bar i{width:6px;height:6px;border-radius:50%;background:#c6c8bf}.mock-top span,.browser-bar span{margin-left:8px;font-size:8px;letter-spacing:.12em;color:#85877e}
+.mock-body{display:flex;min-height:190px}.mock-rail{width:42px;padding:18px 13px;border-right:1px solid #eceae4;display:flex;flex-direction:column;gap:15px}.mock-rail b{width:13px;height:13px;border-radius:4px;background:#e3e7dd}.mock-rail b:first-child{background:#496b56}
+.mock-main{flex:1;padding:20px 18px}.mock-main small,.insight-head small,.care-head small,.project-head small,.report-head small{display:block;font-size:8px;letter-spacing:.16em;color:#85877e}.mock-main strong{display:block;margin:7px 0 17px;font-family:Georgia,serif;font-size:20px;font-weight:400}.mock-progress span{display:block;margin-bottom:6px;font-size:9px;color:#62685f}.mock-progress b{display:block;height:5px;border-radius:5px;background:#e9e9e2}.mock-progress b i{display:block;height:100%;border-radius:5px;background:#54765d}.mock-tiles{display:flex;gap:8px;margin-top:16px}.mock-tiles i{height:45px;flex:1;border:1px solid #e9e7df;border-radius:4px;background:linear-gradient(135deg,#f2f0e8,#e8ede6)}.mock-line{display:block;width:55%;height:5px;margin-top:9px;border-radius:4px;background:#eeece6}.mock-line.long{width:85%}
+.exam-ui{padding:18px 20px}.exam-head{display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #e9e6df;font-size:8px;letter-spacing:.1em;color:#687365}.exam-head b{color:#9a7250}.exam-question{padding:17px 0 10px}.exam-question strong{display:block;margin-bottom:12px;font:16px/1.3 Georgia,serif}.exam-question i{display:block;width:90%;height:4px;margin:7px 0;background:#eceae3}.exam-question i.short{width:55%}.exam-options{display:grid;grid-template-columns:1fr 1fr;gap:7px}.exam-options span{padding:8px;border:1px solid #e8e6df;border-radius:4px;font-size:9px;color:#555d54}.exam-options b{display:inline-grid;width:16px;height:16px;margin-right:5px;place-items:center;border-radius:50%;background:#f0efe9}.exam-options .chosen{border-color:#6b876d;background:#f0f4ed}.exam-foot{display:flex;justify-content:space-between;margin-top:13px;font-size:8px;letter-spacing:.1em;color:#74786f}.exam-foot strong{color:#3e5e49}
+.teacher-head,.calendar-head,.project-head,.report-head{display:flex;justify-content:space-between;align-items:center;padding:17px 18px 10px}.teacher-head strong,.calendar-head strong,.project-head strong,.report-head strong{display:block;font:18px Georgia,serif}.teacher-head small,.calendar-head b{font-size:8px;letter-spacing:.1em;color:#85877e}.teacher-stat{display:flex;align-items:baseline;gap:7px;padding:6px 18px 13px;border-bottom:1px solid #eceae4}.teacher-stat b{font:20px Georgia,serif;color:#3e6048}.teacher-stat span{margin-right:18px;font-size:8px;color:#777a71}.teacher-table{padding:10px 18px}.teacher-table div{display:grid;grid-template-columns:1fr 1.5fr .5fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #efede7;font-size:9px}.teacher-table div:first-child{font-size:7px;letter-spacing:.1em;color:#898a82}.teacher-table i{width:16px;height:16px;border-radius:50%;background:#dce4d8}.teacher-table em{font-style:normal;color:#54765d}
+.calendar-head{padding-bottom:15px}.calendar-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:0 18px 14px;text-align:center}.calendar-grid span{font-size:7px;color:#888a82}.calendar-grid i{padding:8px 0;border-radius:3px;background:#f3f1eb;font-size:9px;font-style:normal}.calendar-grid .today{background:#486a52;color:white}.event-row{display:flex;gap:12px;align-items:center;padding:9px 18px;border-top:1px solid #eeece6;font-size:9px}.event-row>b{color:#73786e}.event-row span i{display:inline-block;width:5px;height:5px;margin-right:5px;border-radius:50%;background:#63836a}
+.payment-ui{padding:22px 25px}.payment-brand{display:flex;justify-content:space-between;padding-bottom:17px;border-bottom:1px solid #e9e6df;font-size:8px;letter-spacing:.12em}.payment-brand span{font-weight:700}.payment-brand b{color:#85877e}.payment-ui>small{display:block;margin-top:18px;font-size:8px;letter-spacing:.13em;color:#85877e}.payment-total{display:block;margin:7px 0 17px;font:30px Georgia,serif}.payment-rule{height:1px;background:#e9e6df}.payment-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #efede7;font-size:9px}.payment-row b{font-size:8px;color:#55745c}.payment-stamp{position:absolute;right:23px;bottom:14px;padding:5px 9px;border:1px solid #9aa995;color:#55745c;font-size:7px;letter-spacing:.15em;transform:rotate(-5deg)}
+.website-ui{padding-bottom:14px}.site-nav{display:flex;justify-content:space-between;padding:12px 15px;font-size:7px;letter-spacing:.08em}.site-nav b{font-size:8px}.site-hero{margin:0 13px;padding:20px;background:#e9ede5}.site-hero small{font-size:7px;letter-spacing:.15em;color:#657965}.site-hero strong{display:block;margin:8px 0 13px;font:26px/1.05 Georgia,serif;color:#25382b}.site-hero button{padding:7px 10px;border:0;background:#3d5d47;color:white;font-size:7px;letter-spacing:.1em}.site-cards{display:flex;gap:8px;margin:12px 13px}.site-cards i{height:24px;flex:1;border:1px solid #e7e5de;border-radius:3px}
+.insight-head{padding:19px 20px 8px}.insight-head strong{display:block;margin-top:6px;font:19px Georgia,serif}.insight-chart{margin:10px 20px;padding:10px 12px 8px;border:1px solid #eceae4;border-radius:4px}.insight-chart>div,.report-chart>div{height:65px;display:flex;align-items:end;gap:9px;border-bottom:1px solid #e7e5de}.insight-chart i,.report-chart i{flex:1;border-radius:2px 2px 0 0;background:#7e9a7b}.insight-chart small{display:block;margin-top:7px;font-size:7px;letter-spacing:.12em;color:#85877e}.insight-recommend{margin:0 20px;padding:10px 12px;background:#f2f1ea}.insight-recommend b,.insight-recommend span,.insight-recommend strong{display:block;font-size:8px}.insight-recommend span{margin:5px 0;color:#77796f}.insight-recommend strong{color:#45664d}
+.care-head{padding:20px 20px 14px}.care-head strong{display:block;max-width:270px;margin-top:8px;font:20px/1.15 Georgia,serif}.care-status{display:flex;align-items:center;gap:8px;margin:0 20px 10px;padding:10px;background:#eef2eb;font-size:9px}.care-status i{width:7px;height:7px;border-radius:50%;background:#5b805e}.care-status span{margin-left:auto;color:#71806d;font-size:8px}.care-check{display:flex;gap:9px;align-items:center;padding:9px 20px;border-top:1px solid #efede7;font-size:9px}.care-check span{color:#55765a}.care-check b{margin-left:auto;font-size:7px;letter-spacing:.08em;color:#66806a}
+.project-head{padding-bottom:14px}.kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 14px}.kanban section{min-width:0;padding:8px;background:#f5f3ed}.kanban section>b{display:block;margin-bottom:8px;font-size:7px;letter-spacing:.1em;color:#888a82}.kanban section>i{display:block;margin-top:6px;padding:8px 5px;border:1px solid #e6e3da;border-radius:3px;background:white;font-size:8px;font-style:normal}.project-foot{display:flex;justify-content:space-between;margin:13px 15px 0;padding-top:10px;border-top:1px solid #e9e6df;font-size:8px;letter-spacing:.08em}
+.report-head{padding-bottom:13px}.report-kpis{display:flex;gap:35px;padding:0 18px 12px}.report-kpis span{font-size:8px;color:#82847b}.report-kpis b{display:block;font:21px Georgia,serif;color:#365943}.report-chart{margin:0 18px;padding:10px 12px;background:#f5f4ee}.report-chart>div{height:75px}.report-foot{padding:8px 18px;font-size:7px;letter-spacing:.13em;color:#82847b}
+.art-caption{bottom:8px!important;font-size:8px!important;letter-spacing:.18em!important;color:#85877e!important}
+.cinema-slide{will-change:transform;backface-visibility:hidden}
+.cinema-slide.is-dragging{transition:none!important}
+.cinema-slide.is-swiping-right{transition:transform .2s ease-out,opacity .2s ease-out!important;transform:translate3d(115%,0,0) rotate(8deg)!important;opacity:0}
+.cinema-slide.is-leaving-next{animation:quickCardOut .14s ease-in both!important}
+.cinema-slide.is-leaving-prev{animation:quickCardOut .14s ease-in both!important}
+.cinema-slide.is-entering-next{animation:quickCardIn .18s ease-out both!important}
+.cinema-slide.is-entering-prev{animation:quickCardIn .18s ease-out both!important}
+@keyframes quickCardOut{to{opacity:0;transform:translate3d(-18px,0,0) scale(.985)}}
+@keyframes quickCardIn{from{opacity:.3;transform:translate3d(16px,0,0) scale(.99)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@media(max-width:760px){.cinema-art{min-height:245px!important;padding:18px 10px 34px!important}.feature-visual{height:205px}.mock-window{min-height:190px}.cinema-copy{padding-top:8px}}
+@media(prefers-reduced-motion:reduce){.mock-window,.cinema-slide{transition:none!important;animation:none!important}}
 </style>
 <style>
 /* Usability pass: clearer reading, touch controls and mobile-first navigation */
@@ -874,7 +906,7 @@ body{background:var(--paper);font-size:15px;letter-spacing:-.01em}
             <div class="cinema-stage" id="carouselStage" aria-live="polite">
               <div class="cinema-stack-card stack-card-back" aria-hidden="true"></div><div class="cinema-stack-card stack-card-middle" aria-hidden="true"></div>
               <div class="cinema-slide" id="carouselSlide">
-                <div class="cinema-art" aria-hidden="true"><span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span><span class="art-symbol" id="carouselSymbol">A</span><span class="art-caption">BUILT FOR BETTER LEARNING</span></div>
+                <div class="cinema-art" aria-hidden="true"><div class="feature-visual" id="featureVisual"></div><span class="art-caption">A CLOSER LOOK AT THE EXPERIENCE</span></div>
                 <div class="cinema-copy">
                   <span class="cinema-category" id="carouselCategory">CATEGORY</span><span class="cinema-type" id="carouselType">ESSENTIAL</span>
                   <h3 id="carouselTitle">Explore the platform</h3><p id="carouselDescription">Every feature, thoughtfully brought together.</p>
@@ -1082,29 +1114,27 @@ function selected(){return $$('input[type=checkbox][data-name]:checked').map(x=>
 let carouselIndex=0,carouselBusy=false,carouselTimer=0,carouselVisible=all.map((_,i)=>i),carouselPointer=null;
 const carousel=$("#featureCarousel"),slide=$("#carouselSlide");
 function featureCheckbox(index){const item=all[index];return item?$("#"+item.id):null;}
-function featureEmoji(item){
- const n=item.name.toLowerCase(),g=item.groupIndex;
- const rules=[
-  [/student|parent|account|onboarding|goal|milestone/,"👩‍🎓"],
-  [/exam|test|question|practice|score|diagnostic|mastery|bookmark|timed|accommodation|lockdown|tab-switch|fullscreen|violation/,"📝"],
-  [/teacher|staff|class|attendance|homework|assignment|course|lesson|material|recording|permission|note|import|approval/,"👨‍🏫"],
-  [/live|calendar|schedule|email|inbox|tutoring|booking|announcement/,"💬"],
-  [/payment|instapay|invoice|installment|subscription|enrollment|discount|referral|registration|receipt/,"💳"],
-  [/website|profile|seo|search|testimonial|contact|pricing|faq|lead|arabic|english/,"🌐"],
-  [/ai|adaptive|generator|assistant|insight|analysis|checker|tutor|flashcard|vocabulary|hint|bilingual|spaced/,"🤖"],
-  [/domain|hosting|maintenance|security|backup|support|technical/,"🛠️"],
-  [/project|proposal|preview|timeline|portal|file|package|design|scope|message|milestone/,"📁"],
-  [/analytics|report|export|admin|data|activity|backup|role/,"📊"]
+function featureVisual(item){
+ const views=[
+  '<div class="mock-window student-ui"><div class="mock-top"><i></i><i></i><i></i><span>STUDENT HOME</span></div><div class="mock-body"><aside class="mock-rail"><b></b><b></b><b></b><b></b></aside><div class="mock-main"><small>GOOD MORNING</small><strong>Your learning, in one place.</strong><div class="mock-progress"><span>Math progress</span><b><i style="width:72%"></i></b></div><div class="mock-tiles"><i></i><i></i><i></i></div><div class="mock-line long"></div><div class="mock-line"></div></div></div></div>',
+  '<div class="mock-window exam-ui"><div class="exam-head"><span>READING & WRITING</span><b>QUESTION 08 / 27</b></div><div class="exam-question"><strong>Which choice best completes the text?</strong><i></i><i></i><i class="short"></i></div><div class="exam-options"><span><b>A</b> Although</span><span class="chosen"><b>B</b> Therefore</span><span><b>C</b> Meanwhile</span><span><b>D</b> For example</span></div><div class="exam-foot">TIME REMAINING <strong>18:42</strong></div></div>',
+  '<div class="mock-window teacher-ui"><div class="mock-top"><i></i><i></i><i></i><span>TEACHER WORKSPACE</span></div><div class="teacher-head"><strong>My classes</strong><small>THIS WEEK</small></div><div class="teacher-stat"><b>124</b><span>Active students</span><b>08</b><span>Classes</span></div><div class="teacher-table"><div><b>STUDENT</b><b>COURSE</b><b>PROGRESS</b></div><div><i></i><span>Reading group</span><em>82%</em></div><div><i></i><span>Math intensive</span><em>64%</em></div><div><i></i><span>Weekend class</span><em>91%</em></div></div></div>',
+  '<div class="mock-window comms-ui"><div class="calendar-head"><div><small>YOUR WEEK</small><strong>Class schedule</strong></div><b>JUNE&nbsp; 2026</b></div><div class="calendar-grid"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><i>08</i><i>09</i><i class="today">10</i><i>11</i><i>12</i></div><div class="event-row"><b>09:00</b><span><i></i> Reading & Writing live class</span></div><div class="event-row"><b>13:30</b><span><i></i> Math problem session</span></div></div>',
+  '<div class="mock-window payment-ui"><div class="payment-brand"><span>ACADEMY</span><b>INVOICE&nbsp; #2048</b></div><small>PROGRAM ENROLLMENT</small><strong class="payment-total">EGP 4,500</strong><div class="payment-rule"></div><div class="payment-row"><span>First installment</span><b>50% · PAID</b></div><div class="payment-row"><span>Second installment</span><b>30% · DUE</b></div><div class="payment-row"><span>Final installment</span><b>20% · UPCOMING</b></div><div class="payment-stamp">PAYMENT PLAN</div></div>',
+  '<div class="mock-window website-ui"><div class="browser-bar"><i></i><i></i><i></i><span>youracademy.com</span></div><div class="site-nav"><b>YOUR ACADEMY</b><span>COURSES&nbsp;&nbsp; ABOUT&nbsp;&nbsp; CONTACT</span></div><div class="site-hero"><small>LEARN WITH CONFIDENCE</small><strong>A clearer path<br>to your SAT goal.</strong><button>EXPLORE COURSES ↗</button></div><div class="site-cards"><i></i><i></i><i></i></div></div>',
+  '<div class="mock-window insight-ui"><div class="insight-head"><small>LEARNING INSIGHTS</small><strong>What to focus on next</strong></div><div class="insight-chart"><div><i style="height:32%"></i><i style="height:48%"></i><i style="height:42%"></i><i style="height:68%"></i><i style="height:82%"></i><i style="height:94%"></i></div><small>WEEKLY ACCURACY</small></div><div class="insight-recommend"><b>Recommended next</b><span>Advanced Math · 12 questions</span><strong>Start practice ↗</strong></div></div>',
+  '<div class="mock-window care-ui"><div class="care-head"><small>WEBSITE HEALTH</small><strong>Everything is running smoothly.</strong></div><div class="care-status"><i></i><b>All systems operational</b><span>99.9% uptime</span></div><div class="care-check"><span>✓</span> Daily backups <b>ACTIVE</b></div><div class="care-check"><span>✓</span> Security monitoring <b>ACTIVE</b></div><div class="care-check"><span>✓</span> Domain renewal <b>ON TRACK</b></div></div>',
+  '<div class="mock-window project-ui"><div class="project-head"><small>PROJECT BOARD</small><strong>Academy launch</strong></div><div class="kanban"><section><b>TO DO</b><i>Content plan</i><i>Brand assets</i></section><section><b>IN PROGRESS</b><i>Website design</i><i>Course setup</i></section><section><b>DONE</b><i>Kick-off</i><i>Scope agreed</i></section></div><div class="project-foot"><span>PROJECT COMPLETION</span><b>68%</b></div></div>',
+  '<div class="mock-window reports-ui"><div class="report-head"><small>ACADEMY OVERVIEW</small><strong>Performance report</strong></div><div class="report-kpis"><span><b>1,284</b>Students</span><span><b>86%</b>Completion</span></div><div class="report-chart"><div><i style="height:40%"></i><i style="height:55%"></i><i style="height:49%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:88%"></i><i style="height:96%"></i></div></div><div class="report-foot">MONTHLY STUDENT ACTIVITY</div></div>'
  ];
- for(const [pattern,emoji] of rules)if(pattern.test(n))return emoji;
- return ["🎓","📚","👨‍🏫","💬","💳","🌐","🤖","🛠️","📁","📊"][g]||"✨";
+ return views[item.groupIndex]||views[0];
 }
 function updateCarouselState(){
  const index=carouselVisible[carouselIndex],item=all[index],box=featureCheckbox(index);if(!item||!box)return;
  $("#carouselPosition").textContent=String(carouselIndex+1).padStart(2,"0")+" / "+String(carouselVisible.length).padStart(2,"0");
  $("#carouselProgress").style.width=((carouselIndex+1)/Math.max(1,carouselVisible.length)*100)+"%";
  $("#carouselCategory").textContent=item.group;$("#carouselType").textContent=item.type;$("#carouselTitle").textContent=item.name;$("#carouselDescription").textContent=item.desc;
- $("#carouselSymbol").textContent=featureEmoji(item);carousel.dataset.group=String(item.groupIndex);
+ $("#featureVisual").innerHTML=featureVisual(item);carousel.dataset.group=String(item.groupIndex);
  $("#carouselConfirm").disabled=box.checked;$("#carouselConfirm").innerHTML=box.checked?"Selected ✓":"Add this feature <span>↗</span>";
  $("#carouselRemove").hidden=!box.checked;$("#carouselSelectedCount").textContent=selected().length+" selected";
  $("#carouselCategoryNav").querySelectorAll("button").forEach(btn=>btn.setAttribute("aria-current",String(Number(btn.dataset.groupIndex)===item.groupIndex)));
@@ -1113,14 +1143,14 @@ function renderCarouselNav(){const nav=$("#carouselCategoryNav");nav.innerHTML=g
 function renderCarousel(animate=false,dir=1){
  if(!carouselVisible.length){carouselIndex=0;$("#carouselTitle").textContent="No matching features";$("#carouselDescription").textContent="Try another search term or clear your search.";$("#carouselCategory").textContent="SEARCH";$("#carouselType").textContent="";$("#carouselConfirm").disabled=true;$("#carouselRemove").hidden=true;$("#carouselPosition").textContent="00 / 00";$("#carouselProgress").style.width="0";return;}
  carouselIndex=Math.max(0,Math.min(carouselIndex,carouselVisible.length-1));
- if(animate&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){slide.classList.remove("is-entering-next","is-entering-prev");void slide.offsetWidth;slide.classList.add(dir>0?"is-entering-next":"is-entering-prev");clearTimeout(carouselTimer);carouselTimer=setTimeout(()=>slide.classList.remove("is-entering-next","is-entering-prev"),850);}
+ if(animate&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){slide.classList.remove("is-entering-next","is-entering-prev");slide.classList.add(dir>0?"is-entering-next":"is-entering-prev");clearTimeout(carouselTimer);carouselTimer=setTimeout(()=>slide.classList.remove("is-entering-next","is-entering-prev"),220);}
  updateCarouselState();
 }
 function navigateCarousel(dir){
  if(carouselBusy||!carouselVisible.length)return;carouselBusy=true;const next=(carouselIndex+dir+carouselVisible.length)%carouselVisible.length;
  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){carouselIndex=next;renderCarousel();carouselBusy=false;return;}
  slide.classList.remove("is-entering-next","is-entering-prev","is-leaving-next","is-leaving-prev");slide.classList.add(dir>0?"is-leaving-next":"is-leaving-prev");
- setTimeout(()=>{carouselIndex=next;slide.classList.remove("is-leaving-next","is-leaving-prev");renderCarousel(true,dir);carouselBusy=false;},430);
+ setTimeout(()=>{carouselIndex=next;slide.classList.remove("is-leaving-next","is-leaving-prev");renderCarousel(true,dir);carouselBusy=false;},190);
 }
 function syncCarouselFilter(){
  const q=$("#featureSearch").value.trim().toLowerCase(),active=all[carouselVisible[carouselIndex]];
@@ -1137,12 +1167,10 @@ function handleCarouselPointerDown(e){
  if(e.target.closest("button")||!e.target.closest("#carouselSlide")||carouselBusy)return;
  carouselPointer={x:e.clientX,y:e.clientY,moved:false};
 }
+let carouselFrame=0,carouselLatest=null;
 function handleCarouselPointerMove(e){
- if(!carouselPointer)return;
- const dx=e.clientX-carouselPointer.x,dy=e.clientY-carouselPointer.y;
- if(Math.abs(dx)<5||Math.abs(dx)<Math.abs(dy)*1.1)return;
- carouselPointer.moved=true;slide.classList.add("is-dragging");slide.dataset.swipeDirection=dx>0?"right":"left";slide.dataset.swipeLabel=dx>0?"SELECT":"";
- slide.style.transform="translate("+dx+"px,"+(Math.max(-18,Math.min(18,dy*.12)))+"px) rotate("+Math.max(-13,Math.min(13,dx*.045))+"deg)";
+ if(!carouselPointer)return;carouselLatest={x:e.clientX,y:e.clientY};if(carouselFrame)return;
+ carouselFrame=requestAnimationFrame(()=>{carouselFrame=0;if(!carouselPointer||!carouselLatest)return;const dx=carouselLatest.x-carouselPointer.x,dy=carouselLatest.y-carouselPointer.y;if(Math.abs(dx)<5||Math.abs(dx)<Math.abs(dy)*1.1)return;carouselPointer.moved=true;slide.classList.add("is-dragging");slide.dataset.swipeDirection=dx>0?"right":"left";slide.dataset.swipeLabel=dx>0?"SELECT":"";slide.style.transform="translate3d("+dx+"px,"+Math.max(-12,Math.min(12,dy*.08))+"px,0) rotate("+Math.max(-8,Math.min(8,dx*.025))+"deg)";});
 }
 function resetCarouselCard(){
  slide.classList.remove("is-dragging");slide.classList.add("is-returning");slide.style.transform="";delete slide.dataset.swipeDirection;delete slide.dataset.swipeLabel;
