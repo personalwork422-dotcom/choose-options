@@ -402,27 +402,11 @@
           <div class="section-top"><div><h2>What should it do?</h2><p>Choose as many as you like. You can leave anything you’re unsure about.</p></div><div style="display:flex;gap:13px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button class="quiet-btn" id="selectAllFeatures" type="button">Select all</button><button class="quiet-btn" id="clearAllFeatures" type="button">Clear all</button><button class="quiet-btn" id="recommended" type="button">Choose essentials ↗</button></div></div>
           <div class="callout"><span class="callout-mark">✳</span><span><strong style="color:var(--ink)">A note before you begin.</strong> “Essential” marks common starting points for an SAT academy, not requirements. Optional and advanced features can be added later.</span></div>
           <section class="package-section" aria-labelledby="packageHeading">
-            <div class="package-heading"><div><div class="eyebrow">Choose your starting point</div><h3 id="packageHeading">Academy packages</h3><p><strong>Choose one of the two packages before continuing.</strong> You can still customize the features below.</p></div><span class="package-note">Indicative project estimates</span></div>
-            <div class="package-grid" id="packageGrid">
-
-              <label class="package-card" data-package-card="growth"><input type="radio" name="academyPackage" value="growth" required><span class="package-name">Growth</span><strong class="package-price">EGP 50,000</strong><span class="package-desc">For an active academy managing classes, exams and enrollment.</span><span class="package-includes">Core website · Teacher workspace · Mock exams · Payments · Reports</span><span class="package-select">Choose Growth</span></label>
-              <label class="package-card" data-package-card="complete"><input type="radio" name="academyPackage" value="complete"><span class="package-name">Complete</span><strong class="package-price">EGP 75,000</strong><span class="package-desc">A more advanced platform with AI workflows and deeper management.</span><span class="package-includes">Everything in Growth · AI tools · Advanced analytics · Client portal · Integrations</span><span class="package-select">Choose Complete</span></label>
-            </div>
-            <div class="package-estimate"><span>Your selected package</span><strong id="packageEstimate">Choose Growth or Complete</strong><span id="packageInstallment">Select a package to see the 50% starting installment.</span></div>
-            <p class="package-disclaimer">Planning estimates, not a final quote. Final scope, integrations and third-party costs are confirmed together. Hosting, domain renewals and ongoing care are quoted separately.</p>
-            <section class="comparison-panel" aria-labelledby="compareHeading">
-              <div class="comparison-heading"><div><div class="eyebrow">A clearer way to decide</div><h3 id="compareHeading">Compare your starting point</h3><p>Both packages can be tailored. Choose the level that best matches where your academy is today.</p></div><span class="comparison-note">EGP · one-time project estimate</span></div>
-              <div class="comparison-table-wrap"><table class="comparison-table"><thead><tr><th scope="col">Included capability</th><th scope="col">Growth</th><th scope="col">Complete</th></tr></thead><tbody>
-                <tr><th scope="row">Core academy website</th><td>Included</td><td>Included</td></tr>
-                <tr><th scope="row">Student accounts and courses</th><td>Included</td><td>Included</td></tr>
-                <tr><th scope="row">Practice and mock exams</th><td>Included</td><td>Included</td></tr>
-                <tr><th scope="row">Teacher workspace and payments</th><td>Included</td><td>Included</td></tr>
-                <tr><th scope="row">AI workflows and advanced analytics</th><td>—</td><td>Included</td></tr>
-                <tr><th scope="row">Client portal and integrations</th><td>—</td><td>Included</td></tr>
-              </tbody></table></div>
-            </section>
+            <div class="package-heading"><div><div class="eyebrow">One complete solution</div><h3 id="packageHeading">SAT Academy Platform</h3><p><strong>One package with the full agreed feature scope.</strong> Choose the capabilities your academy needs below.</p></div><span class="package-note">One-time project estimate</span></div>
+            <div class="package-estimate" style="margin-top:0"><span>Complete platform investment</span><strong id="packageEstimate">EGP 65,000</strong><span id="packageInstallment">50% to start · EGP 32,500</span></div>
+            <p class="package-disclaimer">The EGP 65,000 estimate covers the agreed platform scope. Final scope and third-party costs are confirmed together. Hosting, domain renewals and ongoing care are quoted separately.</p>
           </section>
-          <section class="journey-panel"><div><div class="eyebrow">Make it yours</div><h3>Choose the capabilities your students and team will actually use.</h3><p>Start with the essentials, then add the workflows that make your academy distinctive. Your shortlist updates as you go.</p></div><div class="journey-steps"><span><b>01</b> Learn</span><span><b>02</b> Practice</span><span><b>03</b> Improve</span></div></section>
+<section class="journey-panel"><div><div class="eyebrow">Make it yours</div><h3>Choose the capabilities your students and team will actually use.</h3><p>Start with the essentials, then add the workflows that make your academy distinctive. Your shortlist updates as you go.</p></div><div class="journey-steps"><span><b>01</b> Learn</span><span><b>02</b> Practice</span><span><b>03</b> Improve</span></div></section>
           <div class="feature-tools"><input class="feature-search" id="featureSearch" type="search" placeholder="Search features, e.g. mock exams or payments" aria-label="Search features"><span class="draft-status" id="draftStatus" role="status">Your progress saves automatically on this device.</span></div>
           <div id="categories"></div>
           <div class="actions"><span></span><button class="btn primary" id="toDetails" type="button">Continue to your details <span>→</span></button></div>
@@ -452,13 +436,13 @@
             <button id="closeInvestment" class="modal-close" type="button" aria-label="Close price details">×</button>
             <div class="eyebrow">Project investment</div>
             <h2 id="investmentTitle">Your selected website options</h2>
-            <p class="investment-intro">Your selected package estimate and scope are summarized below. Final pricing is confirmed after reviewing your requirements.</p>
-            <div class="price-total"><span>Selected package estimate</span><strong id="modalPackagePrice">EGP 50,000</strong></div><div class="package-estimate-modal" id="modalPackageName">Growth package<strong>EGP 50,000</strong></div>
+            <p class="investment-intro">The fixed project estimate and payment schedule are summarized below.</p>
+            <div class="price-total"><span>Project estimate</span><strong id="modalPackagePrice">EGP 65,000</strong></div><div class="package-estimate-modal" id="modalPackageName">Growth package<strong>EGP 65,000</strong></div>
             <h3>Payment schedule</h3>
             <div class="installments">
-              <div><span>50% · Project start</span><strong id="installment50">EGP 25,000</strong></div>
-              <div><span>30% · Design and development milestone</span><strong id="installment30">EGP 15,000</strong></div>
-              <div><span>20% · Final approval before launch</span><strong id="installment20">EGP 10,000</strong></div>
+              <div><span>50% · Project start</span><strong id="installment50">EGP 32,500</strong></div>
+              <div><span>30% · Design and development milestone</span><strong id="installment30">EGP 19,500</strong></div>
+              <div><span>20% · Final approval before launch</span><strong id="installment20">EGP 13,000</strong></div>
             </div>
             <h3>Pay by InstaPay · Fawry Yellow Card</h3>
             <div class="care-list">
@@ -475,7 +459,7 @@
               <p><strong>Domain and hosting</strong><span>Domain registration/renewal and website hosting. Fees depend on provider, domain extension and usage.</span></p>
               <p><strong>Maintenance and support</strong><span>Updates, bug fixes, security checks, backups and technical support. Ongoing care pricing is agreed separately.</span></p>
             </div>
-            <p class="price-note">This is a planning estimate for the package and scope you selected, not a fixed quote for every academy. The current package estimates are Growth (EGP 50,000) and Complete (EGP 75,000). Domain registration, hosting, ongoing maintenance and third-party service fees are separate unless explicitly included in the final written proposal.</p>
+            <p class="price-note">This is a planning estimate for the package and scope you selected, not a fixed quote for every academy. The single SAT Academy Platform package is EGP 65,000. Domain registration, hosting, ongoing maintenance and third-party service fees are separate unless explicitly included in the final written proposal.</p>
             <button id="confirmInvestment" class="btn primary" type="button">Continue</button>
           </section>
         </div>
@@ -607,10 +591,10 @@ const groups=[
 ["Admin activity history","Keep a record of important account, exam and admin actions.","Advanced"],
 ["Secure data and backups","Protect student records, accounts and uploaded resources.","Essential"]]}
 ];
-const packages={growth:{name:"Growth",price:50000},complete:{name:"Complete",price:75000}};
-function selectedPackage(){const input=$('input[name="academyPackage"]:checked');return packages[input?.value]||null;}
+const academyPackage={name:"SAT Academy Platform",price:65000,key:"academy-platform"};
+function selectedPackage(){return academyPackage;}
 function formatEGP(value){return "EGP "+Math.round(value).toLocaleString("en-US");}
-function updatePackageUI(){const input=$('input[name="academyPackage"]:checked');const key=packages[input?.value]?input.value:null;const pack=selectedPackage();$("[data-package-card]").forEach(card=>{const active=card.dataset.packageCard===key;card.classList.toggle("selected",active);card.setAttribute("aria-checked",String(active));card.querySelector(".package-select").textContent=active?"Selected ✓":"Choose "+packages[card.dataset.packageCard].name;});$("#packageEstimate").textContent=pack?formatEGP(pack.price):"Choose Growth or Complete";$("#packageInstallment").textContent=pack?"50% · "+formatEGP(pack.price*.5)+" to start":"Select a package to see the 50% starting installment.";}
+function updatePackageUI(){$("#packageEstimate").textContent=formatEGP(academyPackage.price);$("#packageInstallment").textContent="50% to start · "+formatEGP(academyPackage.price*.5);}
 const all=groups.flatMap(g=>g.items.map(x=>({name:x[0],desc:x[1],type:x[2],group:g.title})));
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const categories=$("#categories"), selectedList=$("#selectedList"), toast=$("#toast");
@@ -628,12 +612,12 @@ function restoreDraft(){try{const raw=localStorage.getItem("sat-academy-feature-
 function notify(t){toast.textContent=t;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2400);}
 function show(which){current=which;["features","details","review","success"].forEach(x=>$("#"+x+"View").classList.toggle("hidden",x!==which));$("#mobileContinue").classList.toggle("hidden",which!=="features");$("#summarySide").classList.toggle("hidden",which==="success");["step1","step2","step3"].forEach((id,i)=>{$("#"+id).classList.toggle("active",i===["features","details","review"].indexOf(which));$("#"+id).classList.toggle("done",i<["features","details","review"].indexOf(which));});window.scrollTo({top:0,behavior:"smooth"});}
 function getDetails(){return {teacher:$("#teacher").value.trim(),email:$("#email").value.trim(),academy:$("#academy").value.trim(),students:$("#students").value,market:$("#market").value,language:$("#language").value,priority:$("#priority").value,notes:$("#notes").value.trim()};}
-function makePayload(){const pack=selectedPackage();if(!pack)throw new Error("Please choose Growth or Complete before submitting.");return {...getDetails(),selected_features:[...selected().map(x=>({name:x.name,category:x.group})),{name:pack.name+" package · "+formatEGP(pack.price),category:"Package selection"}],package_key:$('input[name="academyPackage"]:checked').value,package_name:pack.name,package_price:pack.price,submitted_at:new Date().toISOString()};}
-function review(){let d=getDetails(),s=selected(),pack=selectedPackage();if(!pack){notify("Please choose Growth or Complete first.");show("features");$("#packageGrid").scrollIntoView({behavior:"smooth",block:"center"});return;}let groupsText=groups.map(g=>{let names=s.filter(x=>x.group===g.title).map(x=>"• "+x.name);return names.length?'<div style="margin:12px 0"><strong>'+esc(g.title)+'</strong><div style="color:#697067;margin-top:5px;line-height:1.8">'+names.map(esc).join("<br>")+'</div></div>':''}).join("");$("#reviewContent").innerHTML='<div class="review-box"><h3>SELECTED PACKAGE</h3><p>'+esc(pack.name)+' · '+esc(formatEGP(pack.price))+' (planning estimate)</p></div><div class="review-box"><h3>CONTACT</h3><p>'+esc(d.teacher)+' · '+esc(d.email)+(d.academy?'\n'+esc(d.academy):'')+'</p></div><div class="review-box"><h3>ACADEMY DETAILS</h3><p>'+esc(d.students||'Student count not specified')+' students · '+esc(d.market||'Market not specified')+'\nLanguage: '+esc(d.language)+'\nMain priority: '+esc(d.priority||'Not specified')+'</p></div><div class="review-box"><h3>FEATURES SELECTED · '+s.length+'</h3>'+ (groupsText||'<p>No features selected.</p>')+'</div>'+(d.notes?'<div class="review-box"><h3>ADDITIONAL NOTES</h3><p>'+esc(d.notes)+'</p></div>':'');}
+function makePayload(){const pack=selectedPackage();return {...getDetails(),selected_features:[...selected().map(x=>({name:x.name,category:x.group})),{name:pack.name+" · "+formatEGP(pack.price),category:"Package selection"}],package_key:pack.key,package_name:pack.name,package_price:pack.price,submitted_at:new Date().toISOString()};}
+function review(){let d=getDetails(),s=selected(),pack=selectedPackage();let groupsText=groups.map(g=>{let names=s.filter(x=>x.group===g.title).map(x=>"• "+x.name);return names.length?'<div style="margin:12px 0"><strong>'+esc(g.title)+'</strong><div style="color:#697067;margin-top:5px;line-height:1.8">'+names.map(esc).join("<br>")+'</div></div>':''}).join("");$("#reviewContent").innerHTML='<div class="review-box"><h3>SELECTED PACKAGE</h3><p>'+esc(pack.name)+' · '+esc(formatEGP(pack.price))+' (planning estimate)</p></div><div class="review-box"><h3>CONTACT</h3><p>'+esc(d.teacher)+' · '+esc(d.email)+(d.academy?'\n'+esc(d.academy):'')+'</p></div><div class="review-box"><h3>ACADEMY DETAILS</h3><p>'+esc(d.students||'Student count not specified')+' students · '+esc(d.market||'Market not specified')+'\nLanguage: '+esc(d.language)+'\nMain priority: '+esc(d.priority||'Not specified')+'</p></div><div class="review-box"><h3>FEATURES SELECTED · '+s.length+'</h3>'+ (groupsText||'<p>No features selected.</p>')+'</div>'+(d.notes?'<div class="review-box"><h3>ADDITIONAL NOTES</h3><p>'+esc(d.notes)+'</p></div>':'');}
 $("#recommended").addEventListener("click",()=>{$$('input[type=checkbox][data-name]').forEach((x,i)=>x.checked=all[i].type==="Essential");updateSummary();saveDraft();notify("Essential features selected. Change any choice you like.");});
 $("#selectAllFeatures").addEventListener("click",()=>{$$('input[type=checkbox][data-name]').forEach(x=>x.checked=true);updateSummary();saveDraft();notify("All features selected.");});
 $("#clearAllFeatures").addEventListener("click",()=>{$$('input[type=checkbox][data-name]').forEach(x=>x.checked=false);updateSummary();saveDraft();notify("All feature selections cleared.");});
-$("#toDetails").addEventListener("click",()=>{if(!selectedPackage()){notify("Please choose Growth or Complete before continuing.");$("#packageGrid").scrollIntoView({behavior:"smooth",block:"center"});return;}show("details");});
+$("#toDetails").addEventListener("click",()=>show("details"));
 $("#mobileContinueButton").addEventListener("click",()=>$("#toDetails").click());
 $("#backFeatures").addEventListener("click",()=>show("features"));
 $("#toReview").addEventListener("click",()=>{let d=getDetails();if(!d.teacher||!d.email||!$("#email").checkValidity()){notify("Please enter your name and a valid email address.");return;}review();show("review");});
@@ -670,7 +654,7 @@ $("#copyPaymentCard").addEventListener("click",async()=>{
     $("#paymentCopyStatus").textContent="Clipboard access was blocked. Please contact the academy for the card number.";
   }
 });
-function updateInvestmentModal(){const pack=selectedPackage(),price=pack.price;$("#modalPackagePrice").textContent=formatEGP(price);$("#modalPackageName").innerHTML=esc(pack.name)+" package<strong>"+formatEGP(price)+"</strong>";$("#installment50").textContent=formatEGP(price*.5);$("#installment30").textContent=formatEGP(price*.3);$("#installment20").textContent=formatEGP(price*.2);$(".investment-intro").innerHTML="Your selected <strong>"+esc(pack.name)+"</strong> package is shown as a planning estimate. Final pricing depends on confirmed scope and integrations.";}
+function updateInvestmentModal(){const pack=selectedPackage(),price=pack.price;$("#modalPackagePrice").textContent=formatEGP(price);$("#modalPackageName").innerHTML=esc(pack.name)+"<strong>"+formatEGP(price)+"</strong>";$("#installment50").textContent=formatEGP(price*.5);$("#installment30").textContent=formatEGP(price*.3);$("#installment20").textContent=formatEGP(price*.2);$(".investment-intro").innerHTML="The <strong>"+esc(pack.name)+"</strong> has a fixed planning estimate. Final scope and third-party costs are confirmed before work begins.";}
 function closeInvestment(){ $("#investmentModal").classList.add("hidden"); }
 $("#closeInvestment").addEventListener("click",closeInvestment);
 $("#confirmInvestment").addEventListener("click",closeInvestment);
