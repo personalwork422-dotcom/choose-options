@@ -265,7 +265,7 @@
 
 
 
-      .search-clear{border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--navy);padding:0 12px;font-size:11px;font-weight:700;min-height:42px}.search-clear[hidden]{display:none}.search-empty{margin:12px 0;padding:22px 16px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--muted);font-size:13px;background:var(--white)}@media(max-width:760px){.feature-tools{display:grid;grid-template-columns:1fr auto;gap:8px}.feature-tools .feature-search{grid-column:1/-1}.feature-tools .draft-status{grid-column:1/-1}.search-clear{min-height:42px}}\n</style>
+      .search-clear{border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--navy);padding:0 12px;font-size:11px;font-weight:700;min-height:42px}.search-clear[hidden]{display:none}.search-empty{margin:12px 0;padding:22px 16px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--muted);font-size:13px;background:var(--white)}@media(max-width:760px){.feature-tools{display:grid;grid-template-columns:1fr auto;gap:8px}.feature-tools .feature-search{grid-column:1/-1}.feature-tools .draft-status{grid-column:1/-1}.search-clear{min-height:42px}}\n .visitor-gate-skip{min-height:44px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:600 12px "DM Sans",sans-serif}.category-toggle{display:flex;align-items:center;gap:10px;flex:1;min-width:0;text-align:left;border:0;background:transparent;color:inherit;padding:0;cursor:pointer}.category-heading-copy{min-width:0}.category-chevron{display:grid;place-items:center;width:25px;height:25px;flex:0 0 25px;border:1px solid var(--line);border-radius:50%;font-size:16px;transition:transform .2s ease}.category-toggle[aria-expanded="false"] .category-chevron{transform:rotate(-90deg)}.category-toggle:focus-visible{outline:2px solid var(--green);outline-offset:4px;border-radius:5px}.category .options[hidden]{display:none}.category-head{align-items:center}.category-count{white-space:nowrap}@media(max-width:760px){.category-toggle{gap:8px}.category-chevron{width:23px;height:23px;flex-basis:23px}.category-actions{flex-shrink:0}.visitor-gate-skip{width:100%}}\n</style>
 <style>
 /* Usability pass: clearer reading, touch controls and mobile-first navigation */
 :focus-visible{outline:3px solid #397a68!important;outline-offset:3px!important}
@@ -421,14 +421,15 @@ button:disabled{opacity:.6;cursor:wait}
  <div class="visitor-gate-card">
   <div class="visitor-gate-kicker">A quick introduction</div>
   <h2 id="visitorGateTitle">Before you come in.</h2>
-  <p>Tell us who’s visiting. Your name and email are required to enter the SAT Academy experience. We’ll use them to recognize you in the live visitor dashboard.</p>
+  <p>You can explore the platform options first. If you want us to recognize your visit, leave your details — you can also add them later when you send your brief.</p>
   <form class="visitor-gate-form" id="visitorGateForm">
    <div><label for="visitorGateName">Your name</label><input id="visitorGateName" name="name" type="text" maxlength="120" autocomplete="name" placeholder="Your full name" required></div>
    <div><label for="visitorGateEmail">Email address</label><input id="visitorGateEmail" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required></div>
    <label class="visitor-gate-consent"><input id="visitorGateNewsletter" type="checkbox"><span>Also send me SAT tips, study resources and academy updates by email. I can unsubscribe anytime.</span></label>
    <button class="visitor-gate-submit" id="visitorGateSubmit" type="submit">Continue to the website ↗</button>
+   <button class="visitor-gate-skip" id="visitorGateSkip" type="button">Explore first — no details needed</button>
    <p class="visitor-gate-error" id="visitorGateError" role="alert"></p>
-   <p class="visitor-gate-note">Your details are required for website access. Newsletter emails are optional.</p>
+   <p class="visitor-gate-note">Your details are optional. Newsletter emails are only used if you choose to opt in.</p>
   </form>
  </div>
 </section>
@@ -796,7 +797,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const categories=$("#categories"), selectedList=$("#selectedList"), toast=$("#toast");
 let current="features";
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function render(){categories.innerHTML=groups.map((g,i)=>'<section class="category"><div class="category-head"><div><h3>'+esc(g.title)+'</h3><p>'+esc(g.sub)+'</p></div><div class="category-actions"><span class="category-count">'+g.items.length+' options</span><button class="category-action" type="button" data-group-select="'+i+'">Select all</button></div></div><div class="options">'+g.items.map((it,j)=>{let id='f-'+i+'-'+j,kind=it[2]==='Essential'?'core':it[2]==='Advanced'?'extra':'';return '<label class="option" for="'+id+'"><input id="'+id+'" type="checkbox" data-name="'+esc(it[0])+'" data-group="'+esc(g.title)+'"><span><span class="option-name">'+esc(it[0])+'</span><span class="option-desc">'+esc(it[1])+'</span></span><span class="kind '+kind+'">'+esc(it[2])+'</span></label>';}).join("")+'</div></section>').join("");}
+function render(){categories.innerHTML=groups.map((g,i)=>'<section class="category"><div class="category-head"><button class="category-toggle" type="button" data-category-toggle="'+i+'" aria-expanded="true"><span class="category-chevron" aria-hidden="true">⌄</span><span class="category-heading-copy"><h3>'+esc(g.title)+'</h3><p>'+esc(g.sub)+'</p></span></button><div class="category-actions"><span class="category-count">'+g.items.length+' options</span><button class="category-action" type="button" data-group-select="'+i+'">Select all</button></div></div><div class="options">'+g.items.map((it,j)=>{let id='f-'+i+'-'+j,kind=it[2]==='Essential'?'core':it[2]==='Advanced'?'extra':'';return '<label class="option" for="'+id+'"><input id="'+id+'" type="checkbox" data-name="'+esc(it[0])+'" data-group="'+esc(g.title)+'"><span><span class="option-name">'+esc(it[0])+'</span><span class="option-desc">'+esc(it[1])+'</span></span><span class="kind '+kind+'">'+esc(it[2])+'</span></label>';}).join("")+'</div></section>').join("");}
 function selected(){return $$('input[type=checkbox][data-name]:checked').map(x=>({name:x.dataset.name,group:x.dataset.group}));}
 function updateSummary(){let s=selected();syncGroupButtons();$("#selectedCount").textContent=s.length+' selected';$("#meterFill").style.width=Math.min(100,s.length/all.length*100)+'%';if(!s.length){selectedList.className='selection-empty';selectedList.textContent='Your selected features will appear here.';return;}selectedList.className='';selectedList.innerHTML='<ul class="selection-list">'+s.map(x=>'<li>'+esc(x.name)+'</li>').join("")+'</ul>';}
 
@@ -857,9 +858,9 @@ $("#confirmInvestment").addEventListener("click",closeInvestment);
 $("#investmentModal").addEventListener("click",e=>{if(e.target===$("#investmentModal"))closeInvestment();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeInvestment();});
 $("#editAgain").addEventListener("click",()=>{ $$('input[type=checkbox][data-name]').forEach(x=>x.checked=false);["teacher","email","academy","students","market","notes"].forEach(id=>$("#"+id).value="");$("#priority").value="";$("#language").value="English";updateSummary();show("features");});
-render();restoreDraft();updatePackageUI();updateSummary();
+render();restoreDraft();try{const visitor=JSON.parse(localStorage.getItem("sat-visitor-profile")||"null");if(visitor){if(visitor.name&&!$("#teacher").value)$("#teacher").value=visitor.name;if(visitor.email&&!$("#email").value)$("#email").value=visitor.email;}}catch{}updatePackageUI();updateSummary();
 $("#featureSearch").addEventListener("input",filterFeatures);$("#clearFeatureSearch").addEventListener("click",()=>{$("#featureSearch").value="";filterFeatures();$("#featureSearch").focus();});
-categories.addEventListener("click",e=>{const btn=e.target.closest("[data-group-select]");if(!btn)return;const group=groups[Number(btn.dataset.groupSelect)];if(!group)return;const boxes=$$('input[type=checkbox][data-name]').filter(x=>x.dataset.group===group.title);const select=boxes.some(x=>!x.checked);boxes.forEach(x=>{x.checked=select;});btn.textContent=select?"Clear all":"Select all";updateSummary();saveDraft();});
+categories.addEventListener("click",e=>{const toggle=e.target.closest("[data-category-toggle]");if(toggle){const category=toggle.closest(".category"),options=category.querySelector(".options"),expanded=toggle.getAttribute("aria-expanded")==="true";toggle.setAttribute("aria-expanded",String(!expanded));options.hidden=expanded;return;}const btn=e.target.closest("[data-group-select]");if(!btn)return;const group=groups[Number(btn.dataset.groupSelect)];if(!group)return;const boxes=$$('input[type=checkbox][data-name]').filter(x=>x.dataset.group===group.title);const select=boxes.some(x=>!x.checked);boxes.forEach(x=>{x.checked=select;});btn.textContent=select?"Clear all":"Select all";updateSummary();saveDraft();});
 document.addEventListener("input",e=>{if(e.target.matches(".form-panel input,.form-panel select,.form-panel textarea"))saveDraft();});
 categories.addEventListener("change",()=>{updateSummary();saveDraft();});
 const packageGrid=$("#packageGrid");if(packageGrid){packageGrid.addEventListener("click",e=>{const card=e.target.closest("[data-package-card]");if(!card)return;const radio=card.querySelector('input[name="academyPackage"]');if(!radio)return;radio.checked=true;radio.dispatchEvent(new Event("change",{bubbles:true}));});packageGrid.addEventListener("change",e=>{if(!e.target.matches('input[name="academyPackage"]'))return;updatePackageUI();saveDraft();});packageGrid.addEventListener("keydown",e=>{const card=e.target.closest("[data-package-card]");if(!card||!["Enter"," "].includes(e.key))return;e.preventDefault();const radio=card.querySelector('input[name="academyPackage"]');if(radio){radio.checked=true;radio.dispatchEvent(new Event("change",{bubbles:true}));}});packageGrid.querySelectorAll("[data-package-card]").forEach(card=>{const radio=card.querySelector('input[name="academyPackage"]');if(!radio)return;card.tabIndex=0;card.setAttribute("role","radio");card.setAttribute("aria-checked",String(radio.checked));});}
@@ -911,6 +912,7 @@ const packageGrid=$("#packageGrid");if(packageGrid){packageGrid.addEventListener
  const form=document.getElementById("visitorGateForm");
  if(!gate||!form)return;
  try{if(localStorage.getItem("sat-visitor-registered")==="1"){gate.hidden=true;return;}}catch{}
+ document.getElementById("visitorGateSkip")?.addEventListener("click",()=>{try{localStorage.setItem("sat-visitor-guest","1");}catch{}gate.hidden=true;});
  const visitorId=(()=>{
   try{let id=localStorage.getItem("sat-analytics-visitor");if(!id){id=crypto.randomUUID();localStorage.setItem("sat-analytics-visitor",id);}return id;}
   catch{return crypto.randomUUID();}
@@ -926,7 +928,7 @@ const packageGrid=$("#packageGrid");if(packageGrid){packageGrid.addEventListener
   try{
    const response=await fetch("/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event_type:"visitor_registration",visitor_id:visitorId,name,email,marketing_opt_in:document.getElementById("visitorGateNewsletter").checked})});
    const data=await response.json();if(!response.ok)throw new Error(data.error||"We couldn't save your details. Please try again.");
-   localStorage.setItem("sat-visitor-registered","1");gate.hidden=true;document.getElementById("welcomeDoingWell")?.focus();
+   localStorage.setItem("sat-visitor-registered","1");localStorage.setItem("sat-visitor-profile",JSON.stringify({name,email}));gate.hidden=true;document.getElementById("welcomeDoingWell")?.focus();
   }catch(err){error.textContent=err.message||"Registration failed. Please try again.";}
   finally{button.disabled=false;button.textContent="Continue to the website ↗";}
  });
