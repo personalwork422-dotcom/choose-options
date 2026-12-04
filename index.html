@@ -428,6 +428,71 @@ h1{font-size:clamp(46px,6.3vw,78px);line-height:.98}
 @keyframes quickCardIn{from{opacity:.3;transform:translate3d(16px,0,0) scale(.99)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
 @media(max-width:760px){.cinema-art{min-height:245px!important;padding:18px 10px 34px!important}.feature-visual{height:205px}.mock-window{min-height:190px}.cinema-copy{padding-top:8px}}
 @media(prefers-reduced-motion:reduce){.mock-window,.cinema-slide{transition:none!important;animation:none!important}}
+/* Premium interaction pass — clear hierarchy, lighter motion, easier navigation */
+.cinema-carousel{min-height:0!important;padding:clamp(20px,3vw,34px)!important;border-radius:8px!important;background:#f1f0e9!important;border-color:#d9d8cf!important;overflow:visible!important}
+.cinema-carousel[data-group]{background:#f1f0e9!important}
+.cinema-eyebrow,.cinema-position,.cinema-count{font-size:10px!important;letter-spacing:.13em!important;color:#62685f!important}
+.cinema-progress{height:3px!important;margin-top:15px!important;background:#dedfd6!important}
+.cinema-progress span{background:#385b45!important;transition:width .24s ease-out!important}
+.cinema-stage{min-height:390px!important;overflow:visible!important;padding:12px 14px 20px!important}
+.cinema-slide{min-height:370px!important;grid-template-columns:minmax(0,1.08fr) minmax(260px,.92fr)!important;gap:clamp(20px,4vw,54px)!important;clip-path:none!important;transition:transform .2s ease-out,opacity .2s ease-out!important}
+.cinema-slide.is-leaving-next,.cinema-slide.is-leaving-prev{clip-path:none!important}
+.cinema-slide.is-entering-next,.cinema-slide.is-entering-prev{animation:premiumCardIn .22s cubic-bezier(.2,.75,.25,1) both!important}
+@keyframes premiumCardIn{from{opacity:.55;transform:translate3d(18px,5px,0) scale(.99)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+.cinema-stack-card{inset:22px 20px 4px!important;border-radius:7px!important;background:#e8e7df!important;box-shadow:0 3px 12px rgba(30,38,31,.04)!important;transform:rotate(-1.2deg) translateY(5px)!important;overflow:hidden!important;padding:18px 24px!important}
+.cinema-stack-card span{display:block;font:700 8px/1 Arial,sans-serif;letter-spacing:.17em;color:#8b8e83}
+.cinema-stack-card strong{display:block;margin-top:8px;max-width:250px;font:17px/1.15 Georgia,serif;font-weight:400;color:#697267;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stack-card-middle{inset:12px 10px 3px!important;background:#edede6!important;transform:rotate(.65deg) translateY(2px)!important}
+.stack-card-back{transform:rotate(-1.1deg) translateY(5px)!important}
+.cinema-art{min-height:300px!important;padding:18px 12px 28px!important}
+.feature-visual{height:270px!important;width:min(100%,460px)!important}
+.feature-visual.visual-enter .mock-window{animation:visualReveal .3s cubic-bezier(.2,.8,.25,1) both}
+@keyframes visualReveal{from{opacity:.55;transform:translate3d(0,8px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) rotate(-.4deg) scale(1)}}
+.mock-window{border-radius:5px!important;box-shadow:0 16px 34px rgba(31,39,32,.09)!important;transform:rotate(-.4deg)!important}
+.mock-window:before{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid rgba(255,255,255,.55);z-index:2}
+.mock-progress b i{animation:progressReveal .75s .1s both}
+@keyframes progressReveal{from{width:0}to{width:72%}}
+.insight-chart i,.report-chart i{transform-origin:bottom;animation:barReveal .55s cubic-bezier(.2,.8,.2,1) both}
+.insight-chart i:nth-child(2),.report-chart i:nth-child(2){animation-delay:.04s}
+.insight-chart i:nth-child(3),.report-chart i:nth-child(3){animation-delay:.08s}
+.insight-chart i:nth-child(4),.report-chart i:nth-child(4){animation-delay:.12s}
+.insight-chart i:nth-child(5),.report-chart i:nth-child(5){animation-delay:.16s}
+.insight-chart i:nth-child(6),.report-chart i:nth-child(6){animation-delay:.2s}
+.insight-chart i:nth-child(7),.report-chart i:nth-child(7){animation-delay:.24s}
+@keyframes barReveal{from{transform:scaleY(.08);opacity:.4}to{transform:scaleY(1);opacity:1}}
+.cinema-copy{max-width:520px!important;padding:20px 0!important}
+.cinema-category{font-size:10px!important;letter-spacing:.16em!important;margin-bottom:14px!important}
+.cinema-type{border-radius:3px!important;padding:6px 9px!important;background:rgba(255,255,255,.35)!important}
+.cinema-copy h3{font-size:clamp(34px,4.1vw,58px)!important;line-height:1.02!important;letter-spacing:-.04em!important;margin:16px 0 12px!important}
+.cinema-copy p{font-size:15px!important;line-height:1.65!important;max-width:420px!important}
+.cinema-actions{margin-top:24px!important;gap:10px!important}
+.cinema-confirm,.cinema-remove{min-height:50px!important;border-radius:4px!important;padding:0 20px!important;letter-spacing:.01em!important}
+.cinema-confirm{box-shadow:0 4px 0 #1c3b2b!important}
+.cinema-confirm:hover{transform:translateY(-2px)!important;box-shadow:0 6px 0 #1c3b2b!important}
+.cinema-confirm:active{transform:translateY(1px)!important;box-shadow:0 1px 0 #1c3b2b!important}
+.cinema-swipe-hint{font-size:11px!important;margin-top:16px!important;color:#6c746b!important}
+.cinema-bottom{display:grid!important;grid-template-columns:auto auto minmax(0,1fr)!important;align-items:center!important;gap:16px!important;padding-top:16px!important;border-top:1px solid #d9d8cf!important}
+.cinema-controls{display:flex!important;gap:7px!important}
+.cinema-arrow{width:38px!important;height:38px!important;border:1px solid #c9cec5!important;border-radius:50%!important;background:#fafaf6!important;color:#253c2d!important;transition:background .18s,transform .18s!important}
+.cinema-arrow:hover{background:#e2e9df!important;transform:translateY(-2px)!important}
+.cinema-category-nav{display:flex!important;gap:6px!important;overflow-x:auto!important;overscroll-behavior-x:contain!important;scrollbar-width:none!important;padding:3px 0 5px!important}
+.cinema-category-nav::-webkit-scrollbar{display:none!important}
+.cinema-category-dot{display:flex!important;align-items:center!important;gap:7px!important;flex:0 0 auto!important;min-height:34px!important;padding:0 10px!important;border:1px solid transparent!important;border-radius:3px!important;background:transparent!important;color:#606b61!important;font-size:10px!important;white-space:nowrap!important;transition:background .18s,border-color .18s,color .18s!important}
+.cinema-category-dot[aria-current="true"]{background:#e4e9e1!important;border-color:#cbd5c9!important;color:#284b36!important}
+.cinema-carousel.is-confirmed .cinema-confirm{animation:confirmTap .28s ease-out}
+@keyframes confirmTap{50%{transform:scale(.97)}}
+#carouselSelectedCount{font-variant-numeric:tabular-nums}
+#carouselSelectedCount:after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 1px 7px;border-radius:50%;background:#6b8c6c}
+.feature-tools{align-items:center!important;gap:10px!important}
+.feature-search{min-height:48px!important;border:1px solid #d7d8cf!important;border-radius:4px!important;background:#fffefa!important;box-shadow:none!important}
+.feature-search:focus{border-color:#66836b!important;outline:3px solid rgba(87,119,91,.12)!important}
+.section-top{align-items:flex-end!important}
+.section-top h2{letter-spacing:-.04em!important}
+.callout{border-radius:4px!important}
+.package-section,.journey-panel{border-radius:5px!important}
+@media(max-width:900px){.cinema-slide{grid-template-columns:1fr!important;gap:4px!important}.cinema-stage{min-height:0!important}.cinema-slide{min-height:0!important}.cinema-art{min-height:245px!important}.feature-visual{height:215px!important}.cinema-copy{padding:8px 10px 18px!important;max-width:none!important}.cinema-copy h3{font-size:clamp(32px,7vw,46px)!important}.cinema-bottom{grid-template-columns:auto auto!important}.cinema-category-nav{grid-column:1/-1;grid-row:2}}
+@media(max-width:560px){.cinema-carousel{padding:17px 14px!important;margin:18px 0 24px!important}.cinema-topline{gap:8px!important}.cinema-eyebrow{font-size:9px!important}.cinema-stage{padding:10px 5px 16px!important}.cinema-art{min-height:205px!important;padding:5px 0 20px!important}.feature-visual{height:190px!important}.mock-window{max-width:100%!important}.cinema-copy{padding:4px 3px 16px!important}.cinema-copy h3{font-size:34px!important}.cinema-copy p{font-size:14px!important}.cinema-actions{margin-top:19px!important}.cinema-confirm,.cinema-remove{min-height:47px!important}.cinema-bottom{gap:10px!important}.cinema-category-nav{margin-top:2px!important}}
+@media(prefers-reduced-motion:reduce){.cinema-slide,.mock-window,.feature-visual *,.cinema-progress span,.cinema-arrow,.cinema-confirm{animation:none!important;transition:none!important}}
 </style>
 <style>
 /* Usability pass: clearer reading, touch controls and mobile-first navigation */
@@ -904,14 +969,14 @@ body{background:var(--paper);font-size:15px;letter-spacing:-.01em}
             <div class="cinema-topline"><span class="cinema-eyebrow">THE PLATFORM, YOUR WAY</span><span class="cinema-position" id="carouselPosition">01 / 01</span></div>
             <div class="cinema-progress" aria-hidden="true"><span id="carouselProgress"></span></div>
             <div class="cinema-stage" id="carouselStage" aria-live="polite">
-              <div class="cinema-stack-card stack-card-back" aria-hidden="true"></div><div class="cinema-stack-card stack-card-middle" aria-hidden="true"></div>
+              <div class="cinema-stack-card stack-card-back" aria-hidden="true"><span>NEXT UP</span><strong id="stackBackTitle">Explore more</strong></div><div class="cinema-stack-card stack-card-middle" aria-hidden="true"><span>COMING UP</span><strong id="stackMiddleTitle">Keep exploring</strong></div>
               <div class="cinema-slide" id="carouselSlide">
                 <div class="cinema-art" aria-hidden="true"><div class="feature-visual" id="featureVisual"></div><span class="art-caption">A CLOSER LOOK AT THE EXPERIENCE</span></div>
                 <div class="cinema-copy">
                   <span class="cinema-category" id="carouselCategory">CATEGORY</span><span class="cinema-type" id="carouselType">ESSENTIAL</span>
                   <h3 id="carouselTitle">Explore the platform</h3><p id="carouselDescription">Every feature, thoughtfully brought together.</p>
                   <div class="cinema-actions"><button class="cinema-confirm" id="carouselConfirm" type="button">Add this feature <span>↗</span></button><button class="cinema-remove" id="carouselRemove" type="button" hidden>Remove selection</button></div>
-                  <div class="cinema-swipe-hint"><span>↗</span> Swipe right to select <i>·</i> Swipe left does nothing</div>
+                  <div class="cinema-swipe-hint"><span>↗</span> Swipe right to add <i>·</i> Use arrows to browse</div>
                 </div>
               </div>
             </div>
@@ -1111,7 +1176,7 @@ let current="features";
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function render(){categories.innerHTML=groups.map((g,i)=>'<section class="category"><div class="category-head"><button class="category-toggle" type="button" data-category-toggle="'+i+'" aria-expanded="true"><span class="category-chevron" aria-hidden="true">⌄</span><span class="category-heading-copy"><h3>'+esc(g.title)+'</h3><p>'+esc(g.sub)+'</p></span></button><div class="category-actions"><span class="category-count">'+g.items.length+' options</span><button class="category-action" type="button" data-group-select="'+i+'">Select all</button></div></div><div class="options">'+g.items.map((it,j)=>{let id='f-'+i+'-'+j,kind=it[2]==='Essential'?'core':it[2]==='Advanced'?'extra':'';return '<label class="option" for="'+id+'"><input id="'+id+'" type="checkbox" data-name="'+esc(it[0])+'" data-group="'+esc(g.title)+'"><span><span class="option-name">'+esc(it[0])+'</span><span class="option-desc">'+esc(it[1])+'</span></span><span class="kind '+kind+'">'+esc(it[2])+'</span></label>';}).join("")+'</div></section>').join("");}
 function selected(){return $$('input[type=checkbox][data-name]:checked').map(x=>({name:x.dataset.name,group:x.dataset.group}));}
-let carouselIndex=0,carouselBusy=false,carouselTimer=0,carouselVisible=all.map((_,i)=>i),carouselPointer=null;
+let carouselIndex=0,carouselBusy=false,carouselTimer=0,carouselVisible=all.map((_,i)=>i),carouselPointer=null,renderedVisualId=null;
 const carousel=$("#featureCarousel"),slide=$("#carouselSlide");
 function featureCheckbox(index){const item=all[index];return item?$("#"+item.id):null;}
 function featureVisual(item){
@@ -1134,7 +1199,14 @@ function updateCarouselState(){
  $("#carouselPosition").textContent=String(carouselIndex+1).padStart(2,"0")+" / "+String(carouselVisible.length).padStart(2,"0");
  $("#carouselProgress").style.width=((carouselIndex+1)/Math.max(1,carouselVisible.length)*100)+"%";
  $("#carouselCategory").textContent=item.group;$("#carouselType").textContent=item.type;$("#carouselTitle").textContent=item.name;$("#carouselDescription").textContent=item.desc;
- $("#featureVisual").innerHTML=featureVisual(item);carousel.dataset.group=String(item.groupIndex);
+ if(renderedVisualId!==item.id){
+ const visual=$("#featureVisual");visual.innerHTML=featureVisual(item);renderedVisualId=item.id;
+ visual.classList.remove("visual-enter");void visual.offsetWidth;visual.classList.add("visual-enter");
+}
+ const nextA=all[carouselVisible[(carouselIndex+1)%carouselVisible.length]],nextB=all[carouselVisible[(carouselIndex+2)%carouselVisible.length]];
+ $("#stackMiddleTitle").textContent=nextA&&nextA.id!==item.id?nextA.name:"Explore more";
+ $("#stackBackTitle").textContent=nextB&&nextB.id!==item.id?nextB.name:"More possibilities";
+ carousel.dataset.group=String(item.groupIndex);
  $("#carouselConfirm").disabled=box.checked;$("#carouselConfirm").innerHTML=box.checked?"Selected ✓":"Add this feature <span>↗</span>";
  $("#carouselRemove").hidden=!box.checked;$("#carouselSelectedCount").textContent=selected().length+" selected";
  $("#carouselCategoryNav").querySelectorAll("button").forEach(btn=>btn.setAttribute("aria-current",String(Number(btn.dataset.groupIndex)===item.groupIndex)));
