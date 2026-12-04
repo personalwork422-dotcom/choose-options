@@ -263,24 +263,7 @@
 .visitor-gate-note{font-size:10px!important;margin:0!important;text-align:center}
 
 
-    /* Mascot and welcome copy: left image, right content */
-    .welcome-frame{width:min(920px,100%);display:grid;grid-template-columns:minmax(220px,.82fr) minmax(0,1fr);column-gap:clamp(22px,4vw,54px);align-items:center}
-    .welcome-brand,.welcome-bottom{grid-column:1/-1}
-    .welcome-brand{grid-row:1}
-    .academy-mascot{grid-column:1;grid-row:2;position:relative;display:block;width:100%;height:clamp(260px,43vh,430px);max-height:none;object-fit:contain;object-position:center;justify-self:center;align-self:center;pointer-events:none;user-select:none;filter:drop-shadow(0 8px 16px rgba(20,25,20,.14));transform-origin:bottom center;animation:academyMascotWave 3.2s ease-in-out infinite}
-    #welcomeQuestion,#welcomeGreeting{grid-column:2;grid-row:2;min-width:0;padding:clamp(36px,6vh,64px) 0}
-    .welcome-bottom{grid-row:3}
-    @keyframes academyMascotWave{0%,100%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-5px) rotate(-1.2deg)}50%{transform:translateY(-1px) rotate(1deg)}75%{transform:translateY(-4px) rotate(-.5deg)}}
-    @media(max-width:640px){
-      .welcome-frame{width:min(520px,100%);grid-template-columns:minmax(0,1fr);row-gap:8px}
-      .welcome-brand,.welcome-bottom{grid-column:1}
-      .academy-mascot{grid-column:1;grid-row:2;width:min(58%,220px);height:clamp(150px,25vh,220px);max-height:none;object-position:center}
-      #welcomeQuestion,#welcomeGreeting{grid-column:1;grid-row:3;padding:12px 0 24px}
-      .welcome-bottom{grid-row:4}
-    }
-    @media(prefers-reduced-motion:reduce){.academy-mascot{animation:none}}
 
-    /* Original fixed mascot positioning replaced by the welcome-section layout. */
 
   </style>
 <style>
@@ -331,6 +314,27 @@ button:disabled{opacity:.6;cursor:wait}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 </style>
+
+<style id="hero-mascot-layout">
+  .hero.hero-with-mascot{grid-template-columns:minmax(250px,.82fr) minmax(0,1.18fr);gap:clamp(26px,4vw,54px);align-items:center}
+  .hero-mascot{display:block;width:100%;height:clamp(280px,42vw,410px);max-height:410px;object-fit:contain;object-position:center;justify-self:center;align-self:center;filter:drop-shadow(0 8px 16px rgba(20,25,20,.12));animation:heroMascotFloat 3.6s ease-in-out infinite}
+  .hero-main-copy{min-width:0}
+  .hero-main-copy h1{max-width:680px}
+  .hero-main-copy .intro{max-width:650px}
+  .hero-main-copy .hero-aside{margin-top:22px;max-width:620px}
+  @keyframes heroMascotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  @media(max-width:850px){
+    .hero.hero-with-mascot{grid-template-columns:minmax(190px,.72fr) minmax(0,1.28fr);gap:22px}
+    .hero-mascot{height:clamp(220px,34vw,320px)}
+  }
+  @media(max-width:640px){
+    .hero.hero-with-mascot{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:30px;align-items:start}
+    .hero-mascot{width:min(68%,260px);height:clamp(180px,28vh,240px);margin:0 auto 4px}
+    .hero-main-copy .hero-aside{margin-top:18px}
+  }
+  @media(prefers-reduced-motion:reduce){.hero-mascot{animation:none}}
+</style>
+
 </head>
 <body>
 
@@ -349,10 +353,9 @@ button:disabled{opacity:.6;cursor:wait}
   </form>
  </div>
 </section>
-\n  <section class="welcome-gateway" id="welcomeGateway" aria-label="Welcome">
+  <section class="welcome-gateway" id="welcomeGateway" aria-label="Welcome">
   <div class="welcome-frame">
     <div class="welcome-brand"><span class="welcome-seal">N</span><span>NORTHSTAR / SAT ACADEMY</span><span class="welcome-private">YOUR PLATFORM BRIEF</span></div>
-    <img class="academy-mascot" src="https://raw.githubusercontent.com/personalwork422-dotcom/choose-options/main/Waving%203D%20Streetwear%20Mascot%20(1).png" alt="SAT Academy mascot waving hello" decoding="async" fetchpriority="low">
     <div class="welcome-content" id="welcomeQuestion">
       <div class="welcome-kicker">A quick hello before we begin</div>
       <h1 class="welcome-title">How are you<span>?</span></h1>
@@ -493,9 +496,15 @@ button:disabled{opacity:.6;cursor:wait}
 
   <header class="top"><div class="wrap top-inner"><div class="identity"><span class="seal">N</span><span>SAT ACADEMY · PLATFORM BRIEF</span></div><div class="top-note">About 3 minutes · Your progress saves automatically</div></div></header>
   <main class="wrap">
-    <section class="hero">
-      <div><div class="kicker">A private planning experience · SAT Academy</div><h1>Your academy.<br><em>Your platform.</em><br>Built around both.</h1><p class="intro">A considered digital home for your SAT teaching — from the first student login to full-length mock exams, teacher workflows and meaningful progress reports. Shape the experience, choose the right setup and receive a clear project brief.</p><div class="hero-proof"><span>01 · Configure your platform</span><span>02 · Review your choices</span><span>03 · Receive your proposal</span></div></div>
-      <aside class="hero-aside"><div class="hero-aside-mark">N / SAT</div><strong>More than a website. A teaching system.</strong><p>Bring your classes, students, learning materials and exam experience into one coherent platform — designed around the way your academy works.</p><div class="hero-aside-foot"><span>PERSONALIZED SCOPE</span><span>TRANSPARENT ESTIMATE</span><span>NO COMMITMENT TO SUBMIT</span></div></aside>
+    <section class="hero hero-with-mascot">
+      <img class="hero-mascot" src="https://raw.githubusercontent.com/personalwork422-dotcom/choose-options/main/Waving%203D%20Streetwear%20Mascot%20(1).png" alt="SAT Academy mascot waving hello" decoding="async" fetchpriority="high">
+      <div class="hero-main-copy">
+        <div class="kicker">A private planning experience · SAT Academy</div>
+        <h1>Your academy.<br><em>Your platform.</em><br>Built around both.</h1>
+        <p class="intro">A considered digital home for your SAT teaching — from the first student login to full-length mock exams, teacher workflows and meaningful progress reports. Shape the experience, choose the right setup and receive a clear project brief.</p>
+        <div class="hero-proof"><span>01 · Configure your platform</span><span>02 · Review your choices</span><span>03 · Receive your proposal</span></div>
+        <aside class="hero-aside"><div class="hero-aside-mark">N / SAT</div><strong>More than a website. A teaching system.</strong><p>Bring your classes, students, learning materials and exam experience into one coherent platform — designed around the way your academy works.</p><div class="hero-aside-foot"><span>PERSONALIZED SCOPE</span><span>TRANSPARENT ESTIMATE</span><span>NO COMMITMENT TO SUBMIT</span></div></aside>
+      </div>
     </section>
     <section class="proposal-strip" aria-label="What this brief creates"><div><span class="eyebrow">THE OUTCOME</span><strong>A platform plan that makes sense for your academy.</strong></div><div><b>01</b><span>Right-fit features</span></div><div><b>02</b><span>Clear investment</span></div><div><b>03</b><span>Defined next steps</span></div></section>
     <div class="steps" aria-label="Form progress"><div class="step active" id="step1"><b>1</b> Features</div><div class="step-line"></div><div class="step" id="step2"><b>2</b> Your details</div><div class="step-line"></div><div class="step" id="step3"><b>3</b> Review</div></div>
