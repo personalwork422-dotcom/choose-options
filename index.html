@@ -263,6 +263,23 @@
 .visitor-gate-note{font-size:10px!important;margin:0!important;text-align:center}
 
 
+    /* Mascot and welcome copy: left image, right content */
+    .welcome-frame{width:min(920px,100%);display:grid;grid-template-columns:minmax(220px,.82fr) minmax(0,1fr);column-gap:clamp(22px,4vw,54px);align-items:center}
+    .welcome-brand,.welcome-bottom{grid-column:1/-1}
+    .welcome-brand{grid-row:1}
+    .academy-mascot{grid-column:1;grid-row:2;position:relative;display:block;width:100%;height:clamp(260px,43vh,430px);max-height:none;object-fit:contain;object-position:center;justify-self:center;align-self:center;pointer-events:none;user-select:none;filter:drop-shadow(0 8px 16px rgba(20,25,20,.14));transform-origin:bottom center;animation:academyMascotWave 3.2s ease-in-out infinite}
+    #welcomeQuestion,#welcomeGreeting{grid-column:2;grid-row:2;min-width:0;padding:clamp(36px,6vh,64px) 0}
+    .welcome-bottom{grid-row:3}
+    @keyframes academyMascotWave{0%,100%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-5px) rotate(-1.2deg)}50%{transform:translateY(-1px) rotate(1deg)}75%{transform:translateY(-4px) rotate(-.5deg)}}
+    @media(max-width:640px){
+      .welcome-frame{width:min(520px,100%);grid-template-columns:minmax(0,1fr);row-gap:8px}
+      .welcome-brand,.welcome-bottom{grid-column:1}
+      .academy-mascot{grid-column:1;grid-row:2;width:min(58%,220px);height:clamp(150px,25vh,220px);max-height:none;object-position:center}
+      #welcomeQuestion,#welcomeGreeting{grid-column:1;grid-row:3;padding:12px 0 24px}
+      .welcome-bottom{grid-row:4}
+    }
+    @media(prefers-reduced-motion:reduce){.academy-mascot{animation:none}}
+
     /* SAT Academy 2D waving mascot */
     .academy-mascot{position:fixed;right:clamp(8px,2.2vw,28px);bottom:0;z-index:8;width:clamp(112px,15vw,190px);height:auto;max-height:38vh;object-fit:contain;object-position:bottom;pointer-events:none;user-select:none;filter:drop-shadow(0 8px 16px rgba(20,25,20,.14));transform-origin:bottom center;animation:academyMascotWave 3.2s ease-in-out infinite}
     @keyframes academyMascotWave{0%,100%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-5px) rotate(-1.2deg)}50%{transform:translateY(-1px) rotate(1deg)}75%{transform:translateY(-4px) rotate(-.5deg)}}
@@ -339,6 +356,7 @@ button:disabled{opacity:.6;cursor:wait}
 \n  <section class="welcome-gateway" id="welcomeGateway" aria-label="Welcome">
   <div class="welcome-frame">
     <div class="welcome-brand"><span class="welcome-seal">N</span><span>NORTHSTAR / SAT ACADEMY</span><span class="welcome-private">YOUR PLATFORM BRIEF</span></div>
+    <img class="academy-mascot" src="https://raw.githubusercontent.com/personalwork422-dotcom/choose-options/main/Waving%203D%20Streetwear%20Mascot%20(1).png" alt="SAT Academy mascot waving hello" decoding="async" fetchpriority="low">
     <div class="welcome-content" id="welcomeQuestion">
       <div class="welcome-kicker">A quick hello before we begin</div>
       <h1 class="welcome-title">How are you<span>?</span></h1>
@@ -899,6 +917,5 @@ $("[data-package-card]").forEach(card=>{card.tabIndex=0;card.setAttribute("role"
   } catch {}
 })();
 </script><div style="position:fixed;left:12px;bottom:10px;z-index:5;max-width:300px;padding:7px 10px;background:#fffefa;border:1px solid #dfded5;border-radius:7px;color:#697067;font:10px/1.4 DM Sans,sans-serif">Name and email are required to enter. We do not store raw IP addresses. Newsletter emails are optional.</div>
-  <img class="academy-mascot" src="https://raw.githubusercontent.com/personalwork422-dotcom/choose-options/main/Waving%203D%20Streetwear%20Mascot%20(1).png" alt="SAT Academy mascot waving hello" aria-hidden="true" decoding="async" fetchpriority="low">
 </body>
 </html>
