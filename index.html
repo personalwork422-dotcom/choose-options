@@ -839,7 +839,7 @@ body{background:var(--paper);font-size:15px;letter-spacing:-.01em}
 @keyframes heroReveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 /* Full feature-library interaction redesign */
 #categories{display:block!important;margin:18px 0 26px!important}
-#featureCarousel,.journey-panel{display:none!important}
+.journey-panel{display:none!important}
 .feature-tools{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:10px!important;margin:22px 0 13px!important;align-items:center!important}
 .feature-search-wrap{display:flex!important;align-items:center!important;gap:10px!important;min-height:54px!important;padding:0 16px!important;background:#fffefa!important;border:1px solid #dcdad1!important;border-radius:5px!important;color:#637365!important}
 .feature-search-wrap>span{font:24px/1 Georgia,serif!important}
@@ -947,6 +947,17 @@ body{background:var(--paper);font-size:15px;letter-spacing:-.01em}
     border-radius:16px;
   }
 }
+
+/* Restore the Tinder-style feature discovery experience alongside the full library. */
+#featureCarousel{display:block!important;visibility:visible!important;margin:24px 0 28px!important}
+#categories{display:block!important}
+.cinema-controls{display:flex;align-items:center;gap:8px}
+#carouselUndo{font-size:23px}
+.cinema-slide.is-swiping-left{animation:swipeSkip .26s ease-in forwards}
+@keyframes swipeSkip{to{opacity:0;transform:translate3d(-115%,0,0) rotate(-9deg)}}
+.cinema-swipe-hint{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.cinema-swipe-hint span:first-child{color:#345b49}
+@media(prefers-reduced-motion:reduce){.cinema-slide.is-swiping-left{animation:none;opacity:.5}}
 </style>
 </head>
 <body>
@@ -1150,11 +1161,11 @@ body{background:var(--paper);font-size:15px;letter-spacing:-.01em}
                   <span class="cinema-category" id="carouselCategory">CATEGORY</span><span class="cinema-type" id="carouselType">ESSENTIAL</span>
                   <h3 id="carouselTitle">Explore the platform</h3><p id="carouselDescription">Every feature, thoughtfully brought together.</p>
                   <div class="cinema-actions"><button class="cinema-confirm" id="carouselConfirm" type="button">Add this feature <span>↗</span></button><button class="cinema-remove" id="carouselRemove" type="button" hidden>Remove selection</button></div>
-                  <div class="cinema-swipe-hint"><span>↗</span> Swipe right to add <i>·</i> Use arrows to browse</div>
+                  <div class="cinema-swipe-hint"><span>←</span> Swipe left to skip <i>·</i> <span>↗</span> Swipe right to add</div>
                 </div>
               </div>
             </div>
-            <div class="cinema-bottom"><div class="cinema-count" id="carouselSelectedCount">0 selected</div><div class="cinema-controls"><button class="cinema-arrow" id="carouselPrevious" type="button" aria-label="Previous feature">←</button><button class="cinema-arrow" id="carouselNext" type="button" aria-label="Next feature">→</button></div><div class="cinema-category-nav" id="carouselCategoryNav" aria-label="Jump to feature category"></div></div>
+            <div class="cinema-bottom"><div class="cinema-count" id="carouselSelectedCount">0 selected</div><div class="cinema-controls"><button class="cinema-arrow" id="carouselUndo" type="button" aria-label="Undo last swipe" title="Undo last swipe">↶</button><button class="cinema-arrow" id="carouselPrevious" type="button" aria-label="Previous feature">←</button><button class="cinema-arrow" id="carouselNext" type="button" aria-label="Next feature">→</button></div><div class="cinema-category-nav" id="carouselCategoryNav" aria-label="Jump to feature category"></div></div>
           </section>
           <div id="categories"></div>
           <div class="actions"><span></span><button class="btn primary" id="toDetails" type="button">Continue to your details <span>→</span></button></div>
@@ -1426,6 +1437,14 @@ function handleCarouselPointerDown(e){
  carouselPointer={x:e.clientX,y:e.clientY,moved:false};
 }
 let carouselFrame=0,carouselLatest=null;
+const carouselSwipeHistory=[];
+function undoCarouselSwipe(){
+ const last=carouselSwipeHistory.pop();if(!last){notify("Nothing to undo yet.");return;}
+ const box=featureCheckbox(last.featureIndex);
+ if(box&&last.addedBySwipe&&box.checked){box.checked=false;box.dispatchEvent(new Event("change",{bubbles:true}));updateSummary();saveDraft();}
+ const restored=carouselVisible.indexOf(last.featureIndex);carouselIndex=restored>=0?restored:Math.min(last.fromIndex,Math.max(0,carouselVisible.length-1));renderCarousel(true,-1);notify("Last swipe undone.");
+}
+
 function handleCarouselPointerMove(e){
  if(!carouselPointer)return;carouselLatest={x:e.clientX,y:e.clientY};if(carouselFrame)return;
  carouselFrame=requestAnimationFrame(()=>{carouselFrame=0;if(!carouselPointer||!carouselLatest)return;const dx=carouselLatest.x-carouselPointer.x,dy=carouselLatest.y-carouselPointer.y;if(Math.abs(dx)<5||Math.abs(dx)<Math.abs(dy)*1.1)return;carouselPointer.moved=true;slide.classList.add("is-dragging");slide.dataset.swipeDirection=dx>0?"right":"left";slide.dataset.swipeLabel=dx>0?"SELECT":"";slide.style.transform="translate3d("+dx+"px,"+Math.max(-12,Math.min(12,dy*.08))+"px,0) rotate("+Math.max(-8,Math.min(8,dx*.025))+"deg)";});
@@ -1438,9 +1457,10 @@ function handleCarouselPointerUp(e){
  if(!carouselPointer)return;
  const dx=e.clientX-carouselPointer.x,dy=e.clientY-carouselPointer.y,moved=carouselPointer.moved;carouselPointer=null;
  if(Math.abs(dx)<75||Math.abs(dx)<Math.abs(dy)*1.25){resetCarouselCard();return;}
- if(dx<0){resetCarouselCard();return;} // Left swipe is deliberately a no-op.
- carouselBusy=true;slide.classList.remove("is-dragging");slide.classList.add("is-swiping-right");slide.style.transform="";
- setTimeout(()=>{confirmCarouselFeature();slide.classList.remove("is-swiping-right");delete slide.dataset.swipeDirection;delete slide.dataset.swipeLabel;carouselBusy=false;navigateCarousel(1);},280);
+ const fromIndex=carouselIndex,featureIndex=carouselVisible[carouselIndex];
+ carouselSwipeHistory.push({fromIndex,featureIndex,addedBySwipe:dx>0&&!featureCheckbox(featureIndex)?.checked});
+ carouselBusy=true;slide.classList.remove("is-dragging");slide.classList.add(dx>0?"is-swiping-right":"is-swiping-left");slide.style.transform="";
+ setTimeout(()=>{if(dx>0)confirmCarouselFeature();slide.classList.remove("is-swiping-right","is-swiping-left");delete slide.dataset.swipeDirection;delete slide.dataset.swipeLabel;carouselBusy=false;navigateCarousel(1);},260);
 }
 
 function updateSummary(){
@@ -1548,6 +1568,7 @@ selectedList.addEventListener("click",e=>{
 });
 document.addEventListener("input",e=>{if(e.target.matches(".form-panel input,.form-panel select,.form-panel textarea"))saveDraft();});
 categories.addEventListener("change",()=>{updateSummary();saveDraft();});
+$("#carouselUndo").addEventListener("click",undoCarouselSwipe);
 $("#carouselPrevious").addEventListener("click",()=>navigateCarousel(-1));
 $("#carouselNext").addEventListener("click",()=>navigateCarousel(1));
 $("#carouselConfirm").addEventListener("click",confirmCarouselFeature);
