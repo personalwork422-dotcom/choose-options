@@ -1251,6 +1251,14 @@ body{background:var(--paper);color:var(--ink);font-size:15px;letter-spacing:-.00
 }
 @media(prefers-reduced-motion:reduce){#featureCarousel .mock-window{animation:none!important}}
 </style>
+<style id="northstar-unique-photo-cards">
+#featureCarousel .cinema-art:after{background:linear-gradient(180deg,rgba(12,24,17,.02) 22%,rgba(12,24,17,.16) 55%,rgba(12,24,17,.72) 100%)!important}
+#featureCarousel .mock-window,#featureCarousel .art-caption{display:none!important}
+#featureCarousel .feature-photo-caption{position:absolute!important;z-index:4!important;left:clamp(18px,3vw,34px)!important;right:clamp(18px,3vw,34px)!important;bottom:clamp(22px,3vw,36px)!important;display:flex!important;flex-direction:column!important;gap:9px!important;color:#fff!important;text-shadow:0 2px 18px rgba(0,0,0,.3)!important;pointer-events:none!important}
+#featureCarousel .feature-photo-caption span{font-size:9px!important;font-weight:700!important;letter-spacing:.17em!important;text-transform:uppercase!important;opacity:.88!important}
+#featureCarousel .feature-photo-caption strong{max-width:17ch!important;font-family:Newsreader,Georgia,serif!important;font-size:clamp(25px,3vw,40px)!important;font-weight:400!important;line-height:1.04!important;letter-spacing:-.025em!important}
+@media(max-width:680px){#featureCarousel .feature-photo-caption{left:18px!important;right:18px!important;bottom:20px!important;gap:6px!important}#featureCarousel .feature-photo-caption strong{font-size:29px!important}}
+</style>
 </head>
 <body>
 
@@ -1688,21 +1696,10 @@ function featurePhotoSource(item){
  };
 }
 function featureVisual(item){
- const views=[
-  '<div class="mock-window student-ui"><div class="mock-top"><i></i><i></i><i></i><span>STUDENT HOME</span></div><div class="mock-body"><aside class="mock-rail"><b></b><b></b><b></b><b></b></aside><div class="mock-main"><small>GOOD MORNING</small><strong>Your learning, in one place.</strong><div class="mock-progress"><span>Math progress</span><b><i style="width:72%"></i></b></div><div class="mock-tiles"><i></i><i></i><i></i></div><div class="mock-line long"></div><div class="mock-line"></div></div></div></div>',
-  '<div class="mock-window exam-ui"><div class="exam-head"><span>READING & WRITING</span><b>QUESTION 08 / 27</b></div><div class="exam-question"><strong>Which choice best completes the text?</strong><i></i><i></i><i class="short"></i></div><div class="exam-options"><span><b>A</b> Although</span><span class="chosen"><b>B</b> Therefore</span><span><b>C</b> Meanwhile</span><span><b>D</b> For example</span></div><div class="exam-foot">TIME REMAINING <strong>18:42</strong></div></div>',
-  '<div class="mock-window teacher-ui"><div class="mock-top"><i></i><i></i><i></i><span>TEACHER WORKSPACE</span></div><div class="teacher-head"><strong>My classes</strong><small>THIS WEEK</small></div><div class="teacher-stat"><b>124</b><span>Active students</span><b>08</b><span>Classes</span></div><div class="teacher-table"><div><b>STUDENT</b><b>COURSE</b><b>PROGRESS</b></div><div><i></i><span>Reading group</span><em>82%</em></div><div><i></i><span>Math intensive</span><em>64%</em></div><div><i></i><span>Weekend class</span><em>91%</em></div></div></div>',
-  '<div class="mock-window comms-ui"><div class="calendar-head"><div><small>YOUR WEEK</small><strong>Class schedule</strong></div><b>JUNE&nbsp; 2026</b></div><div class="calendar-grid"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><i>08</i><i>09</i><i class="today">10</i><i>11</i><i>12</i></div><div class="event-row"><b>09:00</b><span><i></i> Reading & Writing live class</span></div><div class="event-row"><b>13:30</b><span><i></i> Math problem session</span></div></div>',
-  '<div class="mock-window payment-ui"><div class="payment-brand"><span>ACADEMY</span><b>INVOICE&nbsp; #2048</b></div><small>PROGRAM ENROLLMENT</small><strong class="payment-total">EGP 4,500</strong><div class="payment-rule"></div><div class="payment-row"><span>First installment</span><b>50% · PAID</b></div><div class="payment-row"><span>Second installment</span><b>30% · DUE</b></div><div class="payment-row"><span>Final installment</span><b>20% · UPCOMING</b></div><div class="payment-stamp">PAYMENT PLAN</div></div>',
-  '<div class="mock-window website-ui"><div class="browser-bar"><i></i><i></i><i></i><span>youracademy.com</span></div><div class="site-nav"><b>YOUR ACADEMY</b><span>COURSES&nbsp;&nbsp; ABOUT&nbsp;&nbsp; CONTACT</span></div><div class="site-hero"><small>LEARN WITH CONFIDENCE</small><strong>A clearer path<br>to your SAT goal.</strong><button>EXPLORE COURSES ↗</button></div><div class="site-cards"><i></i><i></i><i></i></div></div>',
-  '<div class="mock-window insight-ui"><div class="insight-head"><small>LEARNING INSIGHTS</small><strong>What to focus on next</strong></div><div class="insight-chart"><div><i style="height:32%"></i><i style="height:48%"></i><i style="height:42%"></i><i style="height:68%"></i><i style="height:82%"></i><i style="height:94%"></i></div><small>WEEKLY ACCURACY</small></div><div class="insight-recommend"><b>Recommended next</b><span>Advanced Math · 12 questions</span><strong>Start practice ↗</strong></div></div>',
-  '<div class="mock-window care-ui"><div class="care-head"><small>WEBSITE HEALTH</small><strong>Everything is running smoothly.</strong></div><div class="care-status"><i></i><b>All systems operational</b><span>99.9% uptime</span></div><div class="care-check"><span>✓</span> Daily backups <b>ACTIVE</b></div><div class="care-check"><span>✓</span> Security monitoring <b>ACTIVE</b></div><div class="care-check"><span>✓</span> Domain renewal <b>ON TRACK</b></div></div>',
-  '<div class="mock-window project-ui"><div class="project-head"><small>PROJECT BOARD</small><strong>Academy launch</strong></div><div class="kanban"><section><b>TO DO</b><i>Content plan</i><i>Brand assets</i></section><section><b>IN PROGRESS</b><i>Website design</i><i>Course setup</i></section><section><b>DONE</b><i>Kick-off</i><i>Scope agreed</i></section></div><div class="project-foot"><span>PROJECT COMPLETION</span><b>68%</b></div></div>',
-  '<div class="mock-window reports-ui"><div class="report-head"><small>ACADEMY OVERVIEW</small><strong>Performance report</strong></div><div class="report-kpis"><span><b>1,284</b>Students</span><span><b>86%</b>Completion</span></div><div class="report-chart"><div><i style="height:40%"></i><i style="height:55%"></i><i style="height:49%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:88%"></i><i style="height:96%"></i></div></div><div class="report-foot">MONTHLY STUDENT ACTIVITY</div></div>'
- ];
  const image=featurePhotoSource(item);
  const imageIndex=Math.max(0,all.findIndex(candidate=>candidate.id===item.id));
- return '<img class="feature-photo" src="'+image.primary+'" data-fallback="'+image.fallback+'" data-feature-image="'+imageIndex+'" alt="" loading="eager" decoding="async" />'+(views[item.groupIndex]||views[0]);
+ return '<img class="feature-photo" src="'+image.primary+'" data-fallback="'+image.fallback+'" data-feature-image="'+imageIndex+'" alt="" loading="eager" decoding="async" />'+
+  '<div class="feature-photo-caption"><span>'+esc(item.group)+'</span><strong>'+esc(item.name)+'</strong></div>';
 }
 function updateCarouselState(){
  const index=carouselVisible[carouselIndex],item=all[index],box=featureCheckbox(index);if(!item||!box)return;
