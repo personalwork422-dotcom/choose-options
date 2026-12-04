@@ -1647,7 +1647,7 @@ const carousel=$("#featureCarousel"),slide=$("#carouselSlide");
 function featureCheckbox(index){const item=all[index];return item?$("#"+item.id):null;}
 function featurePhotoSource(item){
  const index=Math.max(0,all.findIndex(candidate=>candidate.id===item.id));
- const clean=value=>String(value||"").toLowerCase().replace(/[^a-z0-9 ]/g," ").trim().split(/\\s+/).filter(Boolean).slice(0,4).join(",");
+ const clean=value=>String(value||"").toLowerCase().replace(/[^a-z0-9 ]/g," ").trim().split(/\s+/).filter(Boolean).slice(0,4).join(",");
  const groupTags=[
   "student,learning,education,classroom",
   "sat,exam,study,books",
