@@ -1259,6 +1259,78 @@ body{background:var(--paper);color:var(--ink);font-size:15px;letter-spacing:-.00
 #featureCarousel .feature-photo-caption strong{max-width:17ch!important;font-family:Newsreader,Georgia,serif!important;font-size:clamp(25px,3vw,40px)!important;font-weight:400!important;line-height:1.04!important;letter-spacing:-.025em!important}
 @media(max-width:680px){#featureCarousel .feature-photo-caption{left:18px!important;right:18px!important;bottom:20px!important;gap:6px!important}#featureCarousel .feature-photo-caption strong{font-size:29px!important}}
 </style>
+
+<style id="review-step-mobile-redesign">
+#reviewView{max-width:900px;margin:0 auto}
+#reviewView>.form-panel{padding:clamp(20px,4vw,38px);border-radius:22px;background:#fffefa;border-color:#e5e0d7;box-shadow:0 12px 34px rgba(30,35,28,.045)}
+#reviewView>.form-panel>.eyebrow{letter-spacing:.17em}
+#reviewView>.form-panel>h2{font:400 clamp(34px,4.2vw,48px)/1.02 Newsreader,Georgia,serif;letter-spacing:-.04em;margin:10px 0}
+#reviewView>.form-panel>p:not(.privacy){font-size:14px;line-height:1.65;color:#6b665e;max-width:600px;margin-bottom:25px}
+.review-hero{display:flex;align-items:center;gap:15px;padding:19px 20px;margin:0 0 14px;background:#edf2eb;border:1px solid #dce5d9;border-radius:16px}
+.review-check{flex:0 0 38px;width:38px;height:38px;border-radius:12px;background:#315744;color:white;display:grid;place-items:center;font-size:18px}
+.review-hero .eyebrow{font-size:9px;letter-spacing:.16em}
+.review-hero h3{font:400 23px/1.15 Newsreader,Georgia,serif;margin:3px 0 3px;color:#253c30}
+.review-hero p{font-size:12px;line-height:1.5;margin:0;color:#637067}
+.review-summary-card,.review-info-card,.review-features-card,.review-notes-card{border:1px solid #e6e1d8;border-radius:15px;background:#fffefa;padding:18px;margin-top:12px}
+.review-card-label{display:block;font-size:9px;font-weight:700;letter-spacing:.15em;color:#747066;margin-bottom:10px}
+.review-package-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.review-package-row>div{min-width:0}
+.review-package-row strong{display:block;font:400 22px/1.2 Newsreader,Georgia,serif;color:#252a24}
+.review-package-row span{display:block;margin-top:5px;font-size:11px;line-height:1.5;color:#777269}
+.review-package-row>b{font-size:19px;white-space:nowrap;color:#315744;font-variant-numeric:tabular-nums}
+.review-summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.review-info-card{min-width:0}
+.review-info-card>strong,.review-info-card>span:not(.review-card-label){display:block;overflow-wrap:anywhere}
+.review-info-card>strong{font-size:14px;margin-bottom:5px}
+.review-info-card>span:not(.review-card-label){font-size:12px;color:#6d685f;line-height:1.6}
+.review-info-line{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:7px 0;border-bottom:1px solid #efede7}
+.review-info-line:last-child{border:0;padding-bottom:0}
+.review-info-line span{font-size:11px;color:#777269}
+.review-info-line b{font-size:11px;text-align:right;max-width:62%;overflow-wrap:anywhere}
+.review-features-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.review-features-heading .review-card-label{margin:0 0 5px}
+.review-features-heading strong{font:400 30px/1 Newsreader,Georgia,serif;color:#263a30}
+.review-features-heading small{font:500 12px/1.2 Inter,Arial,sans-serif;color:#6d685f}
+.review-feature-category-count{font-size:10px;color:#557260;background:#edf2eb;border-radius:999px;padding:7px 10px;white-space:nowrap}
+.review-groups{margin-top:14px;border-top:1px solid #e9e5dc}
+.review-group{border-bottom:1px solid #e9e5dc}
+.review-group summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;cursor:pointer;list-style:none}
+.review-group summary::-webkit-details-marker{display:none}
+.review-group summary:after{content:"+";font-size:18px;color:#557260;margin-left:4px}
+.review-group[open] summary:after{content:"−"}
+.review-group-name{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:650}
+.review-group-index{font-size:9px;color:#6e8374;background:#f0f1eb;border-radius:7px;padding:6px 7px}
+.review-group-count{font-size:10px;color:#777269;white-space:nowrap}
+.review-group ul{margin:0;padding:0 0 13px 29px;display:grid;gap:7px}
+.review-group li{font-size:12px;line-height:1.5;color:#5f5a53;padding-left:2px}
+.review-none,.review-notes-card p{font-size:12px;line-height:1.65;color:#6b665e;margin:12px 0 0;white-space:pre-line}
+#reviewView .actions{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10px;margin-top:22px}
+#reviewView .actions .btn{width:100%;min-width:0;min-height:50px;border-radius:12px;margin:0}
+#reviewView .actions .btn.primary{background:#25483b}
+#reviewView .privacy{font-size:10px;line-height:1.6;text-align:center;margin-top:13px}
+@media(max-width:680px){
+ #reviewView{width:100%}
+ #reviewView>.form-panel{padding:19px 15px 18px;border-radius:18px}
+ #reviewView>.form-panel>h2{font-size:36px}
+ #reviewView>.form-panel>p:not(.privacy){font-size:13px;margin-bottom:18px}
+ .review-hero{padding:14px;gap:11px;border-radius:13px}
+ .review-check{width:34px;height:34px;flex-basis:34px;border-radius:10px}
+ .review-hero h3{font-size:21px}
+ .review-hero p{font-size:11px}
+ .review-summary-card,.review-info-card,.review-features-card,.review-notes-card{padding:15px;border-radius:13px}
+ .review-summary-grid{grid-template-columns:1fr;gap:0}
+ .review-info-card+.review-info-card{margin-top:10px}
+ .review-package-row{align-items:flex-start;flex-direction:column;gap:8px}
+ .review-package-row>b{font-size:22px}
+ .review-info-line{gap:8px}
+ .review-info-line b{max-width:58%}
+ .review-group summary{min-height:49px}
+ #reviewView .actions{grid-template-columns:1fr;position:sticky;bottom:calc(env(safe-area-inset-bottom) + 8px);z-index:5;padding:10px 0 calc(5px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(255,254,250,0),#fffefa 22%);gap:8px}
+ #reviewView .actions .btn{min-height:50px}
+ #reviewView .actions .btn.secondary{order:2}
+ #reviewView .actions .btn.primary{order:1}
+}
+</style>
 </head>
 <body>
 
@@ -1844,7 +1916,28 @@ function notify(t){toast.textContent=t;toast.classList.add("show");setTimeout(()
 function show(which){current=which;["features","details","review","success"].forEach(x=>$("#"+x+"View").classList.toggle("hidden",x!==which));$("#mobileContinue").classList.toggle("hidden",which!=="features");$("#summarySide").classList.toggle("hidden",which==="success");["step1","step2","step3"].forEach((id,i)=>{$("#"+id).classList.toggle("active",i===["features","details","review"].indexOf(which));$("#"+id).classList.toggle("done",i<["features","details","review"].indexOf(which));});window.scrollTo({top:0,behavior:"smooth"});}
 function getDetails(){return {teacher:$("#teacher").value.trim(),email:$("#email").value.trim(),academy:$("#academy").value.trim(),students:$("#students").value,market:$("#market").value,language:$("#language").value,priority:$("#priority").value,notes:$("#notes").value.trim()};}
 function makePayload(){const pack=selectedPackage();return {...getDetails(),visitor_id:localStorage.getItem("sat-analytics-visitor")||null,selected_features:[...selected().map(x=>({name:x.name,category:x.group})),{name:pack.name+" · "+formatEGP(pack.price),category:"Package selection"}],package_key:pack.key,package_name:pack.name,package_price:pack.price,submitted_at:new Date().toISOString()};}
-function review(){let d=getDetails(),s=selected(),pack=selectedPackage();let groupsText=groups.map(g=>{let names=s.filter(x=>x.group===g.title).map(x=>"• "+x.name);return names.length?'<div style="margin:12px 0"><strong>'+esc(g.title)+'</strong><div style="color:#697067;margin-top:5px;line-height:1.8">'+names.map(esc).join("<br>")+'</div></div>':''}).join("");$("#reviewContent").innerHTML='<div class="review-box"><h3>SELECTED PACKAGE</h3><p>'+esc(pack.name)+' · '+esc(formatEGP(pack.price))+' (planning estimate)</p></div><div class="review-box"><h3>CONTACT</h3><p>'+esc(d.teacher)+' · '+esc(d.email)+(d.academy?'\n'+esc(d.academy):'')+'</p></div><div class="review-box"><h3>ACADEMY DETAILS</h3><p>'+esc(d.students||'Student count not specified')+' students · '+esc(d.market||'Market not specified')+'\nLanguage: '+esc(d.language)+'\nMain priority: '+esc(d.priority||'Not specified')+'</p></div><div class="review-box"><h3>FEATURES SELECTED · '+s.length+'</h3>'+ (groupsText||'<p>No features selected.</p>')+'</div>'+(d.notes?'<div class="review-box"><h3>ADDITIONAL NOTES</h3><p>'+esc(d.notes)+'</p></div>':'');}
+function review(){
+ const d=getDetails(),chosen=selected(),pack=selectedPackage();
+ const count=chosen.length;
+ const grouped=groups.map((g,i)=>{
+  const names=chosen.filter(x=>x.group===g.title).map(x=>x.name);
+  if(!names.length)return "";
+  return '<details class="review-group"><summary><span class="review-group-name"><span class="review-group-index">'+String(i+1).padStart(2,"0")+'</span><span>'+esc(g.title)+'</span></span><span class="review-group-count">'+names.length+' selected</span></summary><ul>'+names.map(name=>'<li>'+esc(name)+'</li>').join("")+'</ul></details>';
+ }).join("");
+ const info=[
+  ["Students",d.students||"Not specified"],
+  ["Student market",d.market||"Not specified"],
+  ["Website language",d.language||"English"],
+  ["Main priority",d.priority||"Not specified"]
+ ];
+ $("#reviewContent").innerHTML=
+  '<section class="review-hero"><span class="review-check" aria-hidden="true">✓</span><div><div class="eyebrow">READY TO SEND</div><h3>Your brief is looking good.</h3><p>Here is a clear summary of what you shared. You can still edit anything.</p></div></section>'+
+  '<section class="review-summary-card"><div class="review-card-label">PROJECT ESTIMATE</div><div class="review-package-row"><div><strong>'+esc(pack.name)+'</strong><span>Planning estimate · confirmed scope comes later</span></div><b>'+esc(formatEGP(pack.price))+'</b></div></section>'+
+  '<section class="review-summary-grid"><div class="review-info-card"><span class="review-card-label">CONTACT</span><strong>'+esc(d.teacher)+'</strong><span>'+esc(d.email)+'</span>'+(d.academy?'<span>'+esc(d.academy)+'</span>':'')+'</div><div class="review-info-card"><span class="review-card-label">ACADEMY</span>'+info.map(row=>'<div class="review-info-line"><span>'+esc(row[0])+'</span><b>'+esc(row[1])+'</b></div>').join("")+'</div></section>'+
+  '<section class="review-features-card"><div class="review-features-heading"><div><span class="review-card-label">YOUR FEATURE SCOPE</span><strong>'+count+' <small>features selected</small></strong></div><span class="review-feature-category-count">'+groups.filter(g=>chosen.some(x=>x.group===g.title)).length+' categories</span></div>'+
+  (grouped?'<div class="review-groups">'+grouped+'</div>':'<p class="review-none">No individual features selected yet. You can go back and choose what you need.</p>')+'</section>'+
+  (d.notes?'<section class="review-notes-card"><span class="review-card-label">ADDITIONAL NOTES</span><p>'+esc(d.notes)+'</p></section>':'');
+}
 $("#recommended").addEventListener("click",()=>{$$('input[type=checkbox][data-name]').forEach((x,i)=>x.checked=all[i].type==="Essential");updateSummary();saveDraft();updateCarouselState();notify("Essential features selected. Change any choice you like.");});
 $("#recommendedInline").addEventListener("click",()=>$("#recommended").click());
 $("#selectAllFeatures").addEventListener("click",()=>{$$('input[type=checkbox][data-name]').forEach(x=>x.checked=true);updateSummary();saveDraft();updateCarouselState();notify("All features selected.");});
