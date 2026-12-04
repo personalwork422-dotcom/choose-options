@@ -1902,7 +1902,8 @@ function handleCarouselPointerUp(e){
   if(direction==="right")confirmCarouselFeature();
   slide.classList.remove("is-swiping-right","is-swiping-left");slide.style.transform="";
   delete slide.dataset.swipeDirection;delete slide.dataset.swipeLabel;
-  carouselBusy=false;navigateCarousel(1);
+  carouselBusy=false;
+  navigateCarousel(1);
  },440);
 }
 
