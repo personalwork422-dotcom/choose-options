@@ -8,6 +8,46 @@ module.exports = async function handler(req, res) {
   if (missing.length) return res.status(503).json({ error: "Submission service is not configured yet. Please contact the site owner." });
 
   const body = typeof req.body === "object" && req.body !== null ? req.body : {};
+  if (body.event_type === "presence") {
+    const validUuid = (value) => typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
+    const pagePath = typeof body.page_path === "string" ? body.page_path.trim().slice(0, 300) : "";
+    if (!validUuid(body.visitor_id) || !validUuid(body.session_id) || !pagePath.startsWith("/") || pagePath.startsWith("/admin") || pagePath.startsWith("/api/")) {
+      return res.status(400).json({ error: "Invalid presence event." });
+    }
+    const device = ["mobile", "tablet", "desktop"].includes(body.device_type) ? body.device_type : "unknown";
+    let city = "";
+    try { city = decodeURIComponent(String(req.headers["x-vercel-ip-city"] || "")).slice(0, 100); } catch {}
+    const presence = {
+      session_id: body.session_id,
+      visitor_id: body.visitor_id,
+      page_path: pagePath,
+      device_type: device,
+      country: typeof req.headers["x-vercel-ip-country"] === "string" ? req.headers["x-vercel-ip-country"].slice(0, 2).toUpperCase() : null,
+      city: city || null,
+      last_seen_at: new Date().toISOString()
+    };
+    try {
+      const base = process.env.SUPABASE_URL.replace(/\\/+$/, "");
+      const response = await fetch(base + "/rest/v1/website_live_visitors?on_conflict=session_id", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: process.env.SUPABASE_SERVICE_ROLE_KEY,
+          Authorization: "Bearer " + process.env.SUPABASE_SERVICE_ROLE_KEY,
+          Prefer: "resolution=merge-duplicates,return=minimal"
+        },
+        body: JSON.stringify(presence)
+      });
+      if (!response.ok) {
+        console.error("Live visitor heartbeat failed:", response.status, (await response.text()).slice(0, 300));
+        return res.status(502).json({ error: "Could not update live visitor status." });
+      }
+      return res.status(200).json({ ok: true });
+    } catch (error) {
+      console.error("Live visitor heartbeat handler failed:", error);
+      return res.status(500).json({ error: "Presence request failed." });
+    }
+  }
   if (body.event_type === "page_view") {
     const validUuid = (value) => typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
     const pagePath = typeof body.page_path === "string" ? body.page_path.trim().slice(0, 300) : "";
