@@ -316,23 +316,41 @@ button:disabled{opacity:.6;cursor:wait}
 </style>
 
 <style id="hero-mascot-layout">
-  .hero.hero-with-mascot{grid-template-columns:minmax(250px,.82fr) minmax(0,1.18fr);gap:clamp(26px,4vw,54px);align-items:center}
-  .hero-mascot{display:block;width:100%;height:clamp(280px,42vw,410px);max-height:410px;object-fit:contain;object-position:center;justify-self:center;align-self:center;filter:drop-shadow(0 8px 16px rgba(20,25,20,.12));animation:heroMascotFloat 3.6s ease-in-out infinite}
-  .hero-main-copy{min-width:0}
+  .hero.hero-with-mascot{grid-template-columns:minmax(280px,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,68px);align-items:center;padding-top:64px}
+  .hero-mascot-stage{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:flex-start;min-width:0;min-height:clamp(340px,42vw,470px);overflow:visible;animation:mascotStageEnter .9s cubic-bezier(.2,.75,.25,1) both}
+  .hero-mascot{position:relative;z-index:2;display:block;width:100%;height:clamp(340px,42vw,470px);max-height:470px;object-fit:contain;object-position:left center;transform-origin:50% 85%;filter:drop-shadow(0 12px 18px rgba(20,25,20,.12));animation:mascotFloat 4.2s ease-in-out 900ms infinite}
+  .mascot-orbit{position:absolute;z-index:0;left:8%;top:50%;width:min(76%,330px);aspect-ratio:1;border:1px solid rgba(89,112,91,.17);border-radius:50%;transform:translateY(-50%);pointer-events:none}
+  .mascot-orbit-one{animation:orbitBreathe 5s ease-in-out infinite}
+  .mascot-orbit-two{width:min(88%,380px);border-style:dashed;opacity:.55;animation:orbitRotate 32s linear infinite}
+  .mascot-caption{position:absolute;z-index:3;left:4px;bottom:8%;font-size:9px;letter-spacing:.2em;font-weight:700;color:var(--green);animation:captionReveal .8s .55s both}
+  .hero-main-copy{min-width:0;animation:heroCopyEnter .85s .16s cubic-bezier(.2,.75,.25,1) both}
   .hero-main-copy h1{max-width:680px}
   .hero-main-copy .intro{max-width:650px}
   .hero-main-copy .hero-aside{margin-top:22px;max-width:620px}
-  @keyframes heroMascotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  @keyframes mascotStageEnter{from{opacity:0;transform:translate3d(-38px,14px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+  @keyframes heroCopyEnter{from{opacity:0;transform:translate3d(24px,12px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+  @keyframes mascotFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-11px) rotate(-1deg)}}
+  @keyframes orbitBreathe{0%,100%{transform:translateY(-50%) scale(.96);opacity:.45}50%{transform:translateY(-50%) scale(1.04);opacity:.9}}
+  @keyframes orbitRotate{from{transform:translateY(-50%) rotate(0)}to{transform:translateY(-50%) rotate(360deg)}}
+  @keyframes captionReveal{from{opacity:0;letter-spacing:.35em}to{opacity:1;letter-spacing:.2em}}
   @media(max-width:850px){
-    .hero.hero-with-mascot{grid-template-columns:minmax(190px,.72fr) minmax(0,1.28fr);gap:22px}
-    .hero-mascot{height:clamp(220px,34vw,320px)}
+    .hero.hero-with-mascot{grid-template-columns:minmax(210px,.78fr) minmax(0,1.22fr);gap:24px;padding-top:48px}
+    .hero-mascot-stage{min-height:clamp(260px,35vw,340px)}
+    .hero-mascot{height:clamp(260px,35vw,340px)}
   }
   @media(max-width:640px){
-    .hero.hero-with-mascot{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:30px;align-items:start}
-    .hero-mascot{width:min(68%,260px);height:clamp(180px,28vh,240px);margin:0 auto 4px}
+    .hero.hero-with-mascot{grid-template-columns:minmax(0,1fr);gap:0;padding-top:30px;align-items:start}
+    .hero-mascot-stage{width:min(78%,300px);min-height:clamp(190px,28vh,245px);margin:0 auto 0 0;justify-content:flex-start}
+    .hero-mascot{height:clamp(190px,28vh,245px);object-position:left center}
+    .mascot-orbit{left:0;width:76%}
+    .mascot-orbit-two{width:88%}
+    .mascot-caption{left:0;bottom:0;font-size:8px}
+    .hero-main-copy{padding-top:8px}
     .hero-main-copy .hero-aside{margin-top:18px}
   }
-  @media(prefers-reduced-motion:reduce){.hero-mascot{animation:none}}
+  @media(prefers-reduced-motion:reduce){
+    .hero-mascot-stage,.hero-mascot,.mascot-orbit,.mascot-caption,.hero-main-copy{animation:none!important;opacity:1;transform:none}
+  }
 </style>
 
 </head>
@@ -497,7 +515,12 @@ button:disabled{opacity:.6;cursor:wait}
   <header class="top"><div class="wrap top-inner"><div class="identity"><span class="seal">N</span><span>SAT ACADEMY · PLATFORM BRIEF</span></div><div class="top-note">About 3 minutes · Your progress saves automatically</div></div></header>
   <main class="wrap">
     <section class="hero hero-with-mascot">
-      <img class="hero-mascot" src="https://raw.githubusercontent.com/personalwork422-dotcom/choose-options/main/Waving%203D%20Streetwear%20Mascot%20(1).png" alt="SAT Academy mascot waving hello" decoding="async" fetchpriority="high">
+      <div class="hero-mascot-stage" aria-label="SAT Academy mascot">
+        <span class="mascot-orbit mascot-orbit-one" aria-hidden="true"></span>
+        <span class="mascot-orbit mascot-orbit-two" aria-hidden="true"></span>
+        <span class="mascot-caption" aria-hidden="true">YOUR ACADEMY, IN MOTION</span>
+        <img class="hero-mascot" src="https://raw.githubusercontent.com/personalwork422-dotcom/choose-options/main/Waving%203D%20Streetwear%20Mascot%20(1).png" alt="SAT Academy mascot waving hello" decoding="async" fetchpriority="high">
+      </div>
       <div class="hero-main-copy">
         <div class="kicker">A private planning experience · SAT Academy</div>
         <h1>Your academy.<br><em>Your platform.</em><br>Built around both.</h1>
