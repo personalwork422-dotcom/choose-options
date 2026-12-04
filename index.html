@@ -813,7 +813,7 @@ $("[data-package-card]").forEach(card=>{card.tabIndex=0;card.setAttribute("role"
   if(!name||!email||!document.getElementById("visitorGateEmail").checkValidity()){error.textContent="Enter your name and a valid email address to continue.";return;}
   button.disabled=true;button.textContent="Saving your details…";error.textContent="";
   try{
-   const response=await fetch("/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event_type:"visitor_registration",visitor_id,name,email,marketing_opt_in:document.getElementById("visitorGateNewsletter").checked})});
+   const response=await fetch("/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event_type:"visitor_registration",visitor_id:visitorId,name,email,marketing_opt_in:document.getElementById("visitorGateNewsletter").checked})});
    const data=await response.json();if(!response.ok)throw new Error(data.error||"We couldn't save your details. Please try again.");
    localStorage.setItem("sat-visitor-registered","1");gate.hidden=true;document.getElementById("welcomeDoingWell")?.focus();
   }catch(err){error.textContent=err.message||"Registration failed. Please try again.";}
