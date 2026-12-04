@@ -34,7 +34,7 @@ module.exports = async function handler(req, res) {
       city: city || null
     };
     try {
-      const base = process.env.SUPABASE_URL.replace(/\\/$/, "");
+      const base = process.env.SUPABASE_URL.replace(/\/+$/, "");
       const response = await fetch(base + "/rest/v1/website_visits", {
         method: "POST",
         headers: {
