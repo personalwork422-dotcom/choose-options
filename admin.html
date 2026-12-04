@@ -126,9 +126,9 @@
 <div class="analytics-box"><h3>Visitor locations</h3><div class="analytics-bars" id="analyticsLocations"><p class="muted">Loading…</p></div></div>
 <div class="analytics-box"><h3>Devices</h3><div class="analytics-bars" id="analyticsDevices"><p class="muted">Loading…</p></div></div>
 </div>
-<div class="detail-heading" style="margin:18px 0 9px"><h3 style="margin:0">Recent visits</h3><span class="muted" style="font-size:10px">Anonymous visitor IDs · newest first</span></div>
+<div class="detail-heading" style="margin:18px 0 9px"><h3 style="margin:0">Recent visits</h3><span class="muted" style="font-size:10px">Registered names · newest first</span></div>
 <div class="visits-table-wrap"><table class="visits-table"><thead><tr><th>Time</th><th>Visitor</th><th>Page</th><th>Source</th><th>Location</th><th>Device</th></tr></thead><tbody id="analyticsRecent"><tr><td colspan="6">Loading visitor activity…</td></tr></tbody></table></div>
-<p class="analytics-note" id="analyticsStatus" role="status">Analytics are anonymous. Names and IP addresses are not collected. A visitor becomes identifiable only if they choose to submit their details or contact you.</p>
+<p class="analytics-note" id="analyticsStatus" role="status">Visitor names and emails are collected through the required access registration. Newsletter marketing consent is optional.</p>
 </section><div class="stats"><div class="stat"><strong id="total">—</strong><span>Total submissions</span></div><div class="stat"><strong id="features">—</strong><span>Features selected</span></div><div class="stat"><strong id="latest">—</strong><span>Latest submission</span></div></div>
 <div class="toolbar"><input id="search" class="search" type="search" placeholder="Search teacher, email, academy or feature…" aria-label="Search submissions"><button id="refresh" class="refresh" type="button">Refresh ↻</button></div>
 <div id="status" class="loading" role="status">Loading submissions…</div><div id="list" class="list"></div></div></section>
@@ -232,7 +232,7 @@ function renderAnalytics(visits){
  $("#analyticsLocations").innerHTML=bars(group("country","Unknown"));
  $("#analyticsDevices").innerHTML=bars(group("device_type","Unknown"));
  $("#analyticsRecent").innerHTML=rows.slice(0,100).map(v=>{const known=knownVisitors.get(v.visitor_id);const identity=known?'<strong>'+esc(known.teacher_name||"Known visitor")+'</strong><small style="display:block;color:var(--muted)">'+esc(known.teacher_email||"Submitted a brief")+'</small>':'Anonymous · '+esc(String(v.visitor_id||"").slice(-6).toUpperCase());return '<tr><td>'+esc(date(v.visited_at))+'</td><td>'+identity+'</td><td>'+esc(v.page_path||"—")+'</td><td>'+esc(v.source||"Direct")+'</td><td>'+esc([v.city,v.country].filter(Boolean).join(", ")||"Unknown")+'</td><td>'+esc(v.device_type||"Unknown")+'</td></tr>';}).join("")||'<tr><td colspan="6">No visits recorded yet. Your first visits will appear here.</td></tr>';
- $("#analyticsStatus").textContent=rows.length+" visits recorded in the last 30 days. Analytics are anonymous; names and IP addresses are not collected.";
+ $("#analyticsStatus").textContent=rows.length+" visits recorded in the last 30 days. Registered visitors are identified by their submitted name and email.";
 }
 
 
@@ -249,7 +249,7 @@ function renderLiveVisitors(visitors){
   const email=known?'<div class="live-visitor-meta">'+esc(known.teacher_email||"")+'</div>':'<div class="live-visitor-meta">Registration required before access</div>';
   const place=[v.city,v.country].filter(Boolean).join(", ")||"Location unavailable";
   const age=Math.max(0,Math.floor((Date.now()-new Date(v.last_seen_at).getTime())/1000));
-  return '<article class="live-visitor"><div class="live-visitor-top"><div><div class="live-visitor-name">'+name+'</div>'+email+'</div><span class="live-visitor-age">'+(age<5?"Just now":age+"s ago")+'</span></div><div class="live-visitor-page">Viewing '+esc(v.page_path||"Page unavailable")+'</div><div class="live-visitor-bottom"><span>'+esc(place)+'</span><span>· '+esc(v.device_type||"Unknown device")+'</span></div><div class="live-visitor-actions"><button class="live-visitor-timeline-btn" type="button" data-timeline-session="'+esc(v.session_id)+'" data-timeline-label="'+esc(known?(known.teacher_name||"Known visitor"):"Anonymous visitor · "+String(v.visitor_id||"").slice(-6).toUpperCase())+'">View timeline →</button></div></article>';
+  return '<article class="live-visitor"><div class="live-visitor-top"><div><div class="live-visitor-name">'+name+'</div>'+email+'</div><span class="live-visitor-age">'+(age<5?"Just now":age+"s ago")+'</span></div><div class="live-visitor-page">Viewing '+esc(v.page_path||"Page unavailable")+'</div><div class="live-visitor-bottom"><span>'+esc(place)+'</span><span>· '+esc(v.device_type||"Unknown device")+'</span></div><div class="live-visitor-actions"><button class="live-visitor-timeline-btn" type="button" data-timeline-session="'+esc(v.session_id)+'" data-timeline-label="'+esc(known?(known.teacher_name||"Known visitor"):"Unregistered visitor")+'">View timeline →</button></div></article>';
  }).join(""):'<div class="live-visitors-empty">No one is browsing right now. This panel updates as soon as a visitor arrives.</div>';
 }
 
@@ -300,7 +300,7 @@ async function loadLiveVisitors(){
   renderLiveVisitors(data.live_visitors||[]);
   renderVisitorContacts();
   if(selectedTimelineSession)loadVisitorTimeline(selectedTimelineSession,$("#visitorTimelineTitle").textContent);
-  $("#liveVisitorsStatus").textContent="Showing visitors active in the last 90 seconds. Names appear only when a visitor has voluntarily submitted their details.";
+  $("#liveVisitorsStatus").textContent="Showing visitors active in the last 90 seconds. Names and emails come from required website registration.";
  }catch(error){$("#liveVisitorsStatus").textContent=error.message||"Live visitor data is temporarily unavailable.";}
 }
 function startLiveVisitorsPolling(){
