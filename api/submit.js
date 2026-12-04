@@ -1,3 +1,49 @@
+const sendTransactionalEmail = async ({ to, replyTo, subject, text, html }) => {
+  if (process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD) {
+    const nodemailer = require("nodemailer");
+    const transporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: {
+        user: process.env.GMAIL_USER,
+        pass: process.env.GMAIL_APP_PASSWORD
+      }
+    });
+    return transporter.sendMail({
+      from: "SAT Academy <" + process.env.GMAIL_USER + ">",
+      to,
+      replyTo,
+      subject,
+      text,
+      html
+    });
+  }
+
+  if (process.env.RESEND_API_KEY && process.env.RESEND_FROM_EMAIL) {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        "Authorization": "Bearer " + process.env.RESEND_API_KEY,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        from: process.env.RESEND_FROM_EMAIL,
+        to: [to],
+        reply_to: replyTo,
+        subject,
+        text,
+        html
+      })
+    });
+    if (!response.ok) {
+      const detail = await response.text();
+      throw new Error("Resend send failed: " + response.status + " " + detail.slice(0, 400));
+    }
+    return response.json();
+  }
+
+  throw new Error("Email provider is not configured. Add Gmail SMTP credentials or a verified Resend sender.");
+};
+
 const required = ["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"];
 
 module.exports = async function handler(req, res) {
@@ -212,7 +258,7 @@ module.exports = async function handler(req, res) {
     }
 
     const safe = (value) => String(value || "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
-    const emailConfigured = Boolean(process.env.RESEND_API_KEY && process.env.RESEND_FROM_EMAIL && process.env.TEACHER_NOTIFICATION_EMAIL);
+    const emailConfigured = Boolean(process.env.TEACHER_NOTIFICATION_EMAIL && ((process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD) || (process.env.RESEND_API_KEY && process.env.RESEND_FROM_EMAIL)));
     let emailSent = false;
 
     if (emailConfigured) {
@@ -306,27 +352,17 @@ module.exports = async function handler(req, res) {
         "</div></div></div>"
       ].join("");
 
-      const mailResponse = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          "Authorization": "Bearer " + process.env.RESEND_API_KEY,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          from: process.env.RESEND_FROM_EMAIL,
-          to: [process.env.TEACHER_NOTIFICATION_EMAIL],
-          reply_to: email,
+      try {
+        await sendTransactionalEmail({
+          to: process.env.TEACHER_NOTIFICATION_EMAIL,
+          replyTo: email,
           subject: "SAT platform brief — " + teacher,
           text,
           html: emailHtml
-        })
-      });
-
-      if (!mailResponse.ok) {
-        const detail = await mailResponse.text();
-        console.error("Resend send failed:", mailResponse.status, detail.slice(0, 500));
-      } else {
+        });
         emailSent = true;
+      } catch (mailError) {
+        console.error("Admin notification email failed:", mailError);
       }
     }
 
@@ -385,27 +421,14 @@ module.exports = async function handler(req, res) {
         "The SAT Academy team"
       ].join("\n");
       try {
-        const clientMailResponse = await fetch("https://api.resend.com/emails", {
-          method: "POST",
-          headers: {
-            "Authorization": "Bearer " + process.env.RESEND_API_KEY,
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            from: process.env.RESEND_FROM_EMAIL,
-            to: [email],
-            reply_to: process.env.TEACHER_NOTIFICATION_EMAIL,
-            subject: "Your SAT Academy website brief is confirmed",
-            text: clientText,
-            html: clientHtml
-          })
+        await sendTransactionalEmail({
+          to: email,
+          replyTo: process.env.TEACHER_NOTIFICATION_EMAIL,
+          subject: "Your SAT Academy website brief is confirmed",
+          text: clientText,
+          html: clientHtml
         });
-        if (!clientMailResponse.ok) {
-          const detail = await clientMailResponse.text();
-          console.error("Client confirmation email failed:", clientMailResponse.status, detail.slice(0, 500));
-        } else {
-          clientConfirmationSent = true;
-        }
+        clientConfirmationSent = true;
       } catch (mailError) {
         console.error("Client confirmation email request failed:", mailError);
       }
