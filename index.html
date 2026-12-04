@@ -246,6 +246,54 @@
     .package-card.selected .package-select:before{border:5px solid var(--navy);background:white}
     @media(max-width:760px){.package-card{min-height:138px;padding:17px!important;cursor:pointer}.package-card .package-name{font-size:14px}.package-card .package-price{font-size:23px}.package-card .package-select{font-size:12px;min-height:28px}}
 </style>
+<style>
+/* Usability pass: clearer reading, touch controls and mobile-first navigation */
+:focus-visible{outline:3px solid #397a68!important;outline-offset:3px!important}
+button,.btn,.quiet-btn,.category-action{cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.6;cursor:wait}
+.field,.feature-search{font-size:16px}
+.field-label{font-size:13px}
+.option{cursor:pointer}
+.option-name{font-size:15px;line-height:1.45}
+.option-desc{font-size:13px;line-height:1.6}
+.category-head h3{font-size:16px}
+.category-head p{font-size:13px;line-height:1.5}
+.category-action,.quiet-btn{min-height:44px}
+.draft-status{font-size:12px;line-height:1.5}
+.package-estimate strong{font-size:23px}
+.package-disclaimer,.privacy{font-size:12px;line-height:1.6}
+.step{font-size:12px}
+.form-panel>p{font-size:14px;line-height:1.6}
+.field{min-height:48px}
+.actions .btn{min-height:50px}
+.btn{font-size:14px}
+@media(max-width:760px){
+ .workspace{gap:12px}
+ .sidebar{order:0}
+ .content{order:1}
+ .side-card{padding:13px 15px}
+ .selection-list{max-height:92px}
+ .side-title h3{font-size:14px}
+ .number{font-size:12px}
+ .selection-list li{font-size:12px}
+ .section-top>div:last-child{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px!important}
+ .quiet-btn{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fffefa;text-align:center}
+ .category-head{align-items:flex-start}
+ .category-actions{flex-wrap:wrap}
+ .category-action{padding:8px 7px;font-size:12px}
+ .option{min-height:76px;padding:16px 0}
+ .option-desc{font-size:13px}
+ .mobile-continue .mobile-hint{font-size:11px}
+ .steps{box-shadow:0 1px 0 rgba(30,35,30,.04)}
+}
+@media(max-width:380px){
+ .section-top>div:last-child{grid-template-columns:1fr 1fr}
+ .step{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
 </head>
 <body>\n  <section class="welcome-gateway" id="welcomeGateway" aria-label="Welcome">
   <div class="welcome-frame">
@@ -388,10 +436,10 @@
 })();
 </script>
 
-  <header class="top"><div class="wrap top-inner"><div class="identity"><span class="seal">N</span><span>SAT ACADEMY · PLATFORM BRIEF</span></div><div class="top-note">A short planning exercise · 3–5 minutes</div></div></header>
+  <header class="top"><div class="wrap top-inner"><div class="identity"><span class="seal">N</span><span>SAT ACADEMY · PLATFORM BRIEF</span></div><div class="top-note">About 3 minutes · Your progress saves automatically</div></div></header>
   <main class="wrap">
     <section class="hero">
-      <div><div class="kicker">A private planning experience · SAT Academy</div><h1>Your academy.<br><em>Your platform.</em><br>Built around both.</h1><p class="intro">A considered digital home for your SAT teaching — from the first student login to full-length mock exams, teacher workflows and meaningful progress reports. Shape the experience, choose the right foundation and receive a clear project brief.</p><div class="hero-proof"><span>01 · Configure your platform</span><span>02 · Compare your options</span><span>03 · Receive your proposal</span></div></div>
+      <div><div class="kicker">A private planning experience · SAT Academy</div><h1>Your academy.<br><em>Your platform.</em><br>Built around both.</h1><p class="intro">A considered digital home for your SAT teaching — from the first student login to full-length mock exams, teacher workflows and meaningful progress reports. Shape the experience, choose the right setup and receive a clear project brief.</p><div class="hero-proof"><span>01 · Configure your platform</span><span>02 · Review your choices</span><span>03 · Receive your proposal</span></div></div>
       <aside class="hero-aside"><div class="hero-aside-mark">N / SAT</div><strong>More than a website. A teaching system.</strong><p>Bring your classes, students, learning materials and exam experience into one coherent platform — designed around the way your academy works.</p><div class="hero-aside-foot"><span>PERSONALIZED SCOPE</span><span>TRANSPARENT ESTIMATE</span><span>NO COMMITMENT TO SUBMIT</span></div></aside>
     </section>
     <section class="proposal-strip" aria-label="What this brief creates"><div><span class="eyebrow">THE OUTCOME</span><strong>A platform plan that makes sense for your academy.</strong></div><div><b>01</b><span>Right-fit features</span></div><div><b>02</b><span>Clear investment</span></div><div><b>03</b><span>Defined next steps</span></div></section>
@@ -399,14 +447,14 @@
     <div class="workspace">
       <section class="content">
         <div id="featuresView">
-          <div class="section-top"><div><h2>What should it do?</h2><p>Choose as many as you like. You can leave anything you’re unsure about.</p></div><div style="display:flex;gap:13px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button class="quiet-btn" id="selectAllFeatures" type="button">Select all</button><button class="quiet-btn" id="clearAllFeatures" type="button">Clear all</button><button class="quiet-btn" id="recommended" type="button">Choose essentials ↗</button></div></div>
+          <div class="section-top"><div><h2>What should it do?</h2><p>Tick the features you want. Start with essentials if you prefer — you can change your choices anytime.</p></div><div style="display:flex;gap:13px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button class="quiet-btn" id="selectAllFeatures" type="button">Select all</button><button class="quiet-btn" id="clearAllFeatures" type="button">Clear all</button><button class="quiet-btn" id="recommended" type="button">Choose essentials ↗</button></div></div>
           <div class="callout"><span class="callout-mark">✳</span><span><strong style="color:var(--ink)">A note before you begin.</strong> “Essential” marks common starting points for an SAT academy, not requirements. Optional and advanced features can be added later.</span></div>
           <section class="package-section" aria-labelledby="packageHeading">
             <div class="package-heading"><div><div class="eyebrow">One complete solution</div><h3 id="packageHeading">SAT Academy Platform</h3><p><strong>One package with the full agreed feature scope.</strong> Choose the capabilities your academy needs below.</p></div><span class="package-note">One-time project estimate</span></div>
             <div class="package-estimate" style="margin-top:0"><span>Total platform investment</span><strong id="packageEstimate">EGP 65,000</strong><span id="packageInstallment">50% to start · EGP 32,500</span></div>
             <p class="package-disclaimer">The EGP 65,000 estimate covers the agreed platform scope. Final scope and third-party costs are confirmed together. Hosting, domain renewals and ongoing care are quoted separately.</p>
           </section>
-<section class="journey-panel"><div><div class="eyebrow">Make it yours</div><h3>Choose the capabilities your students and team will actually use.</h3><p>Start with the essentials, then add the workflows that make your academy distinctive. Your shortlist updates as you go.</p></div><div class="journey-steps"><span><b>01</b> Learn</span><span><b>02</b> Practice</span><span><b>03</b> Improve</span></div></section>
+<section class="journey-panel"><div><div class="eyebrow">Make it yours</div><h3>Choose the capabilities your students and team will actually use.</h3><p>Start with the essentials, then add the workflows that make your academy distinctive. Your selections update automatically. Nothing is final until you submit.</p></div><div class="journey-steps"><span><b>01</b> Learn</span><span><b>02</b> Practice</span><span><b>03</b> Improve</span></div></section>
           <div class="feature-tools"><input class="feature-search" id="featureSearch" type="search" placeholder="Search features, e.g. mock exams or payments" aria-label="Search features"><span class="draft-status" id="draftStatus" role="status">Your progress saves automatically on this device.</span></div>
           <div id="categories"></div>
           <div class="actions"><span></span><button class="btn primary" id="toDetails" type="button">Continue to your details <span>→</span></button></div>
