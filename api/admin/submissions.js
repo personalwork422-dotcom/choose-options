@@ -9,7 +9,7 @@ module.exports = async function handler(req, res) {
   }
   try {
     const base = process.env.SUPABASE_URL.replace(/\/$/, "");
-    const url = base + "/rest/v1/teacher_feature_submissions?select=id,teacher_name,teacher_email,academy_name,student_count,student_market,preferred_language,main_priority,additional_notes,selected_features,submitted_at,created_at&order=submitted_at.desc&limit=500";
+    const url = base + "/rest/v1/teacher_feature_submissions?select=id,visitor_id,teacher_name,teacher_email,academy_name,student_count,student_market,preferred_language,main_priority,additional_notes,selected_features,submitted_at,created_at&order=submitted_at.desc&limit=500";
     const since = new Date(Date.now() - 30 * 86400000).toISOString();
     const visitsUrl = base + "/rest/v1/website_visits?select=id,visitor_id,session_id,page_path,referrer,source,device_type,country,city,visited_at&visited_at=gte." + encodeURIComponent(since) + "&order=visited_at.desc&limit=5000";
     const headers = {
