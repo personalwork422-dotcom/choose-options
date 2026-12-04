@@ -18,6 +18,19 @@ module.exports = async function handler(req, res) {
     };
     const liveSince = new Date(Date.now() - 90 * 1000).toISOString();
     const liveUrl = base + "/rest/v1/website_live_visitors?select=visitor_id,session_id,page_path,device_type,country,city,first_seen_at,last_seen_at&last_seen_at=gte." + encodeURIComponent(liveSince) + "&order=last_seen_at.desc&limit=200";
+    if (req.query && typeof req.query.timeline_session === "string") {
+      const sessionId = req.query.timeline_session;
+      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(sessionId)) {
+        return res.status(400).json({ error: "Invalid visitor session." });
+      }
+      const timelineUrl = base + "/rest/v1/website_visitor_events?select=id,event_type,event_label,page_path,created_at&session_id=eq." + encodeURIComponent(sessionId) + "&order=created_at.asc&limit=150";
+      const timelineResponse = await fetch(timelineUrl, { headers });
+      if (!timelineResponse.ok) {
+        console.error("Admin visitor timeline query failed:", timelineResponse.status, (await timelineResponse.text()).slice(0, 300));
+        return res.status(502).json({ error: "Could not load visitor timeline." });
+      }
+      return res.status(200).json({ timeline: await timelineResponse.json() });
+    }
     if (req.query && req.query.live_only === "1") {
       const liveResponse = await fetch(liveUrl, { headers });
       if (!liveResponse.ok) {
