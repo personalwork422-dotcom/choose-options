@@ -774,10 +774,19 @@ $("[data-package-card]").forEach(card=>{card.tabIndex=0;card.setAttribute("role"
     const source=(params.get("utm_source")||"").slice(0,100);
     const ua=navigator.userAgent;
     const device=/iPad|Tablet|PlayBook|Silk/i.test(ua)?"tablet":/Mobi|Android|iPhone|iPod/i.test(ua)?"mobile":"desktop";
+    const sendPresence=()=>{
+      if(document.visibilityState!=="visible")return;
+      fetch("/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({
+        event_type:"presence",visitor_id:visitorId,session_id:sessionId,page_path:location.pathname,device_type:device
+      })}).catch(()=>{});
+    };
     fetch("/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({
       event_type:"page_view",visitor_id:visitorId,session_id:sessionId,page_path:location.pathname,
       referrer:document.referrer,source,device_type:device
     })}).catch(()=>{});
+    sendPresence();
+    window.setInterval(sendPresence,25000);
+    document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")sendPresence();});
   } catch {}
 })();
 </script><div style="position:fixed;left:12px;bottom:10px;z-index:5;max-width:300px;padding:7px 10px;background:#fffefa;border:1px solid #dfded5;border-radius:7px;color:#697067;font:10px/1.4 DM Sans,sans-serif">Anonymous visit analytics help us improve this website. We do not collect visitor names or IP addresses.</div></body>
