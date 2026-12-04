@@ -16,7 +16,19 @@ module.exports = async function handler(req, res) {
       apikey: process.env.SUPABASE_SERVICE_ROLE_KEY,
       Authorization: "Bearer " + process.env.SUPABASE_SERVICE_ROLE_KEY
     };
-    const [response, visitsResponse] = await Promise.all([fetch(url, { headers }), fetch(visitsUrl, { headers })]);
+    const liveSince = new Date(Date.now() - 90 * 1000).toISOString();
+    const liveUrl = base + "/rest/v1/website_live_visitors?select=visitor_id,session_id,page_path,device_type,country,city,first_seen_at,last_seen_at&last_seen_at=gte." + encodeURIComponent(liveSince) + "&order=last_seen_at.desc&limit=200";
+    if (req.query && req.query.live_only === "1") {
+      const liveResponse = await fetch(liveUrl, { headers });
+      if (!liveResponse.ok) {
+        console.error("Admin live visitor query failed:", liveResponse.status, (await liveResponse.text()).slice(0, 300));
+        return res.status(502).json({ error: "Could not load live visitors." });
+      }
+      return res.status(200).json({ live_visitors: await liveResponse.json() });
+    }
+    const [response, visitsResponse, liveResponse] = await Promise.all([
+      fetch(url, { headers }), fetch(visitsUrl, { headers }), fetch(liveUrl, { headers })
+    ]);
     if (!response.ok) {
       console.error("Admin submissions query failed:", response.status, (await response.text()).slice(0, 400));
       return res.status(502).json({ error: "Could not load submissions." });
@@ -29,7 +41,20 @@ module.exports = async function handler(req, res) {
       analyticsError = "Website analytics are not available yet.";
       console.error("Admin analytics query failed:", visitsResponse.status, (await visitsResponse.text()).slice(0, 300));
     }
-    return res.status(200).json({ submissions, website_visits: websiteVisits, analytics_error: analyticsError });
+    let liveVisitors = [];
+    let liveVisitorsError = null;
+    if (liveResponse.ok) liveVisitors = await liveResponse.json();
+    else {
+      liveVisitorsError = "Live visitor data is temporarily unavailable.";
+      console.error("Admin live visitor query failed:", liveResponse.status, (await liveResponse.text()).slice(0, 300));
+    }
+    return res.status(200).json({
+      submissions,
+      website_visits: websiteVisits,
+      analytics_error: analyticsError,
+      live_visitors: liveVisitors,
+      live_visitors_error: liveVisitorsError
+    });
   } catch (error) {
     console.error("Admin submissions handler failed:", error);
     return res.status(500).json({ error: "Something went wrong while loading submissions." });
