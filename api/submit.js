@@ -8,6 +8,36 @@ module.exports = async function handler(req, res) {
   if (missing.length) return res.status(503).json({ error: "Submission service is not configured yet. Please contact the site owner." });
 
   const body = typeof req.body === "object" && req.body !== null ? req.body : {};
+  if (body.event_type === "activity") {
+    const validUuid = (value) => typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
+    const allowedTypes = ["click", "form_start", "form_submit", "scroll"];
+    const pagePath = typeof body.page_path === "string" ? body.page_path.trim().slice(0, 300) : "";
+    const label = typeof body.event_label === "string" ? body.event_label.trim().replace(/\s+/g, " ").slice(0, 100) : "";
+    if (!validUuid(body.visitor_id) || !validUuid(body.session_id) || !allowedTypes.includes(body.activity_type) || !pagePath.startsWith("/") || pagePath.startsWith("/admin") || pagePath.startsWith("/api/") || !label) {
+      return res.status(400).json({ error: "Invalid activity event." });
+    }
+    try {
+      const base = process.env.SUPABASE_URL.replace(/\/+$/, "");
+      const response = await fetch(base + "/rest/v1/website_visitor_events", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: process.env.SUPABASE_SERVICE_ROLE_KEY,
+          Authorization: "Bearer " + process.env.SUPABASE_SERVICE_ROLE_KEY,
+          Prefer: "return=minimal"
+        },
+        body: JSON.stringify({ visitor_id: body.visitor_id, session_id: body.session_id, event_type: body.activity_type, event_label: label, page_path: pagePath })
+      });
+      if (!response.ok) {
+        console.error("Visitor activity insert failed:", response.status, (await response.text()).slice(0, 300));
+        return res.status(502).json({ error: "Could not record visitor activity." });
+      }
+      return res.status(200).json({ ok: true });
+    } catch (error) {
+      console.error("Visitor activity handler failed:", error);
+      return res.status(500).json({ error: "Activity request failed." });
+    }
+  }
   if (body.event_type === "presence") {
     const validUuid = (value) => typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
     const pagePath = typeof body.page_path === "string" ? body.page_path.trim().slice(0, 300) : "";
@@ -89,6 +119,12 @@ module.exports = async function handler(req, res) {
         console.error("Visitor analytics insert failed:", response.status, (await response.text()).slice(0, 300));
         return res.status(502).json({ error: "Could not record this visit." });
       }
+      const eventResponse = await fetch(base + "/rest/v1/website_visitor_events", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: process.env.SUPABASE_SERVICE_ROLE_KEY, Authorization: "Bearer " + process.env.SUPABASE_SERVICE_ROLE_KEY, Prefer: "return=minimal" },
+        body: JSON.stringify({ visitor_id: body.visitor_id, session_id: body.session_id, event_type: "page_view", event_label: "Viewed " + pagePath, page_path: pagePath })
+      });
+      if (!eventResponse.ok) console.error("Page-view timeline event failed:", eventResponse.status, (await eventResponse.text()).slice(0, 300));
       return res.status(200).json({ ok: true });
     } catch (error) {
       console.error("Visitor analytics handler failed:", error);
