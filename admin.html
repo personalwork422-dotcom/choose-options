@@ -168,6 +168,7 @@ $("#satGeneratorForm").addEventListener("submit",generateSatQuestions);
 
 function renderAnalytics(visits){
  const rows=Array.isArray(visits)?visits:[];
+ const knownVisitors=new Map();records.forEach(record=>{if(record.visitor_id&&!knownVisitors.has(record.visitor_id))knownVisitors.set(record.visitor_id,record);});
  const visitors=new Set(rows.map(v=>v.visitor_id)).size;
  const sessions=new Set(rows.map(v=>v.session_id)).size;
  $("#analyticsVisitors").textContent=visitors.toLocaleString();
