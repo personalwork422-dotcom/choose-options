@@ -774,8 +774,8 @@ $("[data-package-card]").forEach(card=>{card.tabIndex=0;card.setAttribute("role"
     const source=(params.get("utm_source")||"").slice(0,100);
     const ua=navigator.userAgent;
     const device=/iPad|Tablet|PlayBook|Silk/i.test(ua)?"tablet":/Mobi|Android|iPhone|iPod/i.test(ua)?"mobile":"desktop";
-    fetch("/api/track-visit",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({
-      visitor_id:visitorId,session_id:sessionId,page_path:location.pathname,
+    fetch("/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({
+      event_type:"page_view",visitor_id:visitorId,session_id:sessionId,page_path:location.pathname,
       referrer:document.referrer,source,device_type:device
     })}).catch(()=>{});
   } catch {}
