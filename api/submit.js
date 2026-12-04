@@ -8,6 +8,53 @@ module.exports = async function handler(req, res) {
   if (missing.length) return res.status(503).json({ error: "Submission service is not configured yet. Please contact the site owner." });
 
   const body = typeof req.body === "object" && req.body !== null ? req.body : {};
+  if (body.event_type === "page_view") {
+    const validUuid = (value) => typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
+    const pagePath = typeof body.page_path === "string" ? body.page_path.trim().slice(0, 300) : "";
+    if (!validUuid(body.visitor_id) || !validUuid(body.session_id) || !pagePath.startsWith("/") || pagePath.startsWith("/admin") || pagePath.startsWith("/api/")) {
+      return res.status(400).json({ error: "Invalid analytics event." });
+    }
+    let referrer = null;
+    try {
+      const parsed = new URL(String(body.referrer || ""));
+      if (parsed.protocol === "https:" || parsed.protocol === "http:") referrer = parsed.origin;
+    } catch {}
+    const device = ["mobile", "tablet", "desktop"].includes(body.device_type) ? body.device_type : "unknown";
+    const source = typeof body.source === "string" ? body.source.trim().slice(0, 100).replace(/[^a-zA-Z0-9 ._:-]/g, "") : "";
+    let city = "";
+    try { city = decodeURIComponent(String(req.headers["x-vercel-ip-city"] || "")).slice(0, 100); } catch {}
+    const visit = {
+      visitor_id: body.visitor_id,
+      session_id: body.session_id,
+      page_path: pagePath,
+      referrer,
+      source: source || (referrer ? new URL(referrer).hostname : "Direct"),
+      device_type: device,
+      country: typeof req.headers["x-vercel-ip-country"] === "string" ? req.headers["x-vercel-ip-country"].slice(0, 2).toUpperCase() : null,
+      city: city || null
+    };
+    try {
+      const base = process.env.SUPABASE_URL.replace(/\\/$/, "");
+      const response = await fetch(base + "/rest/v1/website_visits", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: process.env.SUPABASE_SERVICE_ROLE_KEY,
+          Authorization: "Bearer " + process.env.SUPABASE_SERVICE_ROLE_KEY,
+          Prefer: "return=minimal"
+        },
+        body: JSON.stringify(visit)
+      });
+      if (!response.ok) {
+        console.error("Visitor analytics insert failed:", response.status, (await response.text()).slice(0, 300));
+        return res.status(502).json({ error: "Could not record this visit." });
+      }
+      return res.status(200).json({ ok: true });
+    } catch (error) {
+      console.error("Visitor analytics handler failed:", error);
+      return res.status(500).json({ error: "Analytics request failed." });
+    }
+  }
   const teacher = typeof body.teacher === "string" ? body.teacher.trim().slice(0, 120) : "";
   const email = typeof body.email === "string" ? body.email.trim().slice(0, 254) : "";
   const rawSelected = Array.isArray(body.selected_features) ? body.selected_features : [];
