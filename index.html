@@ -1751,24 +1751,14 @@ function selected(){return $$('input[type=checkbox][data-name]:checked').map(x=>
 let carouselIndex=0,carouselBusy=false,carouselTimer=0,carouselVisible=all.map((_,i)=>i),carouselPointer=null,renderedVisualId=null;
 const carousel=$("#featureCarousel"),slide=$("#carouselSlide");
 function featureCheckbox(index){const item=all[index];return item?$("#"+item.id):null;}
-const featureFallbackPhotos=[
- "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=85",
- "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1200&q=85",
- "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85",
- "https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1200&q=85",
- "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=85",
- "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85",
- "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=85",
- "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85",
- "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=85",
- "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85"
-];
+const featurePhotoIds=[8199165,6281030,5306450,36819185,7777691,8199257,35545648,7742816,37812749,7092374,7092362,7092492,31115182,37456293,7092395,6147038,7092409,37811262,8199659,8099485,36488453,8296991,7092604,10498787,10638082,8617967,5428011,5212354,8419196,35745334,35745582,35745575,35745589,35745592,8423009,5427870,6325959,37673297,6193637,7014771,7014767,5212655,7574209,6694492,8297220,8927463,6693665,20552572,17065743,8296948,8062355,35029019,33175669,7654591,8296981,35184836,6483627,6483592,26150604,12470762,10827353,15599167,37880101,37085304,36496927,7988114,34804016,34804003,34804005,34804019,18935831,5483075,29279567,29238152,5926393,20263137,3861957,7693693,7693758,6120209,39219944,6930432,4405367,6779570,6801643,5926382,8297869,8296953,12899110,11784437,40184172,21325132,8636606,39853088,4623461,7413996,7792809,6803529,8117405,8117414,4623365,5324989,8067793,9304917,6285258,7688076,8278844];
 function featurePhotoSource(item){
  const index=Math.max(0,all.findIndex(candidate=>candidate.id===item.id));
+ const photoId=featurePhotoIds[index]||featurePhotoIds[0];
  const seed=81001+index;
  return {
-  primary:"https://picsum.photos/seed/sat-academy-feature-"+seed+"/1200/900",
-  fallback:featureFallbackPhotos[item.groupIndex]||featureFallbackPhotos[0]
+  primary:"https://images.pexels.com/photos/"+photoId+"/pexels-photo-"+photoId+".jpeg?auto=compress&cs=tinysrgb&w=1200",
+  fallback:"https://picsum.photos/seed/sat-academy-feature-"+seed+"/1200/900"
  };
 }
 function featureVisual(item){
