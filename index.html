@@ -319,7 +319,7 @@ button:disabled{opacity:.6;cursor:wait}
   .hero.hero-with-mascot{grid-template-columns:minmax(0,1.12fr) minmax(260px,.88fr);gap:clamp(24px,4vw,58px);align-items:center;padding-top:64px}
   .hero-main-copy{grid-column:1;grid-row:1;min-width:0;animation:heroCopyEnter .85s .16s cubic-bezier(.2,.75,.25,1) both}
   .hero-mascot-stage{grid-column:2;grid-row:1;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:flex-end;min-width:0;min-height:clamp(390px,43vw,500px);overflow:visible;animation:mascotStageEnter .9s cubic-bezier(.2,.75,.25,1) both}
-  .hero-mascot{position:relative;z-index:2;display:block;width:min(100%,360px);height:clamp(390px,43vw,500px);object-fit:contain;object-position:center bottom;transform-origin:50% 85%;mix-blend-mode:normal;filter:drop-shadow(0 14px 15px rgba(20,25,20,.10));animation:mascotFloat 4.2s ease-in-out 900ms infinite}
+  .mascot-rig{position:relative;z-index:2;display:block;width:min(100%,360px);height:clamp(390px,43vw,500px);overflow:visible;filter:drop-shadow(0 14px 15px rgba(20,25,20,.10));transform-origin:50% 85%;animation:mascotFloat 4.2s ease-in-out 900ms infinite}.mascot-wave-arm{transform-box:view-box;transform-origin:190px 112px;animation:mascotWave 1.65s ease-in-out infinite}
   .mascot-orbit{position:absolute;z-index:0;right:0;top:50%;width:min(92%,380px);aspect-ratio:1;border:1px solid rgba(89,112,91,.17);border-radius:50%;transform:translateY(-50%);pointer-events:none}
   .mascot-orbit-one{animation:orbitBreathe 5s ease-in-out infinite}
   .mascot-orbit-two{width:min(100%,420px);border-style:dashed;opacity:.45;animation:orbitRotate 32s linear infinite}
@@ -327,13 +327,13 @@ button:disabled{opacity:.6;cursor:wait}
   .hero-main-copy h1{max-width:680px}.hero-main-copy .intro{max-width:650px}.hero-main-copy .hero-aside{margin-top:22px;max-width:620px}
   @keyframes mascotStageEnter{from{opacity:0;transform:translate3d(38px,14px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
   @keyframes heroCopyEnter{from{opacity:0;transform:translate3d(-24px,12px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-  @keyframes mascotFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(.5deg)}}
+  @keyframes mascotFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(.5deg)}}\n  @keyframes mascotWave{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-7deg)}50%{transform:rotate(2deg)}75%{transform:rotate(-5deg)}}
   @keyframes orbitBreathe{0%,100%{transform:translateY(-50%) scale(.96);opacity:.35}50%{transform:translateY(-50%) scale(1.04);opacity:.8}}
   @keyframes orbitRotate{from{transform:translateY(-50%) rotate(0)}to{transform:translateY(-50%) rotate(360deg)}}
   @keyframes captionReveal{from{opacity:0;letter-spacing:.35em}to{opacity:1;letter-spacing:.2em}}
-  @media(max-width:850px){.hero.hero-with-mascot{grid-template-columns:minmax(0,1fr) minmax(190px,.72fr);gap:18px;padding-top:42px}.hero-main-copy{grid-column:1;grid-row:1}.hero-mascot-stage{grid-column:2;grid-row:1;min-height:clamp(270px,38vw,350px)}.hero-mascot{height:clamp(270px,38vw,350px)}}
-  @media(max-width:640px){.hero.hero-with-mascot{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:30px 0 22px}.hero-main-copy{grid-column:1;grid-row:1;width:100%;padding:0}.hero-mascot-stage{grid-column:1;grid-row:2;width:min(72%,260px);min-height:clamp(210px,29vh,255px);height:auto;margin:6px 0 0 auto;justify-content:flex-end}.hero-mascot{width:100%;height:clamp(210px,29vh,255px)}.mascot-orbit{width:90%;right:0}.mascot-orbit-two{width:100%}.mascot-caption{right:0;bottom:0;font-size:7px;letter-spacing:.14em}}
-  @media(prefers-reduced-motion:reduce){.hero-mascot-stage,.hero-mascot,.mascot-orbit,.mascot-caption,.hero-main-copy{animation:none!important;opacity:1;transform:none}}
+  @media(max-width:850px){.hero.hero-with-mascot{grid-template-columns:minmax(0,1fr) minmax(190px,.72fr);gap:18px;padding-top:42px}.hero-main-copy{grid-column:1;grid-row:1}.hero-mascot-stage{grid-column:2;grid-row:1;min-height:clamp(270px,38vw,350px)}.mascot-rig{height:clamp(270px,38vw,350px)}}
+  @media(max-width:640px){.hero.hero-with-mascot{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:30px 0 22px}.hero-main-copy{grid-column:1;grid-row:1;width:100%;padding:0}.hero-mascot-stage{grid-column:1;grid-row:2;width:min(72%,260px);min-height:clamp(210px,29vh,255px);height:auto;margin:6px 0 0 auto;justify-content:flex-end}.mascot-rig{width:100%;height:clamp(210px,29vh,255px)}.mascot-orbit{width:90%;right:0}.mascot-orbit-two{width:100%}.mascot-caption{right:0;bottom:0;font-size:7px;letter-spacing:.14em}}
+  @media(prefers-reduced-motion:reduce){.hero-mascot-stage,.mascot-rig,.mascot-wave-arm,.mascot-orbit,.mascot-caption,.hero-main-copy{animation:none!important;opacity:1;transform:none}}
 </style>
 
 
@@ -345,7 +345,7 @@ button:disabled{opacity:.6;cursor:wait}
   .hero-main-copy,.hero-mascot-stage{min-width:0}
   .hero-main-copy h1{overflow-wrap:break-word}
   .hero-mascot-stage{max-width:100%}
-  .hero-mascot{max-width:100%;height:auto;max-height:500px;aspect-ratio:360/520}
+  .mascot-rig{max-width:100%;height:auto;max-height:500px;aspect-ratio:493/512}
   .workspace,.content,.sidebar,.side-card,.form-panel,.feature-section{min-width:0;max-width:100%}
   .option,.option-main,.option-copy,.category-head,.section-top{min-width:0}
   .option-desc,.option-title,.intro,.hero-aside p{overflow-wrap:anywhere}
@@ -358,7 +358,7 @@ button:disabled{opacity:.6;cursor:wait}
     .hero.hero-with-mascot{grid-template-columns:minmax(0,1fr) minmax(190px,.72fr);gap:18px;padding-top:42px}
     .hero-main-copy{grid-column:1;grid-row:1}
     .hero-mascot-stage{grid-column:2;grid-row:1;min-height:clamp(270px,38vw,350px)}
-    .hero-mascot{width:100%;height:clamp(270px,38vw,350px)}
+    .mascot-rig{width:100%;height:clamp(270px,38vw,350px)}
     .hero-main-copy h1{font-size:clamp(38px,6vw,54px)}
     .workspace{grid-template-columns:minmax(0,1fr)}
     .sidebar{position:static;grid-row:1}
@@ -373,7 +373,7 @@ button:disabled{opacity:.6;cursor:wait}
     .hero-main-copy .intro{font-size:15px;line-height:1.65}
     .hero-main-copy .hero-aside{margin-top:16px;padding:17px 0 0;border-left:0;border-top:1px solid var(--line)}
     .hero-mascot-stage{grid-column:1;grid-row:2;width:min(72%,260px);min-height:clamp(210px,29vh,255px);height:auto;margin:6px 0 0 auto;justify-content:flex-end}
-    .hero-mascot{width:100%;height:clamp(210px,29vh,255px);max-height:255px}
+    .mascot-rig{width:100%;height:clamp(210px,29vh,255px);max-height:255px}
     .mascot-orbit{width:90%;right:0}
     .mascot-orbit-two{width:100%}
     .mascot-caption{right:0;bottom:0;font-size:7px;letter-spacing:.14em}
@@ -586,7 +586,7 @@ button:disabled{opacity:.6;cursor:wait}
         <span class="mascot-orbit mascot-orbit-one" aria-hidden="true"></span>
         <span class="mascot-orbit mascot-orbit-two" aria-hidden="true"></span>
         <span class="mascot-caption" aria-hidden="true">YOUR ACADEMY, IN MOTION</span>
-        <img class="hero-mascot" src="/mascot-athletic.png" alt="The original SAT Academy mascot: a man with dark curly hair and a beard, wearing a cream hoodie, white shirt, lavender trousers and white sneakers, waving" decoding="async" fetchpriority="high">
+        <svg class="mascot-rig" viewBox="0 0 493 512" role="img" aria-label="SAT Academy mascot waving" xmlns="http://www.w3.org/2000/svg"><defs><mask id="mascot-body-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="493" height="512"><rect width="493" height="512" fill="white"/><path d="M 190 112 L 174 107 157 99 143 89 134 76 137 61 149 52 158 39 166 24 174 18 181 23 186 11 194 14 199 25 205 18 211 26 208 41 202 55 196 69 191 83 190 96 199 108 204 124 209 145 209 166 204 190 198 210 180 218 158 211 151 191 145 168 135 158 126 145 124 127 130 108 145 99 165 101 181 107 Z" fill="black"/></mask><clipPath id="mascot-arm-clip"><path d="M 190 112 L 174 107 157 99 143 89 134 76 137 61 149 52 158 39 166 24 174 18 181 23 186 11 194 14 199 25 205 18 211 26 208 41 202 55 196 69 191 83 190 96 199 108 204 124 209 145 209 166 204 190 198 210 180 218 158 211 151 191 145 168 135 158 126 145 124 127 130 108 145 99 165 101 181 107 Z"/></clipPath></defs><image href="/mascot-athletic.png" width="493" height="512" preserveAspectRatio="none" mask="url(#mascot-body-mask)"/><image class="mascot-wave-arm" href="/mascot-athletic.png" width="493" height="512" preserveAspectRatio="none" clip-path="url(#mascot-arm-clip)"/></svg>
       </div>
     </section>
     <section class="proposal-strip" aria-label="What this brief creates"><div><span class="eyebrow">THE OUTCOME</span><strong>A platform plan that makes sense for your academy.</strong></div><div><b>01</b><span>Right-fit features</span></div><div><b>02</b><span>Clear investment</span></div><div><b>03</b><span>Defined next steps</span></div></section>
