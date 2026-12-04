@@ -1417,7 +1417,7 @@ function featureVisual(item){
   '<div class="mock-window project-ui"><div class="project-head"><small>PROJECT BOARD</small><strong>Academy launch</strong></div><div class="kanban"><section><b>TO DO</b><i>Content plan</i><i>Brand assets</i></section><section><b>IN PROGRESS</b><i>Website design</i><i>Course setup</i></section><section><b>DONE</b><i>Kick-off</i><i>Scope agreed</i></section></div><div class="project-foot"><span>PROJECT COMPLETION</span><b>68%</b></div></div>',
   '<div class="mock-window reports-ui"><div class="report-head"><small>ACADEMY OVERVIEW</small><strong>Performance report</strong></div><div class="report-kpis"><span><b>1,284</b>Students</span><span><b>86%</b>Completion</span></div><div class="report-chart"><div><i style="height:40%"></i><i style="height:55%"></i><i style="height:49%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:88%"></i><i style="height:96%"></i></div></div><div class="report-foot">MONTHLY STUDENT ACTIVITY</div></div>'
  ];
- return '<img class="feature-photo" src="'+featurePhotoUrls[item.groupIndex]||featurePhotoUrls[0]+'" alt="" loading="lazy" decoding="async" />'+(views[item.groupIndex]||views[0]);
+ return '<img class="feature-photo" src="'+(featurePhotoUrls[item.groupIndex]||featurePhotoUrls[0])+'" alt="" loading="lazy" decoding="async" />'+(views[item.groupIndex]||views[0]);
 }
 function updateCarouselState(){
  const index=carouselVisible[carouselIndex],item=all[index],box=featureCheckbox(index);if(!item||!box)return;
