@@ -8,6 +8,30 @@ module.exports = async function handler(req, res) {
   if (missing.length) return res.status(503).json({ error: "Submission service is not configured yet. Please contact the site owner." });
 
   const body = typeof req.body === "object" && req.body !== null ? req.body : {};
+  if (body.event_type === "visitor_registration") {
+    const validUuid = (value) => typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
+    const name = typeof body.name === "string" ? body.name.trim().replace(/\s+/g, " ").slice(0, 120) : "";
+    const email = typeof body.email === "string" ? body.email.trim().toLowerCase().slice(0, 254) : "";
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!validUuid(body.visitor_id) || !name || !emailPattern.test(email)) return res.status(400).json({ error: "Please enter your name and a valid email address." });
+    try {
+      const base = process.env.SUPABASE_URL.replace(/\/+$/, "");
+      const response = await fetch(base + "/rest/v1/website_subscribers?on_conflict=visitor_id", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: process.env.SUPABASE_SERVICE_ROLE_KEY, Authorization: "Bearer " + process.env.SUPABASE_SERVICE_ROLE_KEY, Prefer: "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify({ visitor_id: body.visitor_id, full_name: name, email, marketing_opt_in: body.marketing_opt_in === true, updated_at: new Date().toISOString() })
+      });
+      if (!response.ok) {
+        console.error("Visitor registration insert failed:", response.status, (await response.text()).slice(0, 300));
+        return res.status(502).json({ error: "We couldn't save your details. Please try again." });
+      }
+      return res.status(200).json({ ok: true });
+    } catch (error) {
+      console.error("Visitor registration handler failed:", error);
+      return res.status(500).json({ error: "Registration request failed." });
+    }
+  }
+
   if (body.event_type === "activity") {
     const validUuid = (value) => typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
     const allowedTypes = ["click", "form_start", "form_submit", "scroll"];
