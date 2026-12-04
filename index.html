@@ -774,6 +774,45 @@ $("[data-package-card]").forEach(card=>{card.tabIndex=0;card.setAttribute("role"
     const source=(params.get("utm_source")||"").slice(0,100);
     const ua=navigator.userAgent;
     const device=/iPad|Tablet|PlayBook|Silk/i.test(ua)?"tablet":/Mobi|Android|iPhone|iPod/i.test(ua)?"mobile":"desktop";
+    const sendActivity=(activityType,eventLabel)=>{
+      const safeLabel=String(eventLabel||"").split(/\s+/).join(" ").trim().slice(0,100);
+      if(!safeLabel)return;
+      fetch("/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({event_type:"activity",activity_type:activityType,event_label:safeLabel,visitor_id:visitorId,session_id:sessionId,page_path:location.pathname})}).catch(()=>{});
+    };
+    const recentEvents=new Map();
+    document.addEventListener("click",event=>{
+      const target=event.target instanceof Element?event.target:null;
+      const control=target?.closest("a,button,[role=button],summary,input[type=checkbox],input[type=radio],label");
+      if(!control||control.closest("#liveSupportLog"))return;
+      let label=control.getAttribute("aria-label")||control.getAttribute("data-track-label")||control.innerText||control.textContent||control.getAttribute("title")||control.getAttribute("name")||control.tagName;
+      label=String(label).split(/\s+/).join(" ").trim().slice(0,100);
+      if(!label)return;
+      const key=location.pathname+"|"+label;
+      const now=Date.now();if(now-(recentEvents.get(key)||0)<2500)return;recentEvents.set(key,now);
+      sendActivity("click","Clicked: "+label);
+    },true);
+    const startedForms=new WeakSet();
+    document.addEventListener("focusin",event=>{
+      const field=event.target instanceof Element?event.target:null;
+      const form=field?.closest("form");
+      if(!form||startedForms.has(form))return;
+      startedForms.add(form);
+      const label=form.getAttribute("aria-label")||form.id||"a form";
+      sendActivity("form_start","Started "+String(label).replace(/([A-Z])/g," $1").replace(/[-_]/g," ").trim().slice(0,70));
+    },true);
+    document.addEventListener("submit",event=>{
+      const form=event.target instanceof HTMLFormElement?event.target:null;
+      if(!form)return;
+      const label=form.getAttribute("aria-label")||form.id||"a form";
+      sendActivity("form_submit","Submitted "+String(label).replace(/([A-Z])/g," $1").replace(/[-_]/g," ").trim().slice(0,70));
+    },true);
+    const scrollMilestones=new Set();
+    window.addEventListener("scroll",()=>{
+      const max=document.documentElement.scrollHeight-window.innerHeight;
+      if(max<200)return;
+      const percent=Math.round((window.scrollY/max)*100);
+      for(const milestone of [50,90])if(percent>=milestone&&!scrollMilestones.has(milestone)){scrollMilestones.add(milestone);sendActivity("scroll","Scrolled to "+milestone+"% of page");}
+    },{passive:true});
     const sendPresence=()=>{
       if(document.visibilityState!=="visible")return;
       fetch("/api/submit",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,body:JSON.stringify({
