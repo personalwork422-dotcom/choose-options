@@ -80,6 +80,7 @@ module.exports = async function handler(req, res) {
 
   const submission = {
     teacher_name: teacher,
+    visitor_id: typeof body.visitor_id === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.visitor_id) ? body.visitor_id : null,
     teacher_email: email,
     academy_name: typeof body.academy === "string" ? body.academy.slice(0, 160) : null,
     student_count: typeof body.students === "string" ? body.students.slice(0, 40) : null,
