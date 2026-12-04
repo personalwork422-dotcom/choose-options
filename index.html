@@ -318,8 +318,8 @@ button:disabled{opacity:.6;cursor:wait}
 <style id="hero-mascot-layout">
   .hero.hero-with-mascot{grid-template-columns:minmax(0,1.12fr) minmax(260px,.88fr);gap:clamp(24px,4vw,58px);align-items:center;padding-top:64px}
   .hero-main-copy{grid-column:1;grid-row:1;min-width:0;animation:heroCopyEnter .85s .16s cubic-bezier(.2,.75,.25,1) both}
-  .hero-mascot-stage{grid-column:2;grid-row:1;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:flex-end;min-width:0;min-height:clamp(390px,43vw,500px);overflow:visible;animation:mascotStageEnter .9s cubic-bezier(.2,.75,.25,1) both}
-  .mascot-rig{position:relative;z-index:2;display:block;width:min(100%,360px);height:clamp(390px,43vw,500px);overflow:visible;filter:drop-shadow(0 14px 15px rgba(20,25,20,.10));transform-origin:50% 85%;animation:mascotFloat 4.2s ease-in-out 900ms infinite}.mascot-wave-arm{transform-box:view-box;transform-origin:190px 112px;animation:mascotWave 1.65s ease-in-out infinite}
+  .hero-mascot-stage{grid-column:2;grid-row:1;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:flex-end;min-width:0;min-height:clamp(390px,43vw,500px);overflow:visible;animation:mascotStageEnter .9s cubic-bezier(.2,.75,.25,1) both}.hero-mascot-stage::before{content:"";position:absolute;z-index:0;width:min(94%,390px);aspect-ratio:1;right:0;top:50%;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle at 48% 42%,#F7EEDC 0%,#F2E6D2 64%,rgba(242,230,210,0) 100%);pointer-events:none}
+  .mascot-rig{position:relative;z-index:2;display:block;width:min(100%,360px);height:clamp(390px,43vw,500px);overflow:visible;filter:drop-shadow(0 14px 15px rgba(20,25,20,.10));transform-origin:50% 85%;animation:mascotFloat 4.2s ease-in-out 900ms infinite}.mascot-wave-arm{transform-box:view-box;transform-origin:190px 112px;will-change:transform;animation:mascotWave 2.35s cubic-bezier(.42,0,.58,1) infinite}
   .mascot-orbit{position:absolute;z-index:0;right:0;top:50%;width:min(92%,380px);aspect-ratio:1;border:1px solid rgba(89,112,91,.17);border-radius:50%;transform:translateY(-50%);pointer-events:none}
   .mascot-orbit-one{animation:orbitBreathe 5s ease-in-out infinite}
   .mascot-orbit-two{width:min(100%,420px);border-style:dashed;opacity:.45;animation:orbitRotate 32s linear infinite}
@@ -327,7 +327,8 @@ button:disabled{opacity:.6;cursor:wait}
   .hero-main-copy h1{max-width:680px}.hero-main-copy .intro{max-width:650px}.hero-main-copy .hero-aside{margin-top:22px;max-width:620px}
   @keyframes mascotStageEnter{from{opacity:0;transform:translate3d(38px,14px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
   @keyframes heroCopyEnter{from{opacity:0;transform:translate3d(-24px,12px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-  @keyframes mascotFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(.5deg)}}\n  @keyframes mascotWave{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-7deg)}50%{transform:rotate(2deg)}75%{transform:rotate(-5deg)}}
+  @keyframes mascotFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(.5deg)}}
+  @keyframes mascotWave{0%,100%{transform:rotate(0deg)}22%{transform:rotate(-3.5deg)}48%{transform:rotate(2.5deg)}72%{transform:rotate(-2deg)}}
   @keyframes orbitBreathe{0%,100%{transform:translateY(-50%) scale(.96);opacity:.35}50%{transform:translateY(-50%) scale(1.04);opacity:.8}}
   @keyframes orbitRotate{from{transform:translateY(-50%) rotate(0)}to{transform:translateY(-50%) rotate(360deg)}}
   @keyframes captionReveal{from{opacity:0;letter-spacing:.35em}to{opacity:1;letter-spacing:.2em}}
