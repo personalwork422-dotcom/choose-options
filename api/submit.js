@@ -349,7 +349,8 @@ module.exports = async function handler(req, res) {
             notes: submission.additional_notes || "None",
             submitted_at: submission.submitted_at,
             admin_url: adminUrl,
-            chat_url: chatUrl
+            chat_url: chatUrl,
+            email_html: emailHtml
           }
         });
         emailSent = true;
@@ -444,7 +445,9 @@ module.exports = async function handler(req, res) {
             project_total: "EGP 65,000",
             first_installment: "EGP 32,500",
             second_installment: "EGP 19,500",
-            final_installment: "EGP 13,000"
+            final_installment: "EGP 13,000",
+            client_html: clientHtml,
+            client_text: clientText
           }
         });
         clientConfirmationSent = true;
