@@ -239,11 +239,11 @@ module.exports = async function handler(req, res) {
     const safe = (value) => String(value || "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
     const emailConfigured = Boolean(process.env.TEACHER_NOTIFICATION_EMAIL);
     let emailSent = false;
+    const featureLines = selected.length
+      ? selected.map((item) => "• " + item.category + ": " + item.name).join("\n")
+      : "No specific features selected.";
 
     if (emailConfigured) {
-      const featureLines = selected.length
-        ? selected.map((item) => "• " + item.category + ": " + item.name).join("\n")
-        : "No specific features selected.";
       const text = [
         "A new SAT platform feature brief has been submitted.",
         "",
