@@ -11,6 +11,7 @@ const sendEmailJsTemplate = async ({ templateId, templateParams }) => {
       service_id: EMAILJS_SERVICE_ID,
       template_id: templateId,
       user_id: EMAILJS_PUBLIC_KEY,
+      accessToken: process.env.EMAILJS_PRIVATE_KEY,
       template_params: templateParams
     })
   });
