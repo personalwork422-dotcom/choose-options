@@ -1,7 +1,7 @@
 const EMAILJS_SERVICE_ID = "service_ay8hbcq";
 const EMAILJS_PUBLIC_KEY = "O-ag9lcwAW1sV0CB1";
-const EMAILJS_ADMIN_TEMPLATE_ID = "template_4h237f8";
-const EMAILJS_TEACHER_TEMPLATE_ID = "template_ac71vbt";
+const EMAILJS_ADMIN_TEMPLATE_ID = "template_ac71vbt";
+const EMAILJS_TEACHER_TEMPLATE_ID = "template_4h237f8";
 
 const sendEmailJsTemplate = async ({ templateId, templateParams }) => {
   const response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
