@@ -1,47 +1,26 @@
-const sendTransactionalEmail = async ({ to, replyTo, subject, text, html }) => {
-  if (process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD) {
-    const nodemailer = require("nodemailer");
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: process.env.GMAIL_USER,
-        pass: process.env.GMAIL_APP_PASSWORD
-      }
-    });
-    return transporter.sendMail({
-      from: "SAT Academy <" + process.env.GMAIL_USER + ">",
-      to,
-      replyTo,
-      subject,
-      text,
-      html
-    });
+const EMAILJS_SERVICE_ID = "service_ay8hbcq";
+const EMAILJS_PUBLIC_KEY = "O-ag9lcwAW1sV0CB1";
+const EMAILJS_ADMIN_TEMPLATE_ID = "template_4h237f8";
+const EMAILJS_TEACHER_TEMPLATE_ID = "template_ac71vbt";
+
+const sendEmailJsTemplate = async ({ templateId, templateParams }) => {
+  const response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      service_id: EMAILJS_SERVICE_ID,
+      template_id: templateId,
+      user_id: EMAILJS_PUBLIC_KEY,
+      template_params: templateParams
+    })
+  });
+
+  if (!response.ok) {
+    const detail = await response.text();
+    throw new Error("EmailJS send failed: " + response.status + " " + detail.slice(0, 400));
   }
 
-  if (process.env.RESEND_API_KEY && process.env.RESEND_FROM_EMAIL) {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        "Authorization": "Bearer " + process.env.RESEND_API_KEY,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        from: process.env.RESEND_FROM_EMAIL,
-        to: [to],
-        reply_to: replyTo,
-        subject,
-        text,
-        html
-      })
-    });
-    if (!response.ok) {
-      const detail = await response.text();
-      throw new Error("Resend send failed: " + response.status + " " + detail.slice(0, 400));
-    }
-    return response.json();
-  }
-
-  throw new Error("Email provider is not configured. Add Gmail SMTP credentials or a verified Resend sender.");
+  return { ok: true };
 };
 
 const required = ["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"];
@@ -258,7 +237,7 @@ module.exports = async function handler(req, res) {
     }
 
     const safe = (value) => String(value || "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
-    const emailConfigured = Boolean(process.env.TEACHER_NOTIFICATION_EMAIL && ((process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD) || (process.env.RESEND_API_KEY && process.env.RESEND_FROM_EMAIL)));
+    const emailConfigured = Boolean(process.env.TEACHER_NOTIFICATION_EMAIL);
     let emailSent = false;
 
     if (emailConfigured) {
@@ -353,12 +332,24 @@ module.exports = async function handler(req, res) {
       ].join("");
 
       try {
-        await sendTransactionalEmail({
-          to: process.env.TEACHER_NOTIFICATION_EMAIL,
-          replyTo: email,
-          subject: "SAT platform brief — " + teacher,
-          text,
-          html: emailHtml
+        await sendEmailJsTemplate({
+          templateId: EMAILJS_ADMIN_TEMPLATE_ID,
+          templateParams: {
+            to_email: process.env.TEACHER_NOTIFICATION_EMAIL,
+            reply_to: email,
+            teacher,
+            email,
+            academy: submission.academy_name || "Not provided",
+            students: submission.student_count || "Not provided",
+            market: submission.student_market || "Not provided",
+            language: submission.preferred_language || "Not provided",
+            priority: submission.main_priority || "Not provided",
+            selected_features: featureLines,
+            notes: submission.additional_notes || "None",
+            submitted_at: submission.submitted_at,
+            admin_url: adminUrl,
+            chat_url: chatUrl
+          }
         });
         emailSent = true;
       } catch (mailError) {
@@ -435,12 +426,25 @@ module.exports = async function handler(req, res) {
         "The SAT Academy team"
       ].join("\n");
       try {
-        await sendTransactionalEmail({
-          to: email,
-          replyTo: process.env.TEACHER_NOTIFICATION_EMAIL,
-          subject: "Your SAT Academy website brief is confirmed",
-          text: clientText,
-          html: clientHtml
+        await sendEmailJsTemplate({
+          templateId: EMAILJS_TEACHER_TEMPLATE_ID,
+          templateParams: {
+            to_email: email,
+            reply_to: process.env.TEACHER_NOTIFICATION_EMAIL,
+            teacher,
+            academy: submission.academy_name || "Your SAT Academy",
+            students: submission.student_count || "Not specified",
+            market: submission.student_market || "Not specified",
+            language: submission.preferred_language || "Not specified",
+            priority: submission.main_priority || "Not specified",
+            selected_features: featureLines,
+            notes: submission.additional_notes || "None",
+            target_date: "1 February 2027",
+            project_total: "EGP 65,000",
+            first_installment: "EGP 32,500",
+            second_installment: "EGP 19,500",
+            final_installment: "EGP 13,000"
+          }
         });
         clientConfirmationSent = true;
       } catch (mailError) {
