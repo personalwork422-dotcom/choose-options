@@ -311,7 +311,7 @@ module.exports = async function handler(req, res) {
         '<div style="max-width:680px;margin:0 auto;background:#fffefa;border:1px solid #dfded5">',
         '<div style="padding:25px 28px;border-bottom:1px solid #dfded5">',
         '<p style="font-size:10px;letter-spacing:2px;color:#557b6d;font-weight:bold;margin:0 0 12px">SAT ACADEMY · PLATFORM BRIEF</p>',
-        '<h1 style="font-family:Georgia,serif;font-size:30px;font-weight:normal;line-height:1.15;margin:0 0 8px">A teacher brief has arrived.</h1>',
+        '<h1 style="font-family:Georgia,serif;font-size:30px;font-weight:normal;line-height:1.15;margin:0 0 8px">Beshoy, you&apos;ve got a new project.</h1>',
         '<p style="font-size:13px;color:#697067;margin:0">A new set of platform requirements is ready for review.</p></div>',
         '<div style="padding:24px 28px">',
         '<div style="background:#f3f1ec;padding:16px 18px;margin-bottom:22px">',
@@ -337,6 +337,7 @@ module.exports = async function handler(req, res) {
           templateId: EMAILJS_ADMIN_TEMPLATE_ID,
           templateParams: {
             to_email: process.env.TEACHER_NOTIFICATION_EMAIL,
+            email_subject: "New SAT Academy project · " + (submission.academy_name || teacher),
             reply_to: email,
             teacher,
             email,
@@ -432,6 +433,7 @@ module.exports = async function handler(req, res) {
           templateId: EMAILJS_TEACHER_TEMPLATE_ID,
           templateParams: {
             to_email: email,
+            client_subject: "We received your SAT Academy brief, " + teacher,
             reply_to: process.env.TEACHER_NOTIFICATION_EMAIL,
             teacher,
             academy: submission.academy_name || "Your SAT Academy",
