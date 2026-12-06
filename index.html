@@ -1365,10 +1365,38 @@ body{background:var(--paper);color:var(--ink);font-size:15px;letter-spacing:-.00
  #featureCarousel .cinema-swipe-hint{max-width:240px!important;font-size:10px!important;line-height:1.45!important}
 }
 </style>
+
+<style id="performance-and-overlay-refinement">
+  /* Keep the welcome moment, but avoid stacking a second full-screen gate over it. */
+  .visitor-gate[hidden]{display:none!important}
+  /* Keep short entrance transitions; stop decorative loops that consume mobile GPU time. */
+  .welcome-gateway:before,.welcome-gateway:after,.welcome-seal:after,
+  .mascot-rig,.mascot-orbit-one,.mascot-orbit-two,
+  #featureCarousel .feature-photo,#featureCarousel .mock-window{
+    animation:none!important;
+  }
+  .welcome-frame,.mascot-rig,.feature-visual,.cinema-slide{
+    will-change:auto!important;
+  }
+  .welcome-frame{transform-style:flat}
+  .welcome-word{filter:none!important}
+  .hero-mascot-stage,.mascot-rig{filter:none!important}
+  #featureCarousel .feature-photo{transform:none!important}
+  @media(max-width:760px){
+    .welcome-gateway{background:#f5f3ed!important}
+    .welcome-frame{box-shadow:none!important}
+    .cinema-slide,.feature-visual,.mock-window{filter:none!important}
+    .live-support-panel,.investment-card{box-shadow:0 8px 28px rgba(20,25,20,.12)!important}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .welcome-gateway,.welcome-frame,.welcome-content,.cinema-slide,.feature-visual{animation:none!important;transition:none!important}
+  }
+</style>
+
 </head>
 <body>
 
-<section class="visitor-gate" id="visitorGate" aria-modal="true" role="dialog" aria-labelledby="visitorGateTitle">
+<section class="visitor-gate" id="visitorGate" hidden aria-modal="true" role="dialog" aria-labelledby="visitorGateTitle">
  <div class="visitor-gate-card">
   <div class="visitor-gate-kicker">A quick introduction</div>
   <h2 id="visitorGateTitle">Before you come in.</h2>
@@ -1412,7 +1440,7 @@ body{background:var(--paper);color:var(--ink);font-size:15px;letter-spacing:-.00
     <h2>Here's what we're building.</h2>
     <p class="welcome-video-copy">Take a moment to watch the walkthrough, then explore the platform brief.</p>
     <div class="welcome-video-frame">
-      <video id="northstarWelcomeVideo" controls playsinline preload="metadata">
+      <video id="northstarWelcomeVideo" controls playsinline preload="none">
         <source src="https://files2.heygen.ai/aws_pacific/avatar_tmp/54812c5a81b04a1ca7693c272d8fdb29/6ffceb638d59b213997155ad5f8aa034.mp4?Expires=1796929782&Signature=bDGz4km-j8KPd4-467K5gIO7~QOBI52h~im0bVF66zM5Ut0LfLpQmh0qrZzQjyDD~E5SR0GjgCWnXxd-4ptRABZSpSrHIFySyU-ETTmAS56ANs6ePgdkrz1HhgGXsWFB7XzdMQwPal6uOlcYPmqeZJeeqeXtbzrcqntyghY5eCwwpWQjlVb0oPTOSGuFlTx4JUA~3TCHwSzw0Rszbx9HzxIkD43htBpmWSKbK1wXdTpcg3lpcauJMwuTxh6ZLtakhVhL2Gex-EUSI~27F5cbIryEexoXKFZbqG~cL9YvEVS4q3pYfR3vxTEQ~dYjjHvCUD1OnBhbVvKfUMfTYpmb5A__&Key-Pair-Id=K3H8X2ML80PLF9" type="video/mp4">
         Your browser does not support HTML video.
       </video>
@@ -1792,7 +1820,7 @@ function featurePhotoSource(item){
 function featureVisual(item){
  const image=featurePhotoSource(item);
  const imageIndex=Math.max(0,all.findIndex(candidate=>candidate.id===item.id));
- return '<img class="feature-photo" src="'+image.primary+'" data-fallback="'+image.fallback+'" data-feature-image="'+imageIndex+'" alt="" loading="eager" decoding="async" />'+
+ return '<img class="feature-photo" src="'+image.primary+'" data-fallback="'+image.fallback+'" data-feature-image="'+imageIndex+'" alt="" loading="lazy" decoding="async" />'+
   '<div class="feature-photo-caption"><span>'+esc(item.group)+'</span><strong>'+esc(item.name)+'</strong></div>';
 }
 function updateCarouselState(){
@@ -2182,8 +2210,7 @@ const packageGrid=$("#packageGrid");if(packageGrid){packageGrid.addEventListener
       event_type:"page_view",visitor_id:visitorId,session_id:sessionId,page_path:location.pathname,
       referrer:document.referrer,source,device_type:device
     })}).catch(()=>{});
-    sendPresence();
-    window.setInterval(sendPresence,25000);
+    window.setInterval(sendPresence,60000);
     document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")sendPresence();});
   } catch {}
 })();
