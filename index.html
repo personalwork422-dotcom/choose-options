@@ -332,6 +332,14 @@ h1{font-size:clamp(46px,6.3vw,78px);line-height:.98}
     @keyframes cinemaEnterNext{from{transform:translateX(8%);clip-path:inset(0 0 0 100%);opacity:.55}to{transform:translateX(0);clip-path:inset(0);opacity:1}}@keyframes cinemaEnterPrev{from{transform:translateX(-8%);clip-path:inset(0 100% 0 0);opacity:.55}to{transform:translateX(0);clip-path:inset(0);opacity:1}}
     .cinema-art{position:relative;min-height:350px;display:grid;place-items:center;overflow:hidden}.art-orbit{position:absolute;display:block;border:1px solid rgba(52,91,73,.22);border-radius:50%;transform:rotate(-24deg)}.orbit-one{width:min(31vw,350px);height:min(31vw,350px)}.orbit-two{width:min(23vw,260px);height:min(23vw,260px);border-style:dashed;animation:orbitSpin 32s linear infinite}.art-symbol{position:relative;z-index:1;display:grid;place-items:center;width:clamp(150px,20vw,245px);aspect-ratio:1;border-radius:50%;background:#f8f8f1;color:#315b48;font-family:"Newsreader",Georgia,serif;font-size:clamp(100px,15vw,190px);line-height:1;box-shadow:0 20px 50px rgba(38,58,45,.08);animation:artFloat 5.2s ease-in-out infinite}.art-caption{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:.22em;white-space:nowrap;color:#718076}
     @keyframes orbitSpin{to{transform:rotate(336deg)}}@keyframes artFloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+    .cinema-decision-row{display:flex;align-items:center;gap:12px;margin-top:20px}
+    .cinema-decision{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 19px;border:1px solid rgba(31,48,40,.2);border-radius:999px;background:rgba(255,255,255,.56);color:#263d31;font-size:11px;font-weight:700;letter-spacing:.02em;transition:transform .18s ease,background .18s ease,border-color .18s ease}
+    .cinema-decision:hover{transform:translateY(-2px);background:#fffefa;border-color:#7f9a86}
+    .cinema-decision.add{background:#294b3a;border-color:#294b3a;color:#fffefa}
+    .cinema-decision.add:hover{background:#1d392b}
+    .cinema-decision:focus-visible{outline:3px solid #8eb0a2;outline-offset:3px}
+    .cinema-decision span{font-size:16px;line-height:1}
+    @media(max-width:640px){.cinema-decision-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.cinema-decision{min-height:48px;padding:0 12px;font-size:11px}.cinema-swipe-hint{font-size:9px}}
     .cinema-copy{position:relative;z-index:2;max-width:500px;padding:22px 2vw 22px 0}.cinema-category{display:block;margin-bottom:11px;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#5b7162}.cinema-type{display:inline-flex;align-items:center;padding:5px 9px;border:1px solid rgba(49,91,72,.22);border-radius:99px;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#466452}.cinema-copy h3{max-width:600px;margin:18px 0 12px;font-family:"Newsreader",Georgia,serif;font-size:clamp(39px,5.2vw,72px);font-weight:400;letter-spacing:-.045em;line-height:.98;color:#1e3028}.cinema-copy p{max-width:430px;margin:0;color:#58675e;font-size:15px;line-height:1.75}
     .cinema-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:28px}.cinema-confirm,.cinema-remove{min-height:48px;padding:0 18px;border:1px solid #284c3a;border-radius:4px;background:#284c3a;color:white;font-size:12px;font-weight:700;transition:transform .2s,background .2s}.cinema-confirm span{margin-left:18px;font-size:16px}.cinema-confirm:hover{transform:translateY(-2px);background:#1e3d2e}.cinema-confirm:disabled{background:#526c5d;border-color:#526c5d;cursor:default}.cinema-remove{background:transparent;color:#40574a;border-color:rgba(40,76,58,.35)}.cinema-remove:hover{background:rgba(255,255,255,.45)}.cinema-swipe-hint{margin-top:19px;font-size:10px;color:#69776e;letter-spacing:.025em}.cinema-swipe-hint span{font-size:14px;color:#345b49}.cinema-swipe-hint i{padding:0 7px;font-style:normal}
     .cinema-bottom{padding-top:18px;border-top:1px solid rgba(44,70,54,.16)}.cinema-controls{display:flex;gap:8px}.cinema-arrow{display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(42,76,57,.32);border-radius:50%;background:transparent;color:#294b39;font-size:21px;transition:background .2s,transform .2s}.cinema-arrow:hover{background:rgba(255,255,255,.55);transform:translateY(-2px)}.cinema-category-nav{display:flex;justify-content:flex-end;gap:6px;max-width:48%;overflow-x:auto;scrollbar-width:none}.cinema-category-nav::-webkit-scrollbar{display:none}.cinema-category-dot{flex:0 0 auto;max-width:120px;padding:7px 10px;border:1px solid transparent;border-radius:99px;background:transparent;color:#718076;font-size:9px;font-weight:700;white-space:nowrap}.cinema-category-dot[aria-current="true"]{border-color:rgba(42,76,57,.28);background:rgba(255,255,255,.5);color:#294b39}
@@ -1596,6 +1604,10 @@ body{background:var(--paper);color:var(--ink);font-size:15px;letter-spacing:-.00
                   <h3 id="carouselTitle">Explore the platform</h3><p id="carouselDescription">Every feature, thoughtfully brought together.</p>
                   <div class="cinema-actions"><button class="cinema-confirm" id="carouselConfirm" type="button">Add this feature <span>↗</span></button><button class="cinema-remove" id="carouselRemove" type="button" hidden>Remove selection</button></div>
                   <div class="cinema-swipe-hint"><span>←</span> Swipe left to skip <i>·</i> <span>↗</span> Swipe right to add</div>
+                  <div class="cinema-decision-row" aria-label="Choose what to do with this feature">
+                    <button class="cinema-decision" id="carouselSkip" type="button"><span>×</span> Pass</button>
+                    <button class="cinema-decision add" id="carouselAdd" type="button">Add to brief <span>＋</span></button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -2066,6 +2078,8 @@ $("#carouselPrevious").addEventListener("click",()=>navigateCarousel(-1));
 $("#carouselNext").addEventListener("click",()=>navigateCarousel(1));
 $("#carouselConfirm").addEventListener("click",confirmCarouselFeature);
 $("#carouselRemove").addEventListener("click",removeCarouselFeature);
+$("#carouselSkip").addEventListener("click",()=>navigateCarousel(1));
+$("#carouselAdd").addEventListener("click",()=>{confirmCarouselFeature();navigateCarousel(1);});
 $("#carouselCategoryNav").addEventListener("click",e=>{const btn=e.target.closest("[data-group-index]");if(!btn)return;const target=carouselVisible.findIndex(i=>all[i].groupIndex===Number(btn.dataset.groupIndex));if(target<0)return;const dir=target>=carouselIndex?1:-1;carouselIndex=target;renderCarousel(true,dir);});
 carousel.addEventListener("pointerdown",handleCarouselPointerDown);
 document.addEventListener("pointermove",handleCarouselPointerMove,{passive:true});
